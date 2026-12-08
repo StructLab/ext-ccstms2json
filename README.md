@@ -28,9 +28,11 @@ Steps 1 to 10 always run for all domains, because some rules look at INFRA. Only
 
 - `Ontology_to_JSON.py`: the program.
 - `ontology.ttl`: the ontology.
-- `SHACL_shape/`: the SHACL shape files (`*-shapes_*.ttl`).
-- `skos/`: the SKOS value lists.
-- `Final_Output/`: the final JSON files.
+- `SHACL_shape/`: the SHACL shape files (`*-shapes_*.ttl`). Every `.ttl` file in this folder that contains `sh:path` is read. The file name does not matter.
+- `skos/`: the SKOS value lists (subfolders are searched, too).
+- `Output/`: the final JSON files (`kinds_<DOMAIN>.json`).
+- `JSON/`: the old hand-written JSON files, kept to compare with the generated files.
+- `Each_Step_output/`: the files of the single steps (`step1_domains.json` to `step10_texts.json`).
 
 The folders are set at the top of `Ontology_to_JSON.py` (lines 49 to 51). The paths are relative to the folder where you start the program:
 
@@ -61,11 +63,13 @@ Each step reads the file of the step before, adds one thing, and writes a new fi
 From the ontology:
 - the domains (`era:ccsView` marks the domain), the classes and the attribute names
 - `unit`, `ordered`, `formatNote`, `label`, `key`, `exp` and `subsetName`
+- `belongsToSubPackage` (`era:belongsToSubPackage` of the class)
 - the `ontology` field: `subClassOf`, `subPropertyOf` and the property types
+- the name of the value list of an attribute (`era:inSkosConceptScheme`)
 
 From the SHACL:
 - the kind of the attribute, `multiplicity`, the data type, `range` and `info` (`sh:description`)
-- `belongsToSubPackage` and `union`
+- `union` (`sh:xone`)
 - `intId` (`sh:order`). If there is none, the next free number is used.
 - the values of a list and their order (`sh:in`)
 
@@ -76,8 +80,16 @@ Each domain uses the shapes file of its own domain (`infra-shapes_*.ttl` for INF
 
 ## Rules
 
+- **Kind of an attribute:** the SHACL decides, in this order:
+  1. `sh:node` and `sh:nodeKind sh:BlankNodeOrIRI`: `composition`.
+  2. `sh:in`: `enumType`.
+  3. any other link: `reference`.
+
+  If the SHACL has no rule, the ontology decides. If nobody can decide, the attribute is marked `TODO`.
 - **`id`:** every class that has attributes gets `id` with `intId 1`, except a class that has an attribute with `sh:order 1`. `id` is a global key.
-- **`multiplicity`:** `1..1` is not written. In a union class (`sh:xone`) the attributes get no multiplicity, because `union: true` already says that at most one is used.
+- **`intId`:** the `sh:order` of the attribute. Gaps in the numbering are kept.
+- **`multiplicity`:** `1..1` is not written. A missing `sh:minCount` means 0, a missing `sh:maxCount` means `*`. In a union class (`sh:xone`) an attribute with `0..1` gets no multiplicity, because `union: true` already says that at most one is used. For a list attribute the bounds come from its list-count rule. Without one, `0..*` is written.
+- **`ordered`:** only from the ontology (`era:ordered`: `byIndex` or `byKey`).
 - **`sameKeyAs`:** only for a class in another domain that also has an `id` in INFRA (`infra.<ClassName>`).
 - **Value lists:** every domain file has a full copy of every list it uses.
   - A value has `intId` (the number at the end of the SKOS hidden label), `name` and `owl:sameAs` (its address).
@@ -111,7 +123,9 @@ Each domain uses the shapes file of its own domain (`infra-shapes_*.ttl` for INF
 ```
 
 `structs` are the classes with their attributes (`attrs`). `enums` are the value lists. The example is shortened.
+Every attribute and every enum value is written on one row in the real files.
 
 ## Troubleshooting
 
 The first lines of the output show how many SHACL files and SKOS files were found. If a number is 0, check the folder names in the settings.
+The last lines of the output are a summary (value names taken from SKOS, lists that no SKOS file declares, attributes without `info`). Read them after every run.

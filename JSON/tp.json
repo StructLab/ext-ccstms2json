@@ -1,0 +1,325 @@
+{
+  "structs": [
+    {
+      "name": "ProtectedInfraElement", "info": "Defines Protected Infra Element", "union": true,
+      "attrs": [
+        {"intId": 1, "name": "switch", "reference": "infra.Switch", "info": "References the infra switch"},
+        {"intId": 2, "name": "slipCrossing", "reference": "infra.SlipCrossing", "info": "References the infra slip crossing"},
+        {"intId": 3, "name": "crossing", "reference": "infra.Crossing", "info": "References the infra crossing"},
+        {"intId": 4, "name": "derailer", "reference": "infra.Derailer", "info": "References the infra derailer"},
+        {"intId": 5, "name": "levelCrossing", "reference": "infra.LevelCrossing", "info": "References the infra level crossing"}
+      ]
+    },
+    {
+      "name": "SwitchableTracksideAsset", "info": "Defines Switchable Trackside Asset",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "name", "dataType": "string", "info": "User-friendly name, only if different from id",
+          "multiplicity": "0..1"},
+        {"intId": 3, "name": "switchableTracksideAssetSections", "label": "Switchable Trackside Asset Section",
+          "composition": "SwitchableTracksideAssetSection", "multiplicity": "1..*",
+          "info": "Composes of Switchable Trackside Asset Sections"},
+        {"intId": 4, "name": "protectedInfraElements", "composition": "ProtectedInfraElement",
+          "label": "Protected Infrastructure Elements", "info": "Composes of Protected Infra Element"},
+        {"intId": 5, "name": "dependenciesType", "enumType": "DependencyType",
+          "info": "defines dependencies between n Switchable Trackside Asset Sections"},
+        {"intId": 6, "name": "switchableTracksideAssetsDependencies", "dataType": "uint32", "multiplicity": "0..*",
+          "label": "Switchable Trackside Assets Dependencies",
+          "info": "contains row-wise bit matrix with column = index of the element in DriveProtectionSectionGroup. 0 means not allowed to use ; 1 means allowed to use for rail traffic. Each line in the matrix contains a valid state of the DriveProtectionSectionGroup ; Use only if DPSDependencyType == Specific"},
+        {"intId": 7, "name": "runTime", "dataType": "uint32", "unit": "s", "exp": -1,
+          "info": "Defines the total time required for the DPS(s) in a DPS Group to switch from one position to the other"}
+      ]
+    },
+    {
+      "name": "SwitchableTracksideAssetSection", "info": "Defines Switchable Trackside Asset Section",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "name", "dataType": "string", "info": "User-friendly name, only if different from id",
+          "multiplicity": "0..1"},
+        {"intId": 3, "name": "linearElementSection", "composition": "infra.LinearElementSection",
+          "info": "Composes of the Linear Element Section"},
+        {"intId": 4, "name": "maxFlankProtectionSpeed", "dataType": "uint32", "unit": "km/h",
+          "label": "Maximum Flank Protection Speed",
+          "info": "Defines the Maximum Speed Allowed on the Switchable Trackside Asset when it is set for Flank Protection"}
+      ]
+    },
+    {
+      "name": "FoulingSection", "info": "Defines an fouling section for a section of track",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "name", "dataType": "string", "info": "User-friendly name, only if different from id",
+          "multiplicity": "0..1"},
+        {"intId": 3, "name": "linearReferences", "composition": "infra.LinearElementSection", "multiplicity": "1..*",
+          "info": "References Linear Element Sections"},
+        {"intId": 4, "name": "dependencies", "reference": "FoulingSection", "multiplicity": "1..*",
+          "info": "is dependent on the fouling sections",
+          "ontology": {"propertyType": "http://www.w3.org/2002/07/owl#IrreflexiveProperty"}}
+      ]
+    },
+    {
+      "name": "ControlledInfraElement", "info": "Defines Controlled Infra Element", "union": true,
+      "attrs": [
+        {"intId": 1, "name": "switchConfigurationData", "reference": "SwitchConfigurationData",
+          "info": "Reference to the Configuration for the Switch"},
+        {"intId": 2, "name": "tvpSection", "reference": "TvpSectionConfigurationData",
+          "info": "Reference to the Configuration for the Tvp Section"},
+        {"intId": 3, "name": "trainDetector", "reference": "TrainDetectionSystemConfigurationData",
+          "info": "Reference to the Configuration for the Train Detection System"},
+        {"intId": 4, "name": "levelCrossing", "reference": "LxConfigurationData",
+          "info": "Reference to the Configuration for the Level Crossing"}
+      ]
+    },
+    {
+      "name": "FieldObjectController", "info": "Defines a Field Object Controller",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global",
+          "info": "Identity of the object; used for referencing ; structure refers to EULYNX EU.SAS.77"},
+        {"intId": 2, "name": "controlledInfraElements", "composition": "ControlledInfraElement", "multiplicity": "1..*",
+          "info": "Reference to the controller infrastructure elements"},
+        {"intId": 3, "name": "belongsToAoc", "reference": "AreaOfControl",
+          "info": "defines the Area of Control to which this field object controller belongs to"},
+        {"intId": 4, "name": "controlledBy", "composition": "Controller",
+          "info": "composes of controller controlling the Field Object Controller"}
+      ]
+    },
+    {
+      "name": "SwitchConfigurationData", "info": "Defines Configuration Data for Switch",
+      "attrs": [
+        {"intId": 1, "name": "switch", "composition": "infra.Switch", "info": "Composes of infra Switch"},
+        {"intId": 2, "name": "conTmaxPointOperation", "dataType": "uint32", "label": "Maximum Point Operation Time", "unit": "s",
+          "info": "Con_tmax_Point_Operation is a configurable timer, starting with the command Moving to the Point machines and defines the max. time span after the Point has to arrive to an End position"},
+        {"intId": 3, "name": "numberPointMachine", "dataType": "uint32", "info": "Defines the number of point machines"},
+        {"intId": 4, "name": "unintended", "dataType": "boolean",
+          "info": "Defines weather it candetect and report unintended position"},
+        {"intId": 5, "name": "redrive", "dataType": "boolean", "info": "Defineswhether it is configured to perform redrive"},
+        {"intId": 6, "name": "switchMachineConfiguration", "composition": "SwitchMachineConfiguration",
+          "label": "switch Machine Configuration", "multiplicity": "1..*",
+          "info": "Composes the Configuration for the Switch machine"}
+      ]
+    },
+    {
+      "name": "SwitchMachineConfiguration", "info": "Defines Configuration Data for Switch Machine",
+      "attrs": [
+        {"intId": 1, "name": "switchMachineType", "dataType": "string", "info": "Defines the type of switch machine"},
+        {"intId": 2, "name": "interfaceType", "dataType": "string", "info": "Defines the type of interface for the switch machine"},
+        {"intId": 3, "name": "crucial", "dataType": "boolean", "info": "Defines for whether it is crucial or non-crucial"}
+      ]
+    },
+    {
+      "name": "LxConfigurationData", "info": "Defines Configuration Data for Level Crossing",
+      "attrs": [
+        {"intId": 1, "name": "levelCrossing", "composition": "infra.LevelCrossing", "info": "Composes of infra level crossing"},
+        {"intId": 2, "name": "conTmaxClosureTimer", "dataType": "uint32", "label": "Maximum Closure Timer", "unit": "s",
+          "info": "Defines the permissible duration for the activation of the level crossing. The time value is configurable and specific to a particular location."},
+        {"intId": 3, "name": "conTPdiLossDeactivationTimer", "dataType": "uint32", "label": "PDI Loss Deactivation Timer",
+          "info": "Defines the delay to deactivate the Level Crossing protection facility after an activation caused by an interrupted Safe communication protocol connection.The time value is configurable and specific to a particular location."},
+        {"intId": 4, "name": "closureTimeUsed", "dataType": "boolean", "label": "Use Closure Time",
+          "info": "Defines theusage of the Closure Time"},
+        {"intId": 5, "name": "preActivation", "dataType": "boolean",
+          "info": "Definesthe usage of the activation type Pre-Activation. "},
+        {"intId": 6, "name": "detectionElementUsed", "dataType": "boolean", "label": "Used Detection Elements",
+          "info": "Defines the usage of Detection elements"},
+        {"intId": 7, "name": "detectionElementsNumber", "dataType": "uint32", "unit": "s", "label": "Number of Detection Elements",
+          "info": "Defines the number of detection elements used"},
+        {"intId": 8, "name": "indexDetectionElemtents", "dataType": "uint32", "multiplicity": "0..*",
+          "label": "Index of Detection Elements", "info": "Defines the index of the detection elements"},
+        {"intId": 9, "name": "obstacleDetectionUsed", "dataType": "boolean", "label": "Used Obstacle Detection",
+          "info": "Defines the usage of obstacle detection"},
+        {"intId": 10, "name": "lcIsolationFunctionUsed", "dataType": "boolean", "label": "Used Level Crossing Isolation Function",
+          "info": "Defines the isolation function used"},
+        {"intId": 11, "name": "localOperationHandover", "dataType": "boolean", "info": "Presence of local operation handover"},
+        {"intId": 12, "name": "indexLocalOperationsHandovers", "dataType": "uint32", "multiplicity": "0..*",
+          "info": "Index of local operations handovers"},
+        {"intId": 13, "name": "triggersCriticalFailure", "dataType": "string", "multiplicity": "0..*",
+          "info": "List of triggers resulting in a critical failure"},
+        {"intId": 14, "name": "triggersNonCriticalFailure", "dataType": "string", "multiplicity": "0..*",
+          "info": "List of triggers resulting in a non-critical failure."},
+        {"intId": 15, "name": "localDeactivationRequests", "dataType": "boolean",
+          "info": "Presence of local (de)activation requests"},
+        {"intId": 16, "name": "indexLocalDeactivationRequests", "dataType": "uint32", "unit": "s", "multiplicity": "0..*",
+          "info": "Index of local (de)activation requests."}
+      ]
+    },
+    {
+      "name": "TrainDetectionSystemConfigurationData", "info": "Defines Configuration Data for Train Detection System",
+      "attrs": [
+        {"intId": 1, "name": "abilityToForceTvpsClear", "dataType": "boolean",
+          "info": "The handling of the ability to force a TVPS to clear in the state disturbed, reason operational according to Variant A and B.Note: The functional differences between these variants is explained in section Eu.TDS.6525"},
+        {"intId": 2, "name": "tvpSectionConfigurationData", "composition": "TvpSectionConfigurationData", "multiplicity": "0..*",
+          "info": "Composes Tvp Section Configuration Data"},
+        {"intId": 3, "name": "trainDetectorConfigurationData", "composition": "TrainDetectorConfigurationData",
+          "multiplicity": "0..*", "info": "Composes train detector Configuration Data"}
+      ]
+    },
+    {
+      "name": "TrainDetectorConfigurationData", "info": "Defines Configuration Data for Train Detector",
+      "attrs": [
+        {"intId": 1, "name": "trainDetector", "composition": "infra.TrainDetectionSystem",
+          "info": "Composes of infra train detection system"},
+        {"intId": 2, "name": "directionOfPassing", "dataType": "string",
+          "info": "Defines the passing direction of the train with respect to the train detector."}
+      ]
+    },
+    {
+      "name": "TvpSectionConfigurationData", "info": "Defines Configuration Data for TVP Section",
+      "attrs": [
+        {"intId": 1, "name": "tvpSection", "composition": "infra.TvpSection", "info": "Composes of infra tvp section"},
+        {"intId": 2, "name": "drfcCommandUsed", "dataType": "boolean",
+          "label": "Used Disable restriction to force section commands",
+          "info": "Usage of the DRFC-command per each TVPS and per source of the command (Electronic Interlocking or Maintainer)."},
+        {"intId": 3, "name": "uflCommandUsed", "dataType": "boolean", "label": "Used Update Filling Level Commands",
+          "info": "Usage of the UFL-command per each TVPS."},
+        {"intId": 4, "name": "permissibleFcModes", "dataType": "string", "label": "Permissible Force Section modes",
+          "info": "Permissible FC-modes per each TVPS and per source of the command (Electronic Interlocking, Maintainer or from internal)."},
+        {"intId": 5, "name": "conTInhibitionTimer", "dataType": "uint32", "unit": "s", "label": "Inhibition Timer",
+          "info": "Configurable delay, defining the duration between the detection of a passing for a TVPS (incoming wheel, outgoing wheel or undefined pattern) and the moment that the state of a TVPS is considered stable. Cd_Cancel is not rejected during inhibition time. Until expiration of this delay, all FC, DRFC and UFL commands to the TVPS are rejected."},
+        {"intId": 6, "name": "conTDealyOfNotificationOfAvailability", "dataType": "uint32", "unit": "s",
+          "label": "Delay of Availability Notification",
+          "info": "Defines a configurable delay of reporting vacant from the Train Detection System to the interlocking, following the state change of a TVPS from occupied to vacant"},
+        {"intId": 7, "name": "conTMaxfcPOrFcPA", "dataType": "uint32", "unit": "s", "label": "Max Configurable time",
+          "info": "Configurable time,  defining the maximum time between detecting a sweeping train and confirmation of a succesful sweeping."},
+        {"intId": 8, "name": "conTMinfcPOrFcPA", "dataType": "uint32", "unit": "s", "label": "Min Configurable Time",
+          "info": "a configurable time, which starts with the first detected incomming Wheel. "},
+        {"intId": 9, "name": "conTTdpDelay", "dataType": "uint32", "unit": "s", "label": "Passed TDP Indication Delay",
+          "info": "configurable delay, defining the duration of a passed TDP and the message, that the TDP is in state TDP not passed."},
+        {"intId": 10, "name": "conTTdpUnidentifiedPatternDelay", "dataType": "uint32", "unit": "s",
+          "label": "Undefined Pattern Delay",
+          "info": "Configurable delay, defining the duration after an undefined pattern was detected till the TDP is reported as Disturbed."}
+      ]
+    },
+    {
+      "name": "GenericIOConfigurationData", "info": "Defines the Configuration Data for Generic IO",
+      "attrs": [
+        {"intId": 1, "name": "conTFlashPeriod", "dataType": "uint32", "unit": "s", "label": "Flash Period Time",
+          "info": "Defines the Configurable time for flash period"},
+        {"intId": 2, "name": "outputChannelConfigurationData", "composition": "OutputChannelConfigurationData",
+          "multiplicity": "0..*", "info": "Composes output channel configuration data"},
+        {"intId": 3, "name": "inputChannelConfigurationData", "composition": "InputChannelConfigurationData",
+          "multiplicity": "0..*", "info": "Composes input channel configuration data"}
+      ]
+    },
+    {
+      "name": "OutputChannelConfigurationData", "info": "Defines the Configuration of the Output Channel",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global",
+          "info": "Defines the identifier of the Output Channel Configuration"},
+        {"intId": 2, "name": "type", "dataType": "string", "info": "Defines the type of output channel configuration data"},
+        {"intId": 3, "name": "physicalOutputMonitored", "dataType": "boolean",
+          "info": "Defines weather physical output is monitored"},
+        {"intId": 4, "name": "flashing", "dataType": "boolean", "info": "Defines weather it is flashing"},
+        {"intId": 5, "name": "conTActivationDelayOn", "dataType": "uint32", "unit": "s", "label": "Activation Delay Time",
+          "info": "The activation delay period Con_t_Activation_Delay shall be configurable for each Output Channel, both, for switching-on and switching-off, for special applications"},
+        {"intId": 6, "name": "conTActivationDelayOff", "dataType": "uint32", "unit": "s", "label": "Activation Delay Off Time",
+          "info": "represents the time value for conTActivationDelay. This is the delay for switching-off the Output Channel."},
+        {"intId": 7, "name": "conTFlashDutyCycle", "dataType": "uint32", "unit": "s", "label": "Flash Duty Cycle Time",
+          "info": "Defines the Configurable flash duty cycle period"}
+      ]
+    },
+    {
+      "name": "InputChannelConfigurationData", "info": "Defines the Configuration Data for the Input Channel",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global",
+          "info": "Defines the identifier of the Input Channel Configuration"},
+        {"intId": 2, "name": "type", "dataType": "string", "info": "Defines the type of input channel configuration data"},
+        {"intId": 3, "name": "physicalOutputMonitored", "dataType": "boolean",
+          "info": "Defines weather physical output is monitored"},
+        {"intId": 4, "name": "conTMessageDelayTime", "dataType": "boolean", "label": "Message Delay Time",
+          "info": "The Message delay time Con_t_Message_Delay_Time shall be configurable for each Input Channel, both, for report of switching-on and switching-off, for special applications."},
+        {"intId": 5, "name": "conTMaxSwitchingPeriod", "dataType": "uint32", "unit": "s", "label": "Max Switching Period Time",
+          "info": "Con_tmax_Switching_Period is a period, which needs to be configured individually for each Input Channel, which is monitored Antivalent or Equivalent"},
+        {"intId": 6, "name": "debouncingTime", "dataType": "uint32", "unit": "s", "label": "Debouncing Time",
+          "info": "Debouncing_Time needs to be configured and followed individually for each action of both, switching-on and switching-off, of an Input Channel"}
+      ]
+    },
+    {
+      "name": "AreaOfControl", "info": "Defines the Area of Control of a system like Traffic CS, MBS/APS, TMS, PE/EAL, ....",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global",
+          "info": "Identity of the object; used for referencing ;structure refers to EULYNX EU.SAS.77"},
+        {"intId": 2, "name": "name", "dataType": "string", "info": "User-friendly name, only if different from id",
+          "multiplicity": "0..1"},
+        {"intId": 3, "name": "area", "composition": "infra.NetAreaReference", "info": "composes of linked area"},
+        {"intId": 4, "name": "controlledBy", "composition": "Controller", "multiplicity": "0..1",
+          "info": "composes of controller controlling the Area of Control"}
+      ]
+    },
+    {
+      "name": "Controller", "info": "Defines a controller",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global",
+          "info": "Identity of the object; used for referencing ;structure refers to EULYNX EU.SAS.77"},
+        {"intId": 2, "name": "iPAddress", "dataType": "string", "multiplicity": "0..1", "label": "IP Address",
+          "info": "defines the ip address for communication purposes"},
+        {"intId": 3, "name": "rastaId", "dataType": "string", "multiplicity": "0..1", "label": "RASTA-ID",
+          "info": "defines EULYNX RaSTA identifier for the field object controller"},
+        {"intId": 4, "name": "portNumber", "dataType": "string", "multiplicity": "0..1", "label": "Port Number",
+          "info": "defines the port number for communication purposes"},
+        {"intId": 5, "name": "eulynxBaseline", "dataType": "string", "multiplicity": "0..1", "label": "EULYNX Baseline",
+          "info": "defines EULYNX baseline for the filed object controller"},
+        {"intId": 6, "name": "ocVersion", "dataType": "uint32", "multiplicity": "0..1", "label": "Object-Controller Version ",
+          "info": "defines the EULYNX field object controller version"}
+      ]
+    },
+    {
+      "name": "ETCSMarker", "info": "Defines the ETCS Marker Boards ", "belongsToSubPackage": "FunctionalArea",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.ETCSMarker",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "markerType", "enumType": "MarkerFunction", "info": "Defines the type of marker board associated"},
+        {"intId": 3, "name": "acknowledgementDistance", "dataType": "uint32",
+          "info": "Defines the distance at which the driver should acknowledge a visual/audio indication on the DMI",
+          "multiplicity": "0..*"},
+        {"intId": 4, "name": "maxTransitionSpeed", "dataType": "uint32", "label": "Maximum Transition Speed",
+          "info": "Defines the maximum allowed speed during transition", "multiplicity": "0..*"},
+        {"intId": 5, "name": "offsetTransitionUnreachable", "dataType": "uint32",
+          "info": "Definesa distance from LRBG that indicates the point beyond which a transition becomes unreachable.",
+          "multiplicity": "0..*"}
+      ]
+    },
+    {
+      "name": "TrainProtectionArea", "info": "Defines Train Protection Area",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.TopoArea"},
+        {"intId": 2, "name": "topoArea", "reference": "infra.TopoArea", "info": "reference to the corresponding TopoArea"},
+        {"intId": 3, "name": "switchableTracksideAssets", "composition": "SwitchableTracksideAsset", "multiplicity": "*",
+          "ordered": "byKey", "info": "Defines the switchable trackside assets belonging to the Train Protection Area."},
+        {"intId": 4, "name": "allocationSections", "composition": "FoulingSection", "multiplicity": "*", "ordered": "byKey",
+          "info": "Defines the fouling sections associated with the Train Protection Area."},
+        {"intId": 5, "name": "fieldObjectControllers", "composition": "FieldObjectController", "multiplicity": "*",
+          "ordered": "byKey", "info": "Defines the field object controllers associated with the Train Protection Area."},
+        {"intId": 6, "name": "areaOfControl", "composition": "AreaOfControl", "multiplicity": "*", "ordered": "byKey",
+          "info": "Defines the areas of control belonging to the Train Protection Area."},
+        {"intId": 7, "name": "etcsMarkers", "composition": "ETCSMarker", "multiplicity": "*", "ordered": "byKey",
+          "info": "Defines the ETCS markers located within the Train Protection Area."},
+        {"intId": 8, "name": "controllers", "composition": "Controller", "multiplicity": "*", "ordered": "byKey",
+          "info": "Defines the controllers associated with the Train Protection Area."}
+      ]
+    },
+    {
+      "name": "TrainProtection",
+      "info": "Defines the container for all Train Protection Areas within a railway infrastructure system.",
+      "attrs": [
+        {"intId": 1, "name": "tpArea", "composition": "TrainProtectionArea", "multiplicity": "*", "ordered": "byKey",
+          "info": "Defines the collection of Train Protection Areas belonging to the railway infrastructure system."}
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "DependencyType", "info": "Defines the type of DPS dependency",
+      "enumLiterals": [
+        {"intId": 0, "name": "exclusive"},
+        {"intId": 1, "name": "equivalent"},
+        {"intId": 2, "name": "specific"}
+      ]
+    },
+    {
+      "name": "MarkerFunction", "info": "List defining different marker board Type",
+      "enumLiterals": [
+        {"intId": 0, "name": "exit", "info": "defines a exit marker board"},
+        {"intId": 1, "name": "entry", "info": "defines a entry marker board"},
+        {"intId": 2, "name": "intermediate", "info": "defines a intermediate marker board"}
+      ]
+    }
+  ]
+}

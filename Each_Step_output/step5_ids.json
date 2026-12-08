@@ -3084,7 +3084,7 @@
      "attributes": [
       {
        "name": "atoState",
-       "enumType": "AtoState"
+       "enumType": "ATOState"
       },
       {
        "name": "driverId",

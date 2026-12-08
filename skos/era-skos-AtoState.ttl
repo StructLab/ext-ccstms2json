@@ -14,12 +14,12 @@
 #################################################################
 
 
-era-atostate:AtoState a skos:ConceptScheme ;
+era-atostate:ATOState a skos:ConceptScheme ;
     rdfs:label "Ato State"@en ;
     cc:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:issued "2025-02-19"^^xsd:date ;
     dct:modified "2025-03-06"^^xsd:date ;
-    skos:hiddenLabel "CCSTMS_AtoState" ;
+    skos:hiddenLabel "CCSTMS_ATOState" ;
     skos:prefLabel "Ato State"@en .
 	
 
@@ -32,63 +32,63 @@ era-atostate:AtoState a skos:ConceptScheme ;
 era-atostate:AV a skos:Concept ;
     rdfs:comment "State Available"@en ;
     skos:hiddenLabel "CCSTMS_AV_3" ;
-    skos:inScheme era-atostate:AtoState ;
+    skos:inScheme era-atostate:ATOState ;
     skos:notation "AV"^^xsd:string ;
     skos:prefLabel "AV"@en ;
-    skos:topConceptOf era-atostate:AtoState .
+    skos:topConceptOf era-atostate:ATOState .
 
 era-atostate:CO a skos:Concept ;
     rdfs:comment "State Configuration"@en ;
     skos:hiddenLabel "CCSTMS_CO_1" ;
-    skos:inScheme era-atostate:AtoState ;
+    skos:inScheme era-atostate:ATOState ;
     skos:notation "CO"^^xsd:string ;
     skos:prefLabel "CO"@en ;
-    skos:topConceptOf era-atostate:AtoState .
+    skos:topConceptOf era-atostate:ATOState .
 
 era-atostate:DE a skos:Concept ;
     rdfs:comment "State Disengaged"@en ;
     skos:hiddenLabel "CCSTMS_DE_6" ;
-    skos:inScheme era-atostate:AtoState ;
+    skos:inScheme era-atostate:ATOState ;
     skos:notation "DE"^^xsd:string ;
     skos:prefLabel "DE"@en ;
-    skos:topConceptOf era-atostate:AtoState .
+    skos:topConceptOf era-atostate:ATOState .
 
 era-atostate:EG a skos:Concept ;
     rdfs:comment "State Engaged"@en ;
     skos:hiddenLabel "CCSTMS_EG_5" ;
-    skos:inScheme era-atostate:AtoState ;
+    skos:inScheme era-atostate:ATOState ;
     skos:notation "EG"^^xsd:string ;
     skos:prefLabel "EG"@en ;
-    skos:topConceptOf era-atostate:AtoState .
+    skos:topConceptOf era-atostate:ATOState .
 
 era-atostate:FA a skos:Concept ;
     rdfs:comment "State Failure"@en ;
     skos:hiddenLabel "CCSTMS_FA_7" ;
-    skos:inScheme era-atostate:AtoState ;
+    skos:inScheme era-atostate:ATOState ;
     skos:notation "FA"^^xsd:string ;
     skos:prefLabel "FA"@en ;
-    skos:topConceptOf era-atostate:AtoState .
+    skos:topConceptOf era-atostate:ATOState .
 
 era-atostate:NA a skos:Concept ;
     rdfs:comment "State Not Available"@en ;
     skos:hiddenLabel "CCSTMS_NA_2" ;
-    skos:inScheme era-atostate:AtoState ;
+    skos:inScheme era-atostate:ATOState ;
     skos:notation "NA"^^xsd:string ;
     skos:prefLabel "NA"@en ;
-    skos:topConceptOf era-atostate:AtoState .
+    skos:topConceptOf era-atostate:ATOState .
 
 era-atostate:RE a skos:Concept ;
     rdfs:comment "State Ready"@en ;
     skos:hiddenLabel "CCSTMS_RE_4" ;
-    skos:inScheme era-atostate:AtoState ;
+    skos:inScheme era-atostate:ATOState ;
     skos:notation "RE"^^xsd:string ;
     skos:prefLabel "RE"@en ;
-    skos:topConceptOf era-atostate:AtoState .
+    skos:topConceptOf era-atostate:ATOState .
 
 era-atostate:unknown a skos:Concept ;
     skos:hiddenLabel "CCSTMS_unknown_0" ;
-    skos:inScheme era-atostate:AtoState ;
+    skos:inScheme era-atostate:ATOState ;
     skos:notation "unknown"^^xsd:string ;
     skos:prefLabel "Unknown"@en ;
-    skos:topConceptOf era-atostate:AtoState .
+    skos:topConceptOf era-atostate:ATOState .
 

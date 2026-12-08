@@ -9,12 +9,12 @@
       {
        "intId": 1,
        "name": "nidATOTS",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "atotsNidC",
-       "dataType": "uint32"
+       "dataType": true
       }
      ]
     },
@@ -24,20 +24,17 @@
       {
        "intId": 1,
        "name": "startPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "endPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "axleLoadSpeedRestriction",
-       "dataType": "uint32",
-       "unit": "km/h"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -57,7 +54,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -72,32 +69,27 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_bg",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "nid_c",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "balises",
-       "composition": "Balise",
-       "multiplicity": "1..8",
-       "ordered": "byIndex"
+       "composition": "Balise"
       },
       {
        "intId": 5,
        "name": "bgFunction",
-       "enumType": "BaliseGroupFunction",
-       "multiplicity": "1..*"
+       "enumType": "BaliseGroupFunction"
       },
       {
        "intId": 6,
@@ -107,8 +99,7 @@
       {
        "intId": 7,
        "name": "etcsMarker",
-       "reference": "ETCSMarker",
-       "multiplicity": "0..1"
+       "reference": "ETCSMarker"
       }
      ]
     },
@@ -118,13 +109,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -139,7 +129,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -149,8 +139,7 @@
       {
        "intId": 3,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -160,14 +149,12 @@
       {
        "intId": 1,
        "name": "elementGeometryPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "appliedCant",
-       "dataType": "int32",
-       "unit": "mm"
+       "dataType": true
       }
      ]
     },
@@ -177,14 +164,12 @@
       {
        "intId": 1,
        "name": "elementGeometryPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "samplePointCant",
-       "dataType": "int32",
-       "unit": "mm"
+       "dataType": true
       }
      ]
     },
@@ -194,24 +179,22 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "topologicalCoordinates",
-       "composition": "TopologicalCoordinate",
-       "multiplicity": "2..2"
+       "composition": "TopologicalCoordinate"
       },
       {
        "intId": 3,
        "name": "isSwitchable",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -221,14 +204,12 @@
       {
        "intId": 1,
        "name": "linearElementSections",
-       "composition": "LinearElementSection",
-       "multiplicity": "1..*"
+       "composition": "LinearElementSection"
       },
       {
        "intId": 2,
        "name": "maxCurrent",
-       "dataType": "uint32",
-       "unit": "A"
+       "dataType": true
       }
      ]
     },
@@ -238,14 +219,12 @@
       {
        "intId": 1,
        "name": "elementGeometryPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "sampleCurveRadius",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       }
      ]
     },
@@ -255,7 +234,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -265,20 +244,17 @@
       {
        "intId": 3,
        "name": "reversalTime",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "derailToRight",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -288,7 +264,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -298,13 +274,12 @@
       {
        "intId": 3,
        "name": "markerFunctionStop",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -314,7 +289,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -324,132 +299,97 @@
       {
        "intId": 3,
        "name": "faVersionTimestamp",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "opPoints",
-       "composition": "OperationalPoint",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "OperationalPoint"
       },
       {
        "intId": 5,
        "name": "switches",
-       "composition": "Switch",
-       "multiplicity": "0..*",
-       "formatNote": "SlipCrossing can only reference two or four switches for single slip crossing and double slip crossing respectively"
+       "composition": "Switch"
       },
       {
        "intId": 6,
        "name": "slipCrossings",
-       "composition": "SlipCrossing",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "SlipCrossing"
       },
       {
        "intId": 7,
        "name": "derailers",
-       "composition": "Derailer",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "Derailer"
       },
       {
        "intId": 8,
        "name": "crossings",
-       "composition": "Crossing",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "Crossing"
       },
       {
        "intId": 9,
        "name": "trainDetectors",
-       "composition": "TrainDetectionSystem",
-       "multiplicity": "0..*"
+       "composition": "TrainDetectionSystem"
       },
       {
        "intId": 10,
        "name": "baliseGroups",
-       "composition": "BaliseGroup",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "BaliseGroup"
       },
       {
        "intId": 11,
        "name": "etcsMarkers",
-       "composition": "ETCSMarker",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "ETCSMarker"
       },
       {
        "intId": 12,
        "name": "segmentProfile",
-       "composition": "SegmentProfile",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "SegmentProfile"
       },
       {
        "intId": 13,
        "name": "stopLocations",
-       "composition": "StopLocation",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "StopLocation"
       },
       {
        "intId": 14,
        "name": "tunnels",
-       "composition": "Tunnel",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "Tunnel"
       },
       {
        "intId": 15,
        "name": "bridges",
-       "composition": "Bridge",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "Bridge"
       },
       {
        "intId": 16,
        "name": "underpasses",
-       "composition": "Underpass",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "Underpass"
       },
       {
        "intId": 17,
        "name": "tvps",
-       "composition": "TvpSection",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "TvpSection"
       },
       {
        "intId": 18,
        "name": "levelCrossings",
-       "composition": "LevelCrossing",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "LevelCrossing"
       },
       {
        "intId": 19,
        "name": "nationalBorders",
-       "composition": "NationalBorder",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "NationalBorder"
       },
       {
        "intId": 20,
        "name": "bufferStops",
-       "composition": "BufferStop",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "BufferStop"
       },
       {
        "intId": 21,
        "name": "timingPoints",
-       "composition": "TimingPoint",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "TimingPoint"
       }
      ]
     },
@@ -459,7 +399,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -469,19 +409,17 @@
       {
        "intId": 3,
        "name": "gaVersionTimestamp",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "alignment3d",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "linearElementGeometries",
-       "composition": "LinearElementGeometry",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "LinearElementGeometry"
       }
      ]
     },
@@ -491,21 +429,17 @@
       {
        "intId": 1,
        "name": "elementGeometryPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "azimuth",
-       "dataType": "double",
-       "unit": "degree",
-       "range": "0..360"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "radius",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       }
      ]
     },
@@ -515,15 +449,12 @@
       {
        "intId": 1,
        "name": "elementGeometryPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "azimuth",
-       "dataType": "double",
-       "unit": "degree",
-       "range": "0..360"
+       "dataType": true
       }
      ]
     },
@@ -553,21 +484,17 @@
       {
        "intId": 1,
        "name": "elementGeometryPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "azimuth",
-       "dataType": "double",
-       "unit": "degree",
-       "range": "0..360"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "radius",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -582,44 +509,32 @@
       {
        "intId": 1,
        "name": "topoAreas",
-       "composition": "TopoArea",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "TopoArea"
       },
       {
        "intId": 2,
        "name": "geometryAreas",
-       "composition": "GeometryArea",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "GeometryArea"
       },
       {
        "intId": 3,
        "name": "sampledGeometryAreas",
-       "composition": "SampledGeometryArea",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "SampledGeometryArea"
       },
       {
        "intId": 4,
        "name": "functionalAreas",
-       "composition": "FunctionalArea",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "FunctionalArea"
       },
       {
        "intId": 5,
        "name": "propertiesAreas",
-       "composition": "PropertiesArea",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "PropertiesArea"
       },
       {
        "intId": 6,
        "name": "trackUsageAreas",
-       "composition": "TrackUsageArea",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "TrackUsageArea"
       }
      ]
     },
@@ -629,7 +544,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -639,13 +554,12 @@
       {
        "intId": 3,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "isProtected",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -655,15 +569,12 @@
       {
        "intId": 1,
        "name": "linearElementSection",
-       "composition": "LinearElementSection",
-       "multiplicity": "1..*"
+       "composition": "LinearElementSection"
       },
       {
        "intId": 2,
        "name": "dynamicBrakeForceLimit",
-       "dataType": "uint32",
-       "unit": "kN",
-       "range": "0..3000"
+       "dataType": true
       }
      ]
     },
@@ -673,19 +584,17 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "lengthOfNetLinearElement",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -695,8 +604,7 @@
       {
        "intId": 1,
        "name": "linearElementSections",
-       "composition": "LinearElementSection",
-       "multiplicity": "1..*"
+       "composition": "LinearElementSection"
       },
       {
        "intId": 2,
@@ -711,7 +619,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -721,23 +629,17 @@
       {
        "intId": 3,
        "name": "horizontalAlignments",
-       "composition": "HorizontalSegment",
-       "multiplicity": "1..*",
-       "ordered": "byIndex"
+       "composition": "HorizontalSegment"
       },
       {
        "intId": 4,
        "name": "verticalAlignments",
-       "composition": "VerticalSegment",
-       "multiplicity": "1..*",
-       "ordered": "byIndex"
+       "composition": "VerticalSegment"
       },
       {
        "intId": 5,
        "name": "cantPoints",
-       "composition": "CantPoint",
-       "multiplicity": "0..*",
-       "ordered": "byIndex"
+       "composition": "CantPoint"
       }
      ]
     },
@@ -747,8 +649,7 @@
       {
        "intId": 1,
        "name": "linearElementSections",
-       "composition": "LinearElementSection",
-       "multiplicity": "1..*"
+       "composition": "LinearElementSection"
       },
       {
        "intId": 2,
@@ -768,19 +669,17 @@
       {
        "intId": 2,
        "name": "startOffsetFromOrigin",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "endOffsetFromOrigin",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "appliesInBothDirections",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -790,7 +689,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -805,8 +704,7 @@
       {
        "intId": 4,
        "name": "oppositeDirProfile",
-       "composition": "SpeedProfile",
-       "multiplicity": "0..1"
+       "composition": "SpeedProfile"
       }
      ]
     },
@@ -816,7 +714,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -826,20 +724,17 @@
       {
        "intId": 3,
        "name": "fromCountryCode",
-       "dataType": "string",
-       "formatNote": "NN -> the country code in the form of two-letter system of ISO 3166-1"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "toCountryCode",
-       "dataType": "string",
-       "formatNote": "NN -> the country code in the form of two-letter system of ISO 3166-1"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -849,8 +744,7 @@
       {
        "intId": 1,
        "name": "includes",
-       "composition": "NetLinearReference",
-       "multiplicity": "1..*"
+       "composition": "NetLinearReference"
       }
      ]
     },
@@ -870,9 +764,7 @@
       {
        "intId": 3,
        "name": "hasSequence",
-       "reference": "LinearElement",
-       "multiplicity": "0..*",
-       "ordered": "byIndex"
+       "reference": "LinearElement"
       }
      ]
     },
@@ -897,7 +789,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -912,12 +804,12 @@
       {
        "intId": 4,
        "name": "isOnOriginOfElementA",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "isOnOriginOfElementB",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -927,20 +819,17 @@
       {
        "intId": 1,
        "name": "uopid",
-       "dataType": "string",
-       "formatNote": "CCAAAAAAAAAA\nThe first part  CC  is the country code in two-letter system of ISO.  \nThe second part is alphanumeric OP code within the MS. \nFor example, an OP code could be current abbreviation of name used in route books.\nIn case of borders point, the code is to be selected in the corresponding list in annex 5.1"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "opName",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "travelTimeMeasurementPoints",
-       "composition": "TravelTimeMeasurementPoint",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "TravelTimeMeasurementPoint"
       },
       {
        "intId": 4,
@@ -950,9 +839,7 @@
       {
        "intId": 5,
        "name": "platforms",
-       "composition": "Platform",
-       "multiplicity": "0..*",
-       "ordered": "byIndex"
+       "composition": "Platform"
       }
      ]
     },
@@ -962,30 +849,27 @@
       {
        "intId": 1,
        "name": "linearElementSections",
-       "composition": "LinearElementSection",
-       "multiplicity": "1..*"
+       "composition": "LinearElementSection"
       },
       {
        "intId": 2,
        "name": "distance",
-       "dataType": "uint32",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "byEmergencyBrake",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "gradientValue",
-       "dataType": "int32",
-       "unit": "permill"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "sameDir",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -995,19 +879,17 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "platformEdges",
-       "composition": "PlatformEdge",
-       "multiplicity": "1..*"
+       "composition": "PlatformEdge"
       }
      ]
     },
@@ -1017,13 +899,12 @@
       {
        "intId": 1,
        "name": "platformId",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -1033,9 +914,7 @@
       {
        "intId": 4,
        "name": "stopLocations",
-       "reference": "StopLocation",
-       "multiplicity": "1..*",
-       "ordered": "byKey"
+       "reference": "StopLocation"
       },
       {
        "intId": 5,
@@ -1050,7 +929,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1060,7 +939,7 @@
       {
        "intId": 3,
        "name": "paVersionTimestamp",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -1070,8 +949,7 @@
       {
        "intId": 5,
        "name": "loadingGaugeTypes",
-       "enumType": "LoadingGaugeType",
-       "multiplicity": "0..*"
+       "enumType": "LoadingGaugeType"
       },
       {
        "intId": 6,
@@ -1081,63 +959,52 @@
       {
        "intId": 7,
        "name": "defaultMaxCurrent",
-       "dataType": "uint32",
-       "unit": "A"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "linearElementSpeedProfiles",
-       "composition": "LinearElementSpeedProfile",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "LinearElementSpeedProfile"
       },
       {
        "intId": 9,
        "name": "linearElementGauges",
-       "composition": "LinearElementGauge",
-       "multiplicity": "0..*"
+       "composition": "LinearElementGauge"
       },
       {
        "intId": 10,
        "name": "linearElementLoadingGauges",
-       "composition": "LinearElementLoadingGauge",
-       "multiplicity": "0..*"
+       "composition": "LinearElementLoadingGauge"
       },
       {
        "intId": 11,
        "name": "trackConditions",
-       "composition": "TrackCondition",
-       "multiplicity": "0..*"
+       "composition": "TrackCondition"
       },
       {
        "intId": 12,
        "name": "currentLimitations",
-       "composition": "CurrentLimitation",
-       "multiplicity": "0..*"
+       "composition": "CurrentLimitation"
       },
       {
        "intId": 13,
        "name": "permittedBrakingDistances",
-       "composition": "PermittedBrakingDistance",
-       "multiplicity": "0..*"
+       "composition": "PermittedBrakingDistance"
       },
       {
        "intId": 14,
        "name": "tractionSystems",
-       "composition": "TractionSystem",
-       "multiplicity": "0..*"
+       "composition": "TractionSystem"
       },
       {
        "intId": 15,
        "name": "dynamicBrakeForceInhibitionAreas",
-       "composition": "LinearElementSection",
-       "multiplicity": "0..*"
+       "composition": "LinearElementSection"
       },
       {
        "intId": 16,
        "name": "limitedDynamicBrakeForces",
-       "composition": "LimitedDynamicBrakeForce",
-       "multiplicity": "0..*"
+       "composition": "LimitedDynamicBrakeForce"
       }
      ]
     },
@@ -1147,7 +1014,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1157,14 +1024,12 @@
       {
        "intId": 3,
        "name": "sgaVersionTimestamp",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "sampledLinearElementGeometries",
-       "composition": "SampledLinearElementGeometry",
-       "multiplicity": "1..*",
-       "ordered": "byKey"
+       "composition": "SampledLinearElementGeometry"
       }
      ]
     },
@@ -1174,7 +1039,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1184,23 +1049,17 @@
       {
        "intId": 3,
        "name": "slopes",
-       "composition": "SlopeSamplePoint",
-       "multiplicity": "1..*",
-       "ordered": "byIndex"
+       "composition": "SlopeSamplePoint"
       },
       {
        "intId": 4,
        "name": "curves",
-       "composition": "CurveSamplePoint",
-       "multiplicity": "1..*",
-       "ordered": "byIndex"
+       "composition": "CurveSamplePoint"
       },
       {
        "intId": 5,
        "name": "cants",
-       "composition": "CantSamplePoint",
-       "multiplicity": "1..*",
-       "ordered": "byIndex"
+       "composition": "CantSamplePoint"
       }
      ]
     },
@@ -1210,7 +1069,7 @@
       {
        "intId": 1,
        "name": "nidSP",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1220,8 +1079,7 @@
       {
        "intId": 3,
        "name": "eoaOffset",
-       "dataType": "uint32",
-       "unit": "cm"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -1231,8 +1089,7 @@
       {
        "intId": 5,
        "name": "adjacentAtotsInstance",
-       "composition": "AtoTSInstance",
-       "multiplicity": "0..1"
+       "composition": "AtoTSInstance"
       }
      ]
     },
@@ -1242,14 +1099,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "switches",
-       "reference": "Switch",
-       "multiplicity": "0..*",
-       "formatNote": "SlipCrossing can only reference two or four switches for single slip crossing and double slip crossing respectively"
+       "reference": "Switch"
       },
       {
        "intId": 3,
@@ -1259,8 +1114,7 @@
       {
        "intId": 4,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -1270,14 +1124,12 @@
       {
        "intId": 1,
        "name": "elementGeometryPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "samplePointSlope",
-       "dataType": "int32",
-       "unit": "permill"
+       "dataType": true
       }
      ]
     },
@@ -1287,8 +1139,7 @@
       {
        "intId": 1,
        "name": "absolutePositiveSpeed",
-       "dataType": "uint32",
-       "unit": "km/h"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1323,14 +1174,12 @@
       {
        "intId": 1,
        "name": "staticSpeedProfile",
-       "composition": "StaticSpeedLimit",
-       "multiplicity": "1..*"
+       "composition": "StaticSpeedLimit"
       },
       {
        "intId": 2,
        "name": "axleLoadSpeedProfiles",
-       "composition": "AxleLoadSpeedProfile",
-       "multiplicity": "0..*"
+       "composition": "AxleLoadSpeedProfile"
       }
      ]
     },
@@ -1340,20 +1189,17 @@
       {
        "intId": 1,
        "name": "pos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "speed",
-       "dataType": "uint32",
-       "unit": "km/h"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "specificStaticSpeedLimits",
-       "composition": "SpecificStaticSpeedLimit",
-       "multiplicity": "0..*"
+       "composition": "SpecificStaticSpeedLimit"
       },
       {
        "intId": 4,
@@ -1368,7 +1214,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1378,8 +1224,7 @@
       {
        "intId": 3,
        "name": "stopTrainLimit",
-       "composition": "StopTrainLimit",
-       "multiplicity": "0..1"
+       "composition": "StopTrainLimit"
       },
       {
        "intId": 4,
@@ -1394,8 +1239,7 @@
       {
        "intId": 6,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -1405,18 +1249,17 @@
       {
        "intId": 1,
        "name": "trainMaxLength",
-       "dataType": "uint32",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "trainMaxAxles",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "trainMaxWagons",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -1431,14 +1274,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "reversalTime",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -1453,8 +1294,7 @@
       {
        "intId": 5,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -1484,7 +1324,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1499,12 +1339,12 @@
       {
        "intId": 4,
        "name": "nidTP",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "tpName",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 6,
@@ -1524,32 +1364,27 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "taVersionTimestamp",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "linearElements",
-       "composition": "LinearElement",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "LinearElement"
       },
       {
        "intId": 4,
        "name": "netRelations",
-       "composition": "NetRelation",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "NetRelation"
       },
       {
        "intId": 5,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -1564,8 +1399,7 @@
       {
        "intId": 2,
        "name": "offsetFromOrigin",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       }
      ]
     },
@@ -1575,8 +1409,7 @@
       {
        "intId": 1,
        "name": "linearElementSections",
-       "composition": "LinearElementSection",
-       "multiplicity": "1..*"
+       "composition": "LinearElementSection"
       },
       {
        "intId": 2,
@@ -1591,7 +1424,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1601,35 +1434,27 @@
       {
        "intId": 3,
        "name": "tuaVersionTimestamp",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "secondaryTracks",
-       "reference": "LinearElement",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "reference": "LinearElement"
       },
       {
        "intId": 5,
        "name": "shuntingTracks",
-       "reference": "LinearElement",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "reference": "LinearElement"
       },
       {
        "intId": 6,
        "name": "preferredSameDir",
-       "reference": "LinearElement",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "reference": "LinearElement"
       },
       {
        "intId": 7,
        "name": "preferredOppositeDir",
-       "reference": "LinearElement",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "reference": "LinearElement"
       }
      ]
     },
@@ -1639,8 +1464,7 @@
       {
        "intId": 1,
        "name": "linearElementSections",
-       "composition": "LinearElementSection",
-       "multiplicity": "1..*"
+       "composition": "LinearElementSection"
       },
       {
        "intId": 2,
@@ -1655,7 +1479,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1680,7 +1504,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1695,19 +1519,17 @@
       {
        "intId": 1,
        "name": "tunnelIdentification",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "tunnelTubes",
-       "composition": "TunnelTube",
-       "multiplicity": "1..*"
+       "composition": "TunnelTube"
       }
      ]
     },
@@ -1722,8 +1544,7 @@
       {
        "intId": 2,
        "name": "crossSection",
-       "dataType": "double",
-       "unit": "m2"
+       "dataType": true
       }
      ]
     },
@@ -1733,13 +1554,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -1749,8 +1569,7 @@
       {
        "intId": 4,
        "name": "trainDetectors",
-       "reference": "TrainDetectionSystem",
-       "multiplicity": "0..*"
+       "reference": "TrainDetectionSystem"
       }
      ]
     },
@@ -1760,13 +1579,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -1781,20 +1599,17 @@
       {
        "intId": 1,
        "name": "elementGeometryPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "slope",
-       "dataType": "int32",
-       "unit": "permill"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "radius",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -1809,14 +1624,12 @@
       {
        "intId": 1,
        "name": "elementGeometryPos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "slope",
-       "dataType": "int32",
-       "unit": "permill"
+       "dataType": true
       }
      ]
     },
@@ -1846,12 +1659,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "fixed",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -1861,66 +1674,57 @@
       {
        "intId": 4,
        "name": "m_mcount",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "n_pig",
-       "dataType": "uint32",
-       "range": "0..7"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "q_updown",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "verticallyOriented",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "standardSize",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "etcsPackets",
-       "composition": "ss026.ETCSTrackToTrainPacket",
-       "multiplicity": "0..*"
+       "composition": "ss026.ETCSTrackToTrainPacket"
       },
       {
        "intId": 10,
        "name": "telegram",
-       "dataType": "string",
-       "multiplicity": "0..1",
-       "formatNote": "Binary bit string representing the encoded ETCS telegram. The value shall consist of either exactly 341 bits (short telegram) or exactly 1023 bits (long telegram)."
+       "dataType": true
       },
       {
        "intId": 11,
        "name": "telegramChecksum",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 12,
        "name": "sleeperFastening",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 13,
        "name": "baliseMountingSystem",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 14,
        "name": "designType",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 15,
@@ -1935,7 +1739,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -1945,7 +1749,7 @@
       {
        "intId": 3,
        "name": "q_link",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -1955,19 +1759,17 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "dangerPoint",
-       "reference": "DangerPoint",
-       "multiplicity": "0..1"
+       "reference": "DangerPoint"
       },
       {
        "intId": 3,
        "name": "lengthOfBufferStop",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -1982,13 +1784,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "foulingPoints",
-       "reference": "FoulingPoint",
-       "multiplicity": "1..*"
+       "reference": "FoulingPoint"
       }
      ]
     },
@@ -1998,12 +1799,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -2018,23 +1819,17 @@
       {
        "intId": 1,
        "name": "engAreas",
-       "composition": "EngArea",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "EngArea"
       },
       {
        "intId": 2,
        "name": "locationAccuracyAreas",
-       "composition": "LocationAccuracyArea",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "LocationAccuracyArea"
       },
       {
        "intId": 3,
        "name": "kmAreas",
-       "composition": "KmArea",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "KmArea"
       }
      ]
     },
@@ -2044,7 +1839,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -2059,61 +1854,47 @@
       {
        "intId": 4,
        "name": "switches",
-       "composition": "Switch",
-       "multiplicity": "0..*",
-       "formatNote": "SlipCrossing can only reference two or four switches for single slip crossing and double slip crossing respectively"
+       "composition": "Switch"
       },
       {
        "intId": 5,
        "name": "crossings",
-       "composition": "Crossing",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "Crossing"
       },
       {
        "intId": 6,
        "name": "levelCrossings",
-       "composition": "LevelCrossing",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "LevelCrossing"
       },
       {
        "intId": 7,
        "name": "baliseGroups",
-       "composition": "BaliseGroup",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "BaliseGroup"
       },
       {
        "intId": 8,
        "name": "sleepers",
-       "composition": "Sleepers",
-       "multiplicity": "0..*"
+       "composition": "Sleepers"
       },
       {
        "intId": 9,
        "name": "trackUsagePaths",
-       "composition": "TrackUsagePath",
-       "multiplicity": "0..*"
+       "composition": "TrackUsagePath"
       },
       {
        "intId": 10,
        "name": "dangerPoints",
-       "composition": "DangerPoint",
-       "multiplicity": "0..*"
+       "composition": "DangerPoint"
       },
       {
        "intId": 11,
        "name": "foulingPoints",
-       "composition": "FoulingPoint",
-       "multiplicity": "0..*"
+       "composition": "FoulingPoint"
       },
       {
        "intId": 12,
        "name": "bufferStops",
-       "composition": "BufferStop",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "BufferStop"
       }
      ]
     },
@@ -2123,13 +1904,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -2144,20 +1924,17 @@
       {
        "intId": 1,
        "name": "pos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "kilometer",
-       "dataType": "double",
-       "unit": "km"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "kmPostName",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -2167,7 +1944,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -2177,9 +1954,7 @@
       {
        "intId": 3,
        "name": "linearElementKm",
-       "composition": "LinearElementKm",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "LinearElementKm"
       }
      ]
     },
@@ -2189,13 +1964,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "dangerPoints",
-       "reference": "DangerPoint",
-       "multiplicity": "1..*"
+       "reference": "DangerPoint"
       }
      ]
     },
@@ -2205,7 +1979,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -2215,9 +1989,7 @@
       {
        "intId": 3,
        "name": "offsetAccuracies",
-       "composition": "OffsetAccuracy",
-       "multiplicity": "0..*",
-       "ordered": "byIndex"
+       "composition": "OffsetAccuracy"
       }
      ]
     },
@@ -2232,9 +2004,7 @@
       {
        "intId": 2,
        "name": "kilometricPosts",
-       "composition": "KilometricPost",
-       "multiplicity": "0..*",
-       "ordered": "byIndex"
+       "composition": "KilometricPost"
       }
      ]
     },
@@ -2244,7 +2014,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -2254,8 +2024,7 @@
       {
        "intId": 3,
        "name": "accuracyProfiles",
-       "composition": "LinearElementAccuracyProfile",
-       "multiplicity": "0..*"
+       "composition": "LinearElementAccuracyProfile"
       }
      ]
     },
@@ -2265,14 +2034,12 @@
       {
        "intId": 1,
        "name": "offset",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "accuracy",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       }
      ]
     },
@@ -2282,13 +2049,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "linearElementSections",
-       "composition": "infra.LinearElementSection",
-       "multiplicity": "1..*"
+       "composition": "infra.LinearElementSection"
       },
       {
        "intId": 3,
@@ -2303,37 +2069,32 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "foulingPoints",
-       "reference": "FoulingPoint",
-       "multiplicity": "1..*"
+       "reference": "FoulingPoint"
       },
       {
        "intId": 3,
        "name": "tipShift",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "bladeLength",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "routeRequiresPointRight",
-       "reference": "TrackUsagePath",
-       "multiplicity": "0..*"
+       "reference": "TrackUsagePath"
       },
       {
        "intId": 6,
        "name": "routeRequiresPointLeft",
-       "reference": "TrackUsagePath",
-       "multiplicity": "0..*"
+       "reference": "TrackUsagePath"
       }
      ]
     },
@@ -2343,28 +2104,22 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "switches",
-       "reference": "Switch",
-       "multiplicity": "0..*",
-       "formatNote": "SlipCrossing can only reference two or four switches for single slip crossing and double slip crossing respectively"
+       "reference": "Switch"
       },
       {
        "intId": 3,
        "name": "derailers",
-       "reference": "infra.Derailer",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "reference": "infra.Derailer"
       },
       {
        "intId": 4,
        "name": "levelCrossings",
-       "reference": "LevelCrossing",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "reference": "LevelCrossing"
       },
       {
        "intId": 5,
@@ -2374,8 +2129,7 @@
       {
        "intId": 6,
        "name": "precedingTrackUsagePath",
-       "reference": "TrackUsagePath",
-       "multiplicity": "0..1"
+       "reference": "TrackUsagePath"
       }
      ]
     }
@@ -2395,32 +2149,32 @@
       {
        "intId": 2,
        "name": "x",
-       "dataType": "double"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "y",
-       "dataType": "double"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "z",
-       "dataType": "double"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "accX",
-       "dataType": "double"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "accY",
-       "dataType": "double"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "accZ",
-       "dataType": "double"
+       "dataType": true
       }
      ]
     },
@@ -2480,44 +2234,42 @@
       {
        "intId": 1,
        "name": "pos",
-       "dataType": "double",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "x",
-       "dataType": "double"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "y",
-       "dataType": "double"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "z",
-       "dataType": "double"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "accPos",
-       "dataType": "uint32",
-       "unit": "mm"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "accX",
-       "dataType": "double"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "accY",
-       "dataType": "double"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "accZ",
-       "dataType": "double"
+       "dataType": true
       }
      ]
     },
@@ -2527,7 +2279,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -2537,9 +2289,7 @@
       {
        "intId": 3,
        "name": "coordinates",
-       "composition": "LinearElementCoordinate",
-       "multiplicity": "2..*",
-       "ordered": "byIndex"
+       "composition": "LinearElementCoordinate"
       }
      ]
     },
@@ -2549,41 +2299,37 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "versionTimestamp",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "areaId",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "epsg",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "linearElementProjections",
-       "composition": "LinearElementProjection",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "LinearElementProjection"
       },
       {
        "intId": 7,
        "name": "functionalElements",
-       "composition": "FunctionalElementProjection",
-       "multiplicity": "0..*"
+       "composition": "FunctionalElementProjection"
       }
      ]
     },
@@ -2593,9 +2339,7 @@
       {
        "intId": 1,
        "name": "maps",
-       "composition": "Map",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "Map"
       }
      ]
     }
@@ -2610,7 +2354,7 @@
       {
        "intId": 1,
        "name": "timeValue",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -2625,37 +2369,27 @@
       {
        "intId": 1,
        "name": "maxAvailableTractiveEffort",
-       "dataType": "uint32",
-       "unit": "N",
-       "range": "0..3000"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "maxAvailableTractivePower",
-       "dataType": "uint32",
-       "unit": "W",
-       "range": "0..32000"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "maxAvailableDynamicBrakeForce",
-       "dataType": "uint32",
-       "unit": "N",
-       "range": "0..3000"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "maxAvailableDynamicBrakePower",
-       "dataType": "uint32",
-       "unit": "W",
-       "range": "0..32000"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "maxAvailableServiceBrakeForce",
-       "dataType": "uint32",
-       "unit": "N",
-       "range": "0..3000"
+       "dataType": true
       },
       {
        "intId": 6,
@@ -2690,13 +2424,12 @@
       {
        "intId": 12,
        "name": "availableAdhesionPhysicalValue",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 13,
        "name": "additionalData",
-       "dataType": "uint32",
-       "multiplicity": "0..254"
+       "dataType": true
       }
      ]
     },
@@ -2706,7 +2439,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -2736,12 +2469,12 @@
       {
        "intId": 2,
        "name": "centralisedOpening",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "automaticClosing",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -2756,8 +2489,7 @@
       {
        "intId": 2,
        "name": "lastPassengerExchangeTime",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       }
      ]
     },
@@ -2767,14 +2499,12 @@
       {
        "intId": 1,
        "name": "trainLength",
-       "dataType": "uint32",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "maxSpeed",
-       "dataType": "uint32",
-       "unit": "km/h"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -2794,20 +2524,17 @@
       {
        "intId": 6,
        "name": "nominalRotatingMass",
-       "dataType": "uint32",
-       "unit": "percent",
-       "range": "0..16"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "brakePercentage",
-       "dataType": "uint32",
-       "unit": "percent"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "preconfiguredBrakingModel",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 9,
@@ -2827,7 +2554,7 @@
       {
        "intId": 2,
        "name": "arrival",
-       "dataType": "timestamp"
+       "dataType": true
       }
      ]
     },
@@ -2852,7 +2579,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -2877,32 +2604,27 @@
       {
        "intId": 6,
        "name": "pathToNextEvent",
-       "reference": "infra.LinearElement",
-       "multiplicity": "0..*",
-       "ordered": "byIndex"
+       "reference": "infra.LinearElement"
       },
       {
        "intId": 7,
        "name": "stopDescription",
-       "composition": "StopDescription",
-       "multiplicity": "0..1"
+       "composition": "StopDescription"
       },
       {
        "intId": 8,
        "name": "scheduledArrival",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "scheduledArrivalWindow",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 10,
        "name": "startsAfterEvents",
-       "composition": "OperationalEventRef",
-       "multiplicity": "0..*"
+       "composition": "OperationalEventRef"
       }
      ]
     },
@@ -2982,12 +2704,12 @@
       {
        "intId": 2,
        "name": "operationalPlanIssuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -2997,14 +2719,12 @@
       {
        "intId": 5,
        "name": "failureReason",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "info",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -3014,7 +2734,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -3024,8 +2744,7 @@
       {
        "intId": 3,
        "name": "riskPaths",
-       "composition": "infra.NetLinearReference",
-       "multiplicity": "0..*"
+       "composition": "infra.NetLinearReference"
       },
       {
        "intId": 4,
@@ -3035,20 +2754,17 @@
       {
        "intId": 5,
        "name": "mpOnboardOperatingModes",
-       "composition": "MpOnboardOperatingMode",
-       "multiplicity": "0..*"
+       "composition": "MpOnboardOperatingMode"
       },
       {
        "intId": 6,
        "name": "mpSpeeds",
-       "composition": "MpSpeed",
-       "multiplicity": "1..*"
+       "composition": "MpSpeed"
       },
       {
        "intId": 7,
        "name": "excludedSTAForFlankProtection",
-       "reference": "tp.SwitchableTracksideAsset",
-       "multiplicity": "0..*"
+       "reference": "tp.SwitchableTracksideAsset"
       },
       {
        "intId": 8,
@@ -3058,8 +2774,7 @@
       {
        "intId": 9,
        "name": "pendingCooperativeShorteningRequests",
-       "composition": "CooperativeShorteningRequest",
-       "multiplicity": "0..*"
+       "composition": "CooperativeShorteningRequest"
       }
      ]
     },
@@ -3114,8 +2829,7 @@
       {
        "intId": 1,
        "name": "vMax",
-       "dataType": "uint32",
-       "unit": "km/h"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -3130,12 +2844,12 @@
       {
        "intId": 1,
        "name": "contentType",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "content",
-       "dataType": "bytes"
+       "dataType": true
       }
      ]
     },
@@ -3210,17 +2924,17 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "operationalPlanIssuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -3230,8 +2944,7 @@
       {
        "intId": 5,
        "name": "rejectReason",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -3241,41 +2954,37 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "configurationDataVersionRef",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "includesEndOfJourney",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "operationalTrainUnits",
-       "composition": "TrainUnit",
-       "multiplicity": "1..*"
+       "composition": "TrainUnit"
       },
       {
        "intId": 6,
        "name": "movementEvents",
-       "composition": "MovementEvent",
-       "multiplicity": "1..*",
-       "ordered": "byIndex"
+       "composition": "MovementEvent"
       },
       {
        "intId": 7,
        "name": "movementRestrictions",
-       "composition": "MovementRestriction",
-       "multiplicity": "0..*"
+       "composition": "MovementRestriction"
       }
      ]
     },
@@ -3305,23 +3014,22 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "configurationDataVersionRef",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "restrictionEvents",
-       "composition": "UsageRestrictionEvent",
-       "multiplicity": "1..*"
+       "composition": "UsageRestrictionEvent"
       }
      ]
     },
@@ -3331,23 +3039,22 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "configurationDataVersionRef",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "warningMeasureEvents",
-       "composition": "WarningMeasureEvent",
-       "multiplicity": "1..*"
+       "composition": "WarningMeasureEvent"
       }
      ]
     },
@@ -3357,23 +3064,17 @@
       {
        "intId": 1,
        "name": "operationalPlanMovements",
-       "composition": "OperationalPlanMovement",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "OperationalPlanMovement"
       },
       {
        "intId": 2,
        "name": "operationalPlanUsageRestrictions",
-       "composition": "OperationalPlanUsageRestriction",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "OperationalPlanUsageRestriction"
       },
       {
        "intId": 3,
        "name": "operationalPlanWarningMeasures",
-       "composition": "OperationalPlanWarningMeasure",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "OperationalPlanWarningMeasure"
       }
      ]
     },
@@ -3388,8 +3089,7 @@
       {
        "intId": 2,
        "name": "description",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -3404,34 +3104,27 @@
       {
        "intId": 1,
        "name": "evnIdentifier",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "passengerLoad",
-       "dataType": "uint32",
-       "unit": "percent"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "mass",
-       "dataType": "uint32",
-       "unit": "kg",
-       "range": "0..150000"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "maxCurrentConsumption",
-       "dataType": "uint32",
-       "unit": "A",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "physicalVehicles",
-       "composition": "PhysicalVehicle",
-       "multiplicity": "0..255",
-       "ordered": "byIndex"
+       "composition": "PhysicalVehicle"
       }
      ]
     },
@@ -3441,39 +3134,32 @@
       {
        "intId": 1,
        "name": "trainRunningNumber",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "additionalTrainNumber",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "dailyReferenceTrainId",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "leadingNidEngine",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..16777215"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "companyId",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "startDate",
-       "dataType": "date",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -3483,14 +3169,12 @@
       {
        "intId": 1,
        "name": "evnIdentifier",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "mass",
-       "dataType": "uint32",
-       "unit": "kg",
-       "range": "0..150000"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -3500,29 +3184,22 @@
       {
        "intId": 4,
        "name": "doorDataLeft",
-       "composition": "DoorData",
-       "multiplicity": "0..7",
-       "ordered": "byIndex"
+       "composition": "DoorData"
       },
       {
        "intId": 5,
        "name": "doorDataRight",
-       "composition": "DoorData",
-       "multiplicity": "0..7",
-       "ordered": "byIndex"
+       "composition": "DoorData"
       },
       {
        "intId": 6,
        "name": "passengerLoad",
-       "dataType": "uint32",
-       "unit": "percent"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "pantographsStates",
-       "enumType": "PantographState",
-       "multiplicity": "0..7",
-       "ordered": "byIndex"
+       "enumType": "PantographState"
       }
      ]
     },
@@ -3542,17 +3219,17 @@
       {
        "intId": 3,
        "name": "nonStandstill",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "trackClosure",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "operationalRadioHole",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 6,
@@ -3562,38 +3239,37 @@
       {
        "intId": 7,
        "name": "atoInhibition",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "maxCurrent",
-       "dataType": "uint32",
-       "unit": "A"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "soundHorn",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 10,
        "name": "nonSwitchability",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 11,
        "name": "safetyCriticalCommandOnly",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 12,
        "name": "manualOperationOnly",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 13,
        "name": "operationallyNonStandstill",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -3603,8 +3279,7 @@
       {
        "intId": 1,
        "name": "linearReference",
-       "composition": "infra.NetLinearReference",
-       "multiplicity": "0..1"
+       "composition": "infra.NetLinearReference"
       },
       {
        "intId": 2,
@@ -3629,18 +3304,17 @@
       {
        "intId": 3,
        "name": "maxCurrent",
-       "dataType": "uint32",
-       "unit": "A"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "atoInhibition",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "dasInhibition",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 6,
@@ -3655,13 +3329,12 @@
       {
        "intId": 1,
        "name": "maxSpeed",
-       "dataType": "uint32",
-       "unit": "km/h"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "restrictionEndsAtTrainFront",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -3671,42 +3344,37 @@
       {
        "intId": 1,
        "name": "activities",
-       "composition": "MovementEventActivity",
-       "multiplicity": "0..*",
-       "ordered": "byIndex"
+       "composition": "MovementEventActivity"
       },
       {
        "intId": 2,
        "name": "doorActivity",
-       "composition": "DoorActivity",
-       "multiplicity": "0..1"
+       "composition": "DoorActivity"
       },
       {
        "intId": 3,
        "name": "relaxedCoupler",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "holdTrain",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "scheduledDeparture",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "scheduledMinDwellTime",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "additionalEventTimes",
-       "composition": "AdditionalEventTime",
-       "multiplicity": "0..5"
+       "composition": "AdditionalEventTime"
       }
      ]
     },
@@ -3721,15 +3389,12 @@
       {
        "intId": 2,
        "name": "etcsSystemVersions",
-       "dataType": "string",
-       "multiplicity": "1..*",
-       "formatNote": "The value shall be provided as a string in the format <integer>.<integer> (e.g. '1.0', '3.12')"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "onboardExtensions",
-       "composition": "OnBoardExtension",
-       "multiplicity": "0..*"
+       "composition": "OnBoardExtension"
       }
      ]
     },
@@ -3739,7 +3404,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -3764,7 +3429,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -3779,8 +3444,7 @@
       {
        "intId": 4,
        "name": "switchableTracksideAssetSectionState",
-       "composition": "SwitchableTracksideAssetSectionState",
-       "multiplicity": "0..*"
+       "composition": "SwitchableTracksideAssetSectionState"
       }
      ]
     },
@@ -3795,9 +3459,7 @@
       {
        "intId": 2,
        "name": "countryTractionId",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       }
      ]
     },
@@ -3807,14 +3469,12 @@
       {
        "intId": 1,
        "name": "axleLoadCategories",
-       "enumType": "LoadCapabilityLineCategories",
-       "multiplicity": "0..*"
+       "enumType": "LoadCapabilityLineCategories"
       },
       {
        "intId": 2,
        "name": "cantDeficiencyCategories",
-       "enumType": "CantDeficiencies",
-       "multiplicity": "0..*"
+       "enumType": "CantDeficiencies"
       }
      ]
     },
@@ -3824,29 +3484,27 @@
       {
        "intId": 1,
        "name": "obuIdentifier",
-       "dataType": "uint32",
-       "range": "0..16777215"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "movementPermission",
-       "composition": "MovementPermission",
-       "multiplicity": "0..1"
+       "composition": "MovementPermission"
       },
       {
        "intId": 5,
        "name": "safeTrainLength",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "communicationActive",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "trainRunningNumber",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 9,
@@ -3866,8 +3524,7 @@
       {
        "intId": 13,
        "name": "speed",
-       "dataType": "uint32",
-       "unit": "km/h"
+       "dataType": true
       },
       {
        "intId": 14,
@@ -3897,28 +3554,22 @@
       {
        "intId": 3,
        "name": "operationalConsists",
-       "composition": "OperationalConsist",
-       "multiplicity": "1..*",
-       "ordered": "byIndex"
+       "composition": "OperationalConsist"
       },
       {
        "intId": 4,
        "name": "nominalRotatingMass",
-       "dataType": "uint32",
-       "unit": "percent",
-       "range": "0..16"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "regularBrakeWeightPercentage",
-       "dataType": "uint32",
-       "unit": "permill"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "emergencyBrakeWeightPercentage",
-       "dataType": "uint32",
-       "unit": "permill"
+       "dataType": true
       },
       {
        "intId": 7,
@@ -3938,8 +3589,7 @@
       {
        "intId": 10,
        "name": "scheduledTrainLength",
-       "dataType": "uint32",
-       "unit": "m"
+       "dataType": true
       }
      ]
     },
@@ -3954,12 +3604,12 @@
       {
        "intId": 2,
        "name": "actualTrainUnitIndex",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "targetTrainUnitIndex",
-       "dataType": "uint32"
+       "dataType": true
       }
      ]
     },
@@ -3969,13 +3619,12 @@
       {
        "intId": 1,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "operationalPlanMovement",
-       "reference": "OperationalPlanMovement",
-       "multiplicity": "0..1"
+       "reference": "OperationalPlanMovement"
       },
       {
        "intId": 3,
@@ -3985,52 +3634,42 @@
       {
        "intId": 4,
        "name": "mass",
-       "dataType": "uint32",
-       "unit": "kg"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "outsideTemperature",
-       "dataType": "int32",
-       "unit": "degree"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "etcsData",
-       "composition": "EtcsDataAto",
-       "multiplicity": "0..1"
+       "composition": "EtcsDataAto"
       },
       {
        "intId": 7,
        "name": "passengerLoad",
-       "dataType": "uint32",
-       "unit": "percent",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "lastPassengerExchangeTime",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "elapsedStartPassengerExchange",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 10,
        "name": "additionalTrainData",
-       "composition": "AdditionalTrainData",
-       "multiplicity": "0..1"
+       "composition": "AdditionalTrainData"
       },
       {
        "intId": 11,
        "name": "physicalConsists",
-       "composition": "PhysicalConsist",
-       "multiplicity": "0..255",
-       "ordered": "byIndex"
+       "composition": "PhysicalConsist"
       }
      ]
     },
@@ -4040,13 +3679,12 @@
       {
        "intId": 1,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "operationalPlanMovement",
-       "reference": "OperationalPlanMovement",
-       "multiplicity": "0..1"
+       "reference": "OperationalPlanMovement"
       },
       {
        "intId": 3,
@@ -4056,79 +3694,72 @@
       {
        "intId": 4,
        "name": "atoState",
-       "enumType": "AtoState"
+       "enumType": "ATOState"
       },
       {
        "intId": 5,
        "name": "routingError",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "nextStoppingPointSkip",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "lowAdhesionReportedByDriver",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "operationalConditionsFulfillment",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "isMoving",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 10,
        "name": "unableToStopAtNextStoppingPoint",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 11,
        "name": "isSlipping",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 12,
        "name": "speed",
-       "dataType": "uint32",
-       "unit": "km/h"
+       "dataType": true
       },
       {
        "intId": 13,
        "name": "trainLength",
-       "dataType": "uint32",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 14,
        "name": "driverId",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 15,
        "name": "frontPosition",
-       "composition": "infra.NetPointReference",
-       "multiplicity": "0..1"
+       "composition": "infra.NetPointReference"
       },
       {
        "intId": 16,
        "name": "eventHandling",
-       "composition": "EventHandling",
-       "multiplicity": "0..1"
+       "composition": "EventHandling"
       },
       {
        "intId": 17,
        "name": "eventEstimations",
-       "composition": "EventEstimation",
-       "multiplicity": "0..*",
-       "ordered": "byIndex"
+       "composition": "EventEstimation"
       }
      ]
     },
@@ -4138,13 +3769,12 @@
       {
        "intId": 1,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "operationalPlanMovement",
-       "reference": "OperationalPlanMovement",
-       "multiplicity": "0..1"
+       "reference": "OperationalPlanMovement"
       },
       {
        "intId": 3,
@@ -4159,7 +3789,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -4169,14 +3799,12 @@
       {
        "intId": 3,
        "name": "associatedTrainObject",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "recordedTrainLength",
-       "dataType": "uint32",
-       "unit": "m"
+       "dataType": true
       },
       {
        "intId": 5,
@@ -4196,7 +3824,7 @@
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       }
      ]
     },
@@ -4206,8 +3834,7 @@
       {
        "intId": 1,
        "name": "linearElementSections",
-       "composition": "infra.LinearElementSection",
-       "multiplicity": "1..*"
+       "composition": "infra.LinearElementSection"
       },
       {
        "intId": 2,
@@ -4227,29 +3854,27 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "activationTime",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "deactivationTime",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "usageRestriction",
-       "composition": "UsageRestriction",
-       "multiplicity": "1..*"
+       "composition": "UsageRestriction"
       },
       {
        "intId": 5,
        "name": "startsAfterEvents",
-       "composition": "OperationalEventRef",
-       "multiplicity": "0..*"
+       "composition": "OperationalEventRef"
       }
      ]
     },
@@ -4264,12 +3889,12 @@
       {
        "intId": 2,
        "name": "operationalPlanIssuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -4279,14 +3904,12 @@
       {
        "intId": 5,
        "name": "failureReason",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "info",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -4296,13 +3919,12 @@
       {
        "intId": 1,
        "name": "usageRestrictionEvent",
-       "reference": "UsageRestrictionEvent",
-       "multiplicity": "0..1"
+       "reference": "UsageRestrictionEvent"
       },
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -4332,7 +3954,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -4342,13 +3964,12 @@
       {
        "intId": 3,
        "name": "usageRestriction",
-       "composition": "UsageRestriction",
-       "multiplicity": "0..1"
+       "composition": "UsageRestriction"
       },
       {
        "intId": 4,
        "name": "unsupervisedTrainsInRestrictionArea",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -4368,17 +3989,12 @@
       {
        "intId": 3,
        "name": "trainLength",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..4095"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "vMaxTrain",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 5,
@@ -4398,21 +4014,17 @@
       {
        "intId": 8,
        "name": "axleNumber",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "tractionVoltage",
-       "composition": "TractionVoltage",
-       "multiplicity": "0..31"
+       "composition": "TractionVoltage"
       },
       {
        "intId": 10,
        "name": "nidNtc",
-       "dataType": "uint32",
-       "multiplicity": "0..31",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -4427,8 +4039,7 @@
       {
        "intId": 2,
        "name": "warningDevices",
-       "composition": "WarningDevice",
-       "multiplicity": "1..*"
+       "composition": "WarningDevice"
       }
      ]
     },
@@ -4438,7 +4049,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -4448,8 +4059,7 @@
       {
        "intId": 3,
        "name": "warningArea",
-       "composition": "WarningArea",
-       "multiplicity": "0..1"
+       "composition": "WarningArea"
       }
      ]
     },
@@ -4459,7 +4069,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -4474,17 +4084,17 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "activationTime",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "deactivationTime",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -4494,8 +4104,7 @@
       {
        "intId": 5,
        "name": "startsAfterEvents",
-       "composition": "OperationalEventRef",
-       "multiplicity": "0..*"
+       "composition": "OperationalEventRef"
       }
      ]
     },
@@ -4510,12 +4119,12 @@
       {
        "intId": 2,
        "name": "operationalPlanIssuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -4525,14 +4134,12 @@
       {
        "intId": 5,
        "name": "failureReason",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "info",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -4542,13 +4149,12 @@
       {
        "intId": 1,
        "name": "warningMeasureEvent",
-       "reference": "WarningMeasureEvent",
-       "multiplicity": "0..1"
+       "reference": "WarningMeasureEvent"
       },
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -4583,13 +4189,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -4599,8 +4204,7 @@
       {
        "intId": 4,
        "name": "controlledBy",
-       "composition": "Controller",
-       "multiplicity": "0..1"
+       "composition": "Controller"
       }
      ]
     },
@@ -4635,37 +4239,32 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "iPAddress",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "rastaId",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "portNumber",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "eulynxBaseline",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "ocVersion",
-       "dataType": "uint32",
-       "multiplicity": "0..1"
+       "dataType": true
       }
      ]
     },
@@ -4675,7 +4274,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -4685,20 +4284,17 @@
       {
        "intId": 3,
        "name": "acknowledgementDistance",
-       "dataType": "uint32",
-       "multiplicity": "0..*"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "maxTransitionSpeed",
-       "dataType": "uint32",
-       "multiplicity": "0..*"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "offsetTransitionUnreachable",
-       "dataType": "uint32",
-       "multiplicity": "0..*"
+       "dataType": true
       }
      ]
     },
@@ -4708,13 +4304,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "controlledInfraElements",
-       "composition": "ControlledInfraElement",
-       "multiplicity": "1..*"
+       "composition": "ControlledInfraElement"
       },
       {
        "intId": 3,
@@ -4734,25 +4329,22 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "linearReferences",
-       "composition": "infra.LinearElementSection",
-       "multiplicity": "1..*"
+       "composition": "infra.LinearElementSection"
       },
       {
        "intId": 4,
        "name": "dependencies",
-       "reference": "FoulingSection",
-       "multiplicity": "1..*"
+       "reference": "FoulingSection"
       }
      ]
     },
@@ -4762,20 +4354,17 @@
       {
        "intId": 1,
        "name": "conTFlashPeriod",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "outputChannelConfigurationData",
-       "composition": "OutputChannelConfigurationData",
-       "multiplicity": "0..*"
+       "composition": "OutputChannelConfigurationData"
       },
       {
        "intId": 3,
        "name": "inputChannelConfigurationData",
-       "composition": "InputChannelConfigurationData",
-       "multiplicity": "0..*"
+       "composition": "InputChannelConfigurationData"
       }
      ]
     },
@@ -4785,34 +4374,32 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "type",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "physicalOutputMonitored",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "conTMessageDelayTime",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "conTMaxSwitchingPeriod",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "debouncingTime",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       }
      ]
     },
@@ -4827,85 +4414,77 @@
       {
        "intId": 2,
        "name": "conTmaxClosureTimer",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "conTPdiLossDeactivationTimer",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "closureTimeUsed",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "preActivation",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "detectionElementUsed",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "detectionElementsNumber",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "indexDetectionElemtents",
-       "dataType": "uint32",
-       "multiplicity": "0..*"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "obstacleDetectionUsed",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 10,
        "name": "lcIsolationFunctionUsed",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 11,
        "name": "localOperationHandover",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 12,
        "name": "indexLocalOperationsHandovers",
-       "dataType": "uint32",
-       "multiplicity": "0..*"
+       "dataType": true
       },
       {
        "intId": 13,
        "name": "triggersCriticalFailure",
-       "dataType": "string",
-       "multiplicity": "0..*"
+       "dataType": true
       },
       {
        "intId": 14,
        "name": "triggersNonCriticalFailure",
-       "dataType": "string",
-       "multiplicity": "0..*"
+       "dataType": true
       },
       {
        "intId": 15,
        "name": "localDeactivationRequests",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 16,
        "name": "indexLocalDeactivationRequests",
-       "dataType": "uint32",
-       "multiplicity": "0..*",
-       "unit": "s"
+       "dataType": true
       }
      ]
     },
@@ -4915,40 +4494,37 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "type",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "physicalOutputMonitored",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "flashing",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "conTActivationDelayOn",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "conTActivationDelayOff",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "conTFlashDutyCycle",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       }
      ]
     },
@@ -4993,29 +4569,27 @@
       {
        "intId": 2,
        "name": "conTmaxPointOperation",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "numberPointMachine",
-       "dataType": "uint32"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "unintended",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "redrive",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "switchMachineConfiguration",
-       "composition": "SwitchMachineConfiguration",
-       "multiplicity": "1..*"
+       "composition": "SwitchMachineConfiguration"
       }
      ]
     },
@@ -5025,17 +4599,17 @@
       {
        "intId": 1,
        "name": "switchMachineType",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "interfaceType",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "crucial",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -5045,19 +4619,17 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "switchableTracksideAssetSections",
-       "composition": "SwitchableTracksideAssetSection",
-       "multiplicity": "1..*"
+       "composition": "SwitchableTracksideAssetSection"
       },
       {
        "intId": 4,
@@ -5072,14 +4644,12 @@
       {
        "intId": 6,
        "name": "switchableTracksideAssetsDependencies",
-       "dataType": "uint32",
-       "multiplicity": "0..*"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "runTime",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       }
      ]
     },
@@ -5089,13 +4659,12 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "name",
-       "dataType": "string",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -5105,8 +4674,7 @@
       {
        "intId": 4,
        "name": "maxFlankProtectionSpeed",
-       "dataType": "uint32",
-       "unit": "km/h"
+       "dataType": true
       }
      ]
     },
@@ -5116,19 +4684,17 @@
       {
        "intId": 1,
        "name": "abilityToForceTvpsClear",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "tvpSectionConfigurationData",
-       "composition": "TvpSectionConfigurationData",
-       "multiplicity": "0..*"
+       "composition": "TvpSectionConfigurationData"
       },
       {
        "intId": 3,
        "name": "trainDetectorConfigurationData",
-       "composition": "TrainDetectorConfigurationData",
-       "multiplicity": "0..*"
+       "composition": "TrainDetectorConfigurationData"
       }
      ]
     },
@@ -5143,7 +4709,7 @@
       {
        "intId": 2,
        "name": "directionOfPassing",
-       "dataType": "string"
+       "dataType": true
       }
      ]
     },
@@ -5153,9 +4719,7 @@
       {
        "intId": 1,
        "name": "tpArea",
-       "composition": "TrainProtectionArea",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "TrainProtectionArea"
       }
      ]
     },
@@ -5165,7 +4729,7 @@
       {
        "intId": 1,
        "name": "id",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -5175,44 +4739,32 @@
       {
        "intId": 3,
        "name": "switchableTracksideAssets",
-       "composition": "SwitchableTracksideAsset",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "SwitchableTracksideAsset"
       },
       {
        "intId": 4,
        "name": "allocationSections",
-       "composition": "FoulingSection",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "FoulingSection"
       },
       {
        "intId": 5,
        "name": "fieldObjectControllers",
-       "composition": "FieldObjectController",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "FieldObjectController"
       },
       {
        "intId": 6,
        "name": "areaOfControl",
-       "composition": "AreaOfControl",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "AreaOfControl"
       },
       {
        "intId": 7,
        "name": "etcsMarkers",
-       "composition": "ETCSMarker",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "ETCSMarker"
       },
       {
        "intId": 8,
        "name": "controllers",
-       "composition": "Controller",
-       "multiplicity": "0..*",
-       "ordered": "byKey"
+       "composition": "Controller"
       }
      ]
     },
@@ -5227,53 +4779,47 @@
       {
        "intId": 2,
        "name": "drfcCommandUsed",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "uflCommandUsed",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "permissibleFcModes",
-       "dataType": "string"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "conTInhibitionTimer",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "conTDealyOfNotificationOfAvailability",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "conTMaxfcPOrFcPA",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "conTMinfcPOrFcPA",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "conTTdpDelay",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 10,
        "name": "conTTdpUnidentifiedPatternDelay",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       }
      ]
     }
@@ -5293,10 +4839,7 @@
       {
        "intId": 2,
        "name": "v_axleLoad",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       }
      ]
     },
@@ -5306,30 +4849,22 @@
       {
        "intId": 1,
        "name": "d_axleload",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "l_axleload",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "q_front",
-       "dataType": "boolean",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "axleLoadRestrictions",
-       "composition": "AxleLoadRestriction",
-       "multiplicity": "0..31"
+       "composition": "AxleLoadRestriction"
       }
      ]
     },
@@ -5339,17 +4874,12 @@
       {
        "intId": 1,
        "name": "l_nvkrint",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..2700",
-       "formatNote": "one of 0, 25, 50, 75, 100, 150, 200, 300, 400, (steps of 100m) ... 2700"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "m_nvkrint",
-       "dataType": "decimal",
-       "range": "0.00..1.55",
-       "formatNote": "N.NN value must be a multiple of 0.05"
+       "dataType": true
       }
      ]
     },
@@ -5359,15 +4889,12 @@
       {
        "intId": 1,
        "name": "nid_c",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_bg",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       }
      ]
     },
@@ -5377,16 +4904,12 @@
       {
        "intId": 1,
        "name": "d_trackcond",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "l_trackcond",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -5401,16 +4924,12 @@
       {
        "intId": 1,
        "name": "d_trackcond",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "l_trackcond",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       }
      ]
     },
@@ -5420,21 +4939,17 @@
       {
        "intId": 1,
        "name": "packetId",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "q_dir",
-       "enumType": "QDir",
-       "multiplicity": "0..1"
+       "enumType": "QDir"
       },
       {
        "intId": 3,
        "name": "q_scale",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..2"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -5449,8 +4964,7 @@
       {
        "intId": 1,
        "name": "nid_vbcmk",
-       "dataType": "uint32",
-       "range": "0..63"
+       "dataType": true
       }
      ]
     },
@@ -5460,32 +4974,27 @@
       {
        "intId": 1,
        "name": "d_rbctr",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_c",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "nid_rbc",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "rbcPhone",
-       "dataType": "string",
-       "formatNote": "NNNN NNNN NNNN NNNN with N a decimal number (0-9)"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "q_sleepsession",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -5495,7 +5004,7 @@
       {
        "intId": 1,
        "name": "q_aspect",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -5505,46 +5014,37 @@
       {
        "intId": 1,
        "name": "q_riu",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_c",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "nid_riu",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "rbcPhone",
-       "dataType": "string",
-       "formatNote": "NNNN NNNN NNNN NNNN with N a decimal number (0-9)"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "d_infill",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "nid_c_next",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "nid_bg",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..16383"
+       "dataType": true
       }
      ]
     },
@@ -5554,33 +5054,27 @@
       {
        "intId": 1,
        "name": "nid_loop",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_loop",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "l_loop",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "q_loopdir",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "q_sscode",
-       "dataType": "uint32",
-       "range": "0..15"
+       "dataType": true
       }
      ]
     },
@@ -5594,15 +5088,12 @@
       {
        "intId": 1,
        "name": "nid_c",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_bg",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       }
      ]
     },
@@ -5612,7 +5103,7 @@
       {
        "intId": 1,
        "name": "q_srstop",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -5622,16 +5113,12 @@
       {
        "intId": 1,
        "name": "d_startreverse",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "l_reversearea",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       }
      ]
     },
@@ -5641,17 +5128,12 @@
       {
        "intId": 1,
        "name": "d_reverse",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "v_reverse",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       }
      ]
     },
@@ -5661,8 +5143,7 @@
       {
        "intId": 1,
        "name": "nid_operational",
-       "dataType": "string",
-       "formatNote": "Binary Coded Decimal NNNN NNNN with N a decimal number (0-9). seeTSI CCS Subset 26, chapter 7. 7.5.1.92"
+       "dataType": true
       }
      ]
     },
@@ -5672,14 +5153,12 @@
       {
        "intId": 1,
        "name": "q_gdir",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "g_tsr",
-       "dataType": "uint32",
-       "unit": "permill",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -5693,103 +5172,72 @@
       {
        "intId": 1,
        "name": "v_ema",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "t_ema",
-       "dataType": "uint32",
-       "unit": "s",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "hasSectionTimer",
-       "composition": "SectionTimer",
-       "multiplicity": "1..32"
+       "composition": "SectionTimer"
       },
       {
        "intId": 4,
        "name": "q_endTimer",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "t_endTimer",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "unit": "s",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "d_endTimerStartLoc",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "q_dangerPoint",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "d_dp",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "v_releaseDP",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 10,
        "name": "q_overlap",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 11,
        "name": "d_startOL",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 12,
        "name": "t_ol",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "unit": "s",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 13,
        "name": "d_ol",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 14,
        "name": "v_releaseOL",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..127",
-       "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.1.169"
+       "dataType": true
       }
      ]
     },
@@ -5799,9 +5247,7 @@
       {
        "intId": 1,
        "name": "l_section",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       }
      ]
     },
@@ -5811,15 +5257,12 @@
       {
        "intId": 1,
        "name": "q_lssma",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "t_lssma",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "unit": "s",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -5843,8 +5286,7 @@
       {
        "intId": 1,
        "name": "hasTransmittedGradient",
-       "composition": "TransmittedGradient",
-       "multiplicity": "1..32"
+       "composition": "TransmittedGradient"
       }
      ]
     },
@@ -5862,8 +5304,7 @@
       {
        "intId": 1,
        "name": "hasTransmittedStaticSpeed",
-       "composition": "TransmittedStaticSpeed",
-       "multiplicity": "1..32"
+       "composition": "TransmittedStaticSpeed"
       }
      ]
     },
@@ -5873,139 +5314,102 @@
       {
        "intId": 1,
        "name": "d_validnv",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_c",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "nid_c_next",
-       "dataType": "uint32",
-       "multiplicity": "0..31",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "v_nvshunt",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "v_nvstff",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "v_nvonsight",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "v_nvlimsuperv",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "v_nvunfit",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "v_nvrel",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 10,
        "name": "d_nvroll",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 11,
        "name": "q_nvsbtsmperm",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 12,
        "name": "q_nvemrrls",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 13,
        "name": "q_nvguiperm",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 14,
        "name": "q_nvsbfbperm",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 15,
        "name": "q_nvinhsmicperm",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 16,
        "name": "v_nvallowovtrp",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 17,
        "name": "v_nvsupovtrp",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 18,
        "name": "d_nvovtrp",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 19,
        "name": "t_nvovtrp",
-       "dataType": "uint32",
-       "unit": "s",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 20,
        "name": "d_nvpotrp",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 21,
@@ -6015,78 +5419,62 @@
       {
        "intId": 22,
        "name": "t_nvcontact",
-       "dataType": "uint32",
-       "unit": "s",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 23,
        "name": "m_nvderun",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 24,
        "name": "d_nvstff",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 25,
        "name": "q_nvdriver_adhes",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 26,
        "name": "a_nvmaxredadh1",
-       "dataType": "uint32",
-       "range": "0..63",
-       "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.0.1"
+       "dataType": true
       },
       {
        "intId": 27,
        "name": "a_nvmaxredadh2",
-       "dataType": "uint32",
-       "range": "0..63",
-       "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.0.2"
+       "dataType": true
       },
       {
        "intId": 28,
        "name": "a_nvmaxredadh3",
-       "dataType": "uint32",
-       "range": "0..63",
-       "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.0.3"
+       "dataType": true
       },
       {
        "intId": 29,
        "name": "q_nvlocacc",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..63"
+       "dataType": true
       },
       {
        "intId": 30,
        "name": "m_nvavadh",
-       "dataType": "decimal",
-       "range": "0.00..1.00",
-       "formatNote": "N.NN The value must be a multiple of 0.05"
+       "dataType": true
       },
       {
        "intId": 31,
        "name": "m_nvebcl",
-       "dataType": "uint32",
-       "range": "0..9"
+       "dataType": true
       },
       {
        "intId": 32,
        "name": "q_nvkint",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 33,
        "name": "nVKs",
-       "composition": "NVK",
-       "multiplicity": "0..1"
+       "composition": "NVK"
       }
      ]
     },
@@ -6096,26 +5484,22 @@
       {
        "intId": 1,
        "name": "d_rbctr",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_c",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "nid_rbc",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "q_sleepsession",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -6125,26 +5509,22 @@
       {
        "intId": 1,
        "name": "q_rbc",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_c",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "nid_rbc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..16383"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "q_sleepsession",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -6154,9 +5534,7 @@
       {
        "intId": 1,
        "name": "d_traction",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -6166,9 +5544,7 @@
       {
        "intId": 3,
        "name": "nid_ctraction",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       }
      ]
     },
@@ -6178,17 +5554,12 @@
       {
        "intId": 1,
        "name": "d_current",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "m_current",
-       "dataType": "uint32",
-       "unit": "A",
-       "range": "0..1023",
-       "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.1.62.1"
+       "dataType": true
       }
      ]
     },
@@ -6198,9 +5569,7 @@
       {
        "intId": 1,
        "name": "d_leveltr",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -6210,22 +5579,17 @@
       {
        "intId": 3,
        "name": "nid_ntc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "l_ackleveltr",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "levelTransitionWithAck",
-       "composition": "LevelTransitionWithAck",
-       "multiplicity": "1..32"
+       "composition": "LevelTransitionWithAck"
       }
      ]
     },
@@ -6235,33 +5599,27 @@
       {
        "intId": 1,
        "name": "q_rbc",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_c",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "nid_rbc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..16383"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "rbcPhone",
-       "dataType": "string",
-       "multiplicity": "0..1",
-       "formatNote": "NNNN NNNN NNNN NNNN with N a decimal number (0-9)"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "q_sleepsession",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -6271,20 +5629,17 @@
       {
        "intId": 1,
        "name": "nid_xuser",
-       "dataType": "uint32",
-       "range": "0..511"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_ntc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "otherData",
-       "dataType": "bytes"
+       "dataType": true
       }
      ]
     },
@@ -6299,9 +5654,7 @@
       {
        "intId": 2,
        "name": "nid_mn",
-       "dataType": "string",
-       "multiplicity": "0..1",
-       "formatNote": "Binary Coded Decimal NNNNNN with N a decimal number (0-9). seeTSI CCS Subset 26, chapter 7. 7.5.1.95.1"
+       "dataType": true
       }
      ]
     },
@@ -6316,15 +5669,12 @@
       {
        "intId": 2,
        "name": "nid_ntc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "levelTransitions",
-       "composition": "LevelTransition",
-       "multiplicity": "0..31"
+       "composition": "LevelTransition"
       }
      ]
     },
@@ -6334,8 +5684,7 @@
       {
        "intId": 1,
        "name": "hasCountryBalise",
-       "composition": "CountryBalise",
-       "multiplicity": "0..31"
+       "composition": "CountryBalise"
       }
      ]
     },
@@ -6345,8 +5694,7 @@
       {
        "intId": 1,
        "name": "links",
-       "composition": "LinkItem",
-       "multiplicity": "1..33"
+       "composition": "LinkItem"
       }
      ]
     },
@@ -6356,49 +5704,37 @@
       {
        "intId": 1,
        "name": "q_trackinit",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_trackinit",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "d_axleload",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "l_axleload",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "q_front",
-       "dataType": "boolean",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "axleLoadRestrictions",
-       "composition": "AxleLoadRestriction",
-       "multiplicity": "0..31"
+       "composition": "AxleLoadRestriction"
       },
       {
        "intId": 7,
        "name": "axleLoadSelections",
-       "composition": "AxleLoadSelection",
-       "multiplicity": "0..31"
+       "composition": "AxleLoadSelection"
       }
      ]
     },
@@ -6408,21 +5744,17 @@
       {
        "intId": 1,
        "name": "q_trackinit",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_trackinit",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "pbdSelection",
-       "composition": "PBDSelection",
-       "multiplicity": "0..32"
+       "composition": "PBDSelection"
       }
      ]
     },
@@ -6432,23 +5764,17 @@
       {
        "intId": 1,
        "name": "t_mar",
-       "dataType": "uint32",
-       "unit": "s",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "t_timeoutrqst",
-       "dataType": "uint32",
-       "unit": "s",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "t_cycrqst",
-       "dataType": "uint32",
-       "unit": "s",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -6458,16 +5784,12 @@
       {
        "intId": 1,
        "name": "t_cycloc",
-       "dataType": "uint32",
-       "unit": "s",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_cycloc",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -6477,8 +5799,7 @@
       {
        "intId": 4,
        "name": "hasPositionReportLocation",
-       "composition": "PositionReportLocation",
-       "multiplicity": "0..31"
+       "composition": "PositionReportLocation"
       }
      ]
     },
@@ -6488,27 +5809,22 @@
       {
        "intId": 1,
        "name": "q_vbco",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_vbcmk",
-       "dataType": "uint32",
-       "range": "0..63"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "nid_c",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "t_vbc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "unit": "day",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -6518,8 +5834,7 @@
       {
        "intId": 1,
        "name": "hasCountryBalise",
-       "composition": "CountryBalise",
-       "multiplicity": "0..31"
+       "composition": "CountryBalise"
       }
      ]
     },
@@ -6533,35 +5848,27 @@
       {
        "intId": 1,
        "name": "nid_tsr",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_tsr",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "l_tsr",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "q_front",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "v_tsr",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       }
      ]
     },
@@ -6571,8 +5878,7 @@
       {
        "intId": 1,
        "name": "nid_tsr",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -6582,8 +5888,7 @@
       {
        "intId": 1,
        "name": "dlTrackConditions",
-       "composition": "DLTrackCond",
-       "multiplicity": "1..32"
+       "composition": "DLTrackCond"
       }
      ]
     },
@@ -6593,21 +5898,17 @@
       {
        "intId": 1,
        "name": "q_trackinit",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_trackinit",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "trackCondSelection",
-       "composition": "DLMCondition",
-       "multiplicity": "0..32"
+       "composition": "DLMCondition"
       }
      ]
     },
@@ -6617,21 +5918,17 @@
       {
        "intId": 1,
        "name": "q_trackinit",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_trackinit",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "trackCondPlatformSelection",
-       "composition": "TCSPCondition",
-       "multiplicity": "0..32"
+       "composition": "TCSPCondition"
       }
      ]
     },
@@ -6641,21 +5938,17 @@
       {
        "intId": 1,
        "name": "q_trackinit",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_trackinit",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "routeSuitabilities",
-       "composition": "RouteSuitability",
-       "multiplicity": "0..32"
+       "composition": "RouteSuitability"
       }
      ]
     },
@@ -6665,21 +5958,17 @@
       {
        "intId": 1,
        "name": "d_adhesion",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "l_adhesion",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "m_adhesion",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -6694,13 +5983,12 @@
       {
        "intId": 2,
        "name": "l_text",
-       "dataType": "uint32",
-       "range": "0..225"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "x_text",
-       "dataType": "string"
+       "dataType": true
       }
      ]
     },
@@ -6715,8 +6003,7 @@
       {
        "intId": 2,
        "name": "q_text",
-       "dataType": "uint32",
-       "range": "0..225"
+       "dataType": true
       }
      ]
     },
@@ -6726,8 +6013,7 @@
       {
        "intId": 1,
        "name": "geoPosItems",
-       "composition": "GeoPosItem",
-       "multiplicity": "1..32"
+       "composition": "GeoPosItem"
       }
      ]
     },
@@ -6737,8 +6023,7 @@
       {
        "intId": 1,
        "name": "modeProfiles",
-       "composition": "ModeProfileItem",
-       "multiplicity": "1..32"
+       "composition": "ModeProfileItem"
       }
      ]
     },
@@ -6748,33 +6033,27 @@
       {
        "intId": 1,
        "name": "nid_lx",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_lx",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "l_lx",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "q_lxstatus",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "lx_Status",
-       "composition": "LXStatus",
-       "multiplicity": "0..1"
+       "composition": "LXStatus"
       }
      ]
     },
@@ -6784,15 +6063,12 @@
       {
        "intId": 1,
        "name": "nid_c",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_bg",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       }
      ]
     },
@@ -6802,32 +6078,27 @@
       {
        "intId": 1,
        "name": "msgId",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "l_message",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "m_ack",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "nid_lrbg",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..16777215"
+       "dataType": true
       },
       {
        "intId": 6,
@@ -6842,21 +6113,17 @@
       {
        "intId": 1,
        "name": "nid_em",
-       "dataType": "uint32",
-       "range": "0..15"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "q_scale",
-       "dataType": "uint32",
-       "range": "0..2"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "d_ref",
-       "dataType": "int32",
-       "range": "-327680..327670",
-       "formatNote": "Encoded as signed integer (2’s complement). Actual distance = raw value × scale factor defined by Q_SCALE (10 cm, 1 m, or 10 m)."
+       "dataType": true
       },
       {
        "intId": 4,
@@ -6866,9 +6133,7 @@
       {
        "intId": 5,
        "name": "d_emergencyStop",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       }
      ]
     },
@@ -6878,8 +6143,7 @@
       {
        "intId": 1,
        "name": "nid_em",
-       "dataType": "uint32",
-       "range": "0..15"
+       "dataType": true
       }
      ]
     },
@@ -6889,8 +6153,7 @@
       {
        "intId": 1,
        "name": "nid_em",
-       "dataType": "uint32",
-       "range": "0..15"
+       "dataType": true
       }
      ]
     },
@@ -6900,21 +6163,17 @@
       {
        "intId": 1,
        "name": "q_scale",
-       "dataType": "uint32",
-       "range": "0..2"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_sr",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "trackToTrainPacket_63",
-       "composition": "ETCSTrackToTrainPacket_63",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrackToTrainPacket_63"
       }
      ]
     },
@@ -6924,8 +6183,7 @@
       {
        "intId": 1,
        "name": "hasOptionalTrackToTrainPackets",
-       "composition": "ETCSTrackToTrainPacket",
-       "multiplicity": "0..*"
+       "composition": "ETCSTrackToTrainPacket"
       }
      ]
     },
@@ -6935,8 +6193,7 @@
       {
        "intId": 1,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       }
      ]
     },
@@ -6946,14 +6203,12 @@
       {
        "intId": 1,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "hasOptionalTrackToTrainPackets",
-       "composition": "ETCSTrackToTrainPacket",
-       "multiplicity": "0..*"
+       "composition": "ETCSTrackToTrainPacket"
       }
      ]
     },
@@ -6968,8 +6223,7 @@
       {
        "intId": 2,
        "name": "hasOptionalTrackToTrainPackets",
-       "composition": "ETCSTrackToTrainPacket",
-       "multiplicity": "0..*"
+       "composition": "ETCSTrackToTrainPacket"
       }
      ]
     },
@@ -6989,15 +6243,12 @@
       {
        "intId": 1,
        "name": "q_scale",
-       "dataType": "uint32",
-       "range": "0..2"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_ref",
-       "dataType": "int32",
-       "range": "-327680..327670",
-       "formatNote": "Encoded as signed integer (2’s complement). Actual distance = raw value × scale factor defined by Q_SCALE (10 cm, 1 m, or 10 m)."
+       "dataType": true
       },
       {
        "intId": 3,
@@ -7007,8 +6258,7 @@
       {
        "intId": 4,
        "name": "hasOptionalTrackToTrainPackets",
-       "composition": "ETCSTrackToTrainPacket",
-       "multiplicity": "0..*"
+       "composition": "ETCSTrackToTrainPacket"
       }
      ]
     },
@@ -7018,15 +6268,12 @@
       {
        "intId": 1,
        "name": "q_scale",
-       "dataType": "uint32",
-       "range": "0..2"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_ref",
-       "dataType": "int32",
-       "range": "-327680..327670",
-       "formatNote": "Encoded as signed integer (2’s complement). Actual distance = raw value × scale factor defined by Q_SCALE (10 cm, 1 m, or 10 m)."
+       "dataType": true
       },
       {
        "intId": 3,
@@ -7036,16 +6283,12 @@
       {
        "intId": 4,
        "name": "d_tafDisplay",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "l_tafDisplay",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       }
      ]
     },
@@ -7063,29 +6306,22 @@
       {
        "intId": 1,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "q_scale",
-       "dataType": "uint32",
-       "range": "0..2"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "d_ref",
-       "dataType": "int32",
-       "range": "-327680..327670",
-       "formatNote": "Encoded as signed integer (2’s complement). Actual distance = raw value × scale factor defined by Q_SCALE (10 cm, 1 m, or 10 m)."
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "v_sm",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 5,
@@ -7105,8 +6341,7 @@
       {
        "intId": 8,
        "name": "hasOptionalTrackToTrainPackets",
-       "composition": "ETCSTrackToTrainPacket",
-       "multiplicity": "0..*"
+       "composition": "ETCSTrackToTrainPacket"
       }
      ]
     },
@@ -7128,7 +6363,7 @@
       {
        "intId": 1,
        "name": "q_orientation",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -7138,8 +6373,7 @@
       {
        "intId": 1,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       }
      ]
     },
@@ -7153,8 +6387,7 @@
       {
        "intId": 1,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       }
      ]
     },
@@ -7164,8 +6397,7 @@
       {
        "intId": 1,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       }
      ]
     },
@@ -7180,8 +6412,7 @@
       {
        "intId": 2,
        "name": "hasOptionalTrackToTrainPackets",
-       "composition": "ETCSTrackToTrainPacket",
-       "multiplicity": "0..*"
+       "composition": "ETCSTrackToTrainPacket"
       }
      ]
     },
@@ -7191,15 +6422,12 @@
       {
        "intId": 1,
        "name": "packetId",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "q_scale",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..2"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -7214,15 +6442,12 @@
       {
        "intId": 1,
        "name": "nid_lrbg",
-       "dataType": "uint32",
-       "range": "0..16777215"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "d_lrbg",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
@@ -7237,16 +6462,12 @@
       {
        "intId": 5,
        "name": "l_doubtover",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "l_doubtunder",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 7,
@@ -7256,18 +6477,12 @@
       {
        "intId": 8,
        "name": "l_trainint",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "unit": "m",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "vTrain",
-       "dataType": "uint32",
-       "range": "0..127",
-       "formatNote": "The integer value representing the equivalent binary. Values from 121 to 126 are spare/invalid. See Subset 26, chapter 7. 7.5.1.172"
+       "dataType": true
       },
       {
        "intId": 10,
@@ -7287,9 +6502,7 @@
       {
        "intId": 13,
        "name": "nid_ntc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -7299,21 +6512,17 @@
       {
        "intId": 1,
        "name": "nid_lrbg",
-       "dataType": "uint32",
-       "range": "0..16777215"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_prvlrbg",
-       "dataType": "uint32",
-       "range": "0..16777215"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "d_lrbg",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -7328,16 +6537,12 @@
       {
        "intId": 6,
        "name": "l_doubtover",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "l_doubtunder",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 8,
@@ -7347,18 +6552,12 @@
       {
        "intId": 9,
        "name": "l_trainint",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "unit": "m",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 10,
        "name": "vTrain",
-       "dataType": "uint32",
-       "range": "0..127",
-       "formatNote": "The integer value representing the equivalent binary. Values from 121 to 126 are spare/invalid. See Subset 26, chapter 7. 7.5.1.172"
+       "dataType": true
       },
       {
        "intId": 11,
@@ -7378,9 +6577,7 @@
       {
        "intId": 14,
        "name": "nid_ntc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -7390,13 +6587,12 @@
       {
        "intId": 1,
        "name": "q_safeconsistlength",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "safeConsistInfo",
-       "composition": "SafeConsist",
-       "multiplicity": "0..1"
+       "composition": "SafeConsist"
       }
      ]
     },
@@ -7416,17 +6612,12 @@
       {
        "intId": 3,
        "name": "trainLength",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..4095"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "vMaxTrain",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 5,
@@ -7446,21 +6637,17 @@
       {
        "intId": 8,
        "name": "axleNumber",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 9,
        "name": "tractionVoltage",
-       "composition": "TractionVoltage",
-       "multiplicity": "0..31"
+       "composition": "TractionVoltage"
       },
       {
        "intId": 10,
        "name": "nidNtc",
-       "dataType": "uint32",
-       "multiplicity": "0..31",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -7480,10 +6667,7 @@
       {
        "intId": 3,
        "name": "vMaxTrain",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -7503,14 +6687,12 @@
       {
        "intId": 7,
        "name": "axleNumber",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "tractionVoltage",
-       "composition": "TractionVoltage",
-       "multiplicity": "0..31"
+       "composition": "TractionVoltage"
       }
      ]
     },
@@ -7520,8 +6702,7 @@
       {
        "intId": 1,
        "name": "hasSystemVersion",
-       "composition": "SystemVersion",
-       "multiplicity": "1..32"
+       "composition": "SystemVersion"
       }
      ]
     },
@@ -7531,8 +6712,7 @@
       {
        "intId": 1,
        "name": "m_error",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -7542,13 +6722,12 @@
       {
        "intId": 1,
        "name": "nid_xuser",
-       "dataType": "uint32",
-       "range": "0..511"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "otherData",
-       "dataType": "bytes"
+       "dataType": true
       }
      ]
     },
@@ -7558,8 +6737,7 @@
       {
        "intId": 1,
        "name": "nid_operational",
-       "dataType": "string",
-       "formatNote": "Binary Coded Decimal NNNN NNNN with N a decimal number (0-9). seeTSI CCS Subset 26, chapter 7. 7.5.1.92"
+       "dataType": true
       }
      ]
     },
@@ -7569,8 +6747,7 @@
       {
        "intId": 1,
        "name": "nid_ltrbg",
-       "dataType": "uint32",
-       "range": "0..16777215"
+       "dataType": true
       }
      ]
     },
@@ -7580,26 +6757,22 @@
       {
        "intId": 1,
        "name": "msgId",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "l_message",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "nid_engine",
-       "dataType": "uint32",
-       "range": "0..16777215"
+       "dataType": true
       },
       {
        "intId": 5,
@@ -7614,14 +6787,12 @@
       {
        "intId": 1,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       },
       {
        "intId": 3,
@@ -7636,14 +6807,12 @@
       {
        "intId": 1,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       }
      ]
     },
@@ -7653,14 +6822,12 @@
       {
        "intId": 1,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       },
       {
        "intId": 3,
@@ -7670,8 +6837,7 @@
       {
        "intId": 4,
        "name": "trainToTrackPacket_12",
-       "composition": "ETCSTrainToTrackPacket_12",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_12"
       }
      ]
     },
@@ -7681,20 +6847,17 @@
       {
        "intId": 1,
        "name": "q_marqstreason",
-       "dataType": "uint32",
-       "range": "1..16"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 3,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       },
       {
        "intId": 4,
@@ -7704,8 +6867,7 @@
       {
        "intId": 5,
        "name": "trainToTrackPacket_9",
-       "composition": "ETCSTrainToTrackPacket_9",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_9"
       }
      ]
     },
@@ -7715,14 +6877,12 @@
       {
        "intId": 1,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       },
       {
        "intId": 3,
@@ -7737,20 +6897,17 @@
       {
        "intId": 1,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       },
       {
        "intId": 3,
        "name": "hasOptionalTrainToTrackPackets",
-       "composition": "ETCSTrainToTrackPacket",
-       "multiplicity": "0..*"
+       "composition": "ETCSTrainToTrackPacket"
       }
      ]
     },
@@ -7760,20 +6917,17 @@
       {
        "intId": 1,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 3,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       }
      ]
     },
@@ -7783,20 +6937,17 @@
       {
        "intId": 1,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 3,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       }
      ]
     },
@@ -7806,8 +6957,7 @@
       {
        "intId": 1,
        "name": "t_train",
-       "dataType": "uint32",
-       "unit": "s"
+       "dataType": true
       }
      ]
     },
@@ -7817,8 +6967,7 @@
       {
        "intId": 1,
        "name": "nid_em",
-       "dataType": "uint32",
-       "range": "0..15"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -7828,14 +6977,12 @@
       {
        "intId": 3,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 4,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       }
      ]
     },
@@ -7845,14 +6992,12 @@
       {
        "intId": 1,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       }
      ]
     },
@@ -7862,19 +7007,17 @@
       {
        "intId": 1,
        "name": "q_desk",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 3,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       }
      ]
     },
@@ -7884,31 +7027,27 @@
       {
        "intId": 1,
        "name": "nid_c",
-       "dataType": "uint32",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_bg",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "q_infill",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 5,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       }
      ]
     },
@@ -7935,20 +7074,17 @@
       {
        "intId": 2,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 3,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       },
       {
        "intId": 4,
        "name": "hasOptionalTrainToTrackPackets",
-       "composition": "ETCSTrainToTrackPacket",
-       "multiplicity": "0..*"
+       "composition": "ETCSTrainToTrackPacket"
       }
      ]
     },
@@ -7958,20 +7094,17 @@
       {
        "intId": 1,
        "name": "nid_textMessage",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "trainToTrackPacket_0",
-       "composition": "ETCSTrainToTrackPacket_0",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_0"
       },
       {
        "intId": 3,
        "name": "trainToTrackPacket_1",
-       "composition": "ETCSTrainToTrackPacket_1",
-       "multiplicity": "0..1"
+       "composition": "ETCSTrainToTrackPacket_1"
       }
      ]
     },
@@ -7991,35 +7124,27 @@
       {
        "intId": 1,
        "name": "nid_c",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_bg",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "d_posoff",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "q_mposition",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "m_position",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..16777215",
-       "formatNote": "The integer value representing the equivalent binary. Values from 10,000,000 to 16,777,214 are spare/invalid. See Subset 26, chapter 7. 7.5.1.76"
+       "dataType": true
       }
      ]
     },
@@ -8029,23 +7154,17 @@
       {
        "intId": 1,
        "name": "v_lx",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "q_stoplx",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "l_stoplx",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       }
      ]
     },
@@ -8060,9 +7179,7 @@
       {
        "intId": 2,
        "name": "nid_ntc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -8077,16 +7194,12 @@
       {
        "intId": 2,
        "name": "nid_ntc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "l_ackleveltr",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       }
      ]
     },
@@ -8096,27 +7209,22 @@
       {
        "intId": 1,
        "name": "d_link",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nid_c",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "nid_bg",
-       "dataType": "uint32",
-       "range": "0..16383"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "q_linkorientation",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
@@ -8126,9 +7234,7 @@
       {
        "intId": 6,
        "name": "q_locacc",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..63"
+       "dataType": true
       }
      ]
     },
@@ -8138,9 +7244,7 @@
       {
        "intId": 1,
        "name": "d_mamode",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -8150,28 +7254,22 @@
       {
        "intId": 3,
        "name": "v_mamode",
-       "dataType": "uint32",
-       "range": "0..127",
-       "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.1.159"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "l_mamode",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "l_ackmamode",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "q_mamode",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -8181,36 +7279,27 @@
       {
        "intId": 1,
        "name": "nvkItems",
-       "composition": "NVKItem",
-       "multiplicity": "1..32"
+       "composition": "NVKItem"
       },
       {
        "intId": 2,
        "name": "l_nvkrint",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..2700",
-       "formatNote": "one of 0, 25, 50, 75, 100, 150, 200, 300, 400, (steps of 100m) ... 2700"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "m_nvkrint",
-       "dataType": "decimal",
-       "range": "0.00..1.55",
-       "formatNote": "N.NN value must be a multiple of 0.05"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "correctionFactors",
-       "composition": "CorrectionFactor",
-       "multiplicity": "0..31"
+       "composition": "CorrectionFactor"
       },
       {
        "intId": 5,
        "name": "m_nvktint",
-       "dataType": "decimal",
-       "range": "0.00..1.55",
-       "formatNote": "N.NN value must be a multiple of 0.05"
+       "dataType": true
       }
      ]
     },
@@ -8220,55 +7309,37 @@
       {
        "intId": 1,
        "name": "q_nvkvintset",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "a_nvp12",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "unit": "m/s2",
-       "range": "0.00..3.15",
-       "formatNote": "N.NN value must be a multiple 0.05"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "a_nvp23",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "unit": "m/s2",
-       "range": "0.00..3.15",
-       "formatNote": "N.NN value must be a multiple 0.05"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "v_nvkvint",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "m_nvkvint",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.00..2.54",
-       "formatNote": "N.NN value must be a multiple of 0.02"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "m_nvkvint_2",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.00..2.54",
-       "formatNote": "N.NN value must be a multiple of 0.02"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "nvkSubItems",
-       "composition": "NVKSubItem",
-       "multiplicity": "0..31"
+       "composition": "NVKSubItem"
       }
      ]
     },
@@ -8278,26 +7349,17 @@
       {
        "intId": 1,
        "name": "v_nvkvint",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "m_nvkvint",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.00..2.54",
-       "formatNote": "N.NN value must be a multiple of 0.02"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "m_nvkvint_2",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.00..2.54",
-       "formatNote": "N.NN value must be a multiple of 0.02"
+       "dataType": true
       }
      ]
     },
@@ -8307,39 +7369,32 @@
       {
        "intId": 1,
        "name": "d_pbd",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "q_gdir",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "g_pbdsr",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "q_pbdsr",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "d_pbdsr",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "l_pbdsr",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       }
      ]
     },
@@ -8349,14 +7404,12 @@
       {
        "intId": 1,
        "name": "hasETCSTrackToTrainPacket",
-       "composition": "ETCSTrackToTrainPacket",
-       "multiplicity": "0..*"
+       "composition": "ETCSTrackToTrainPacket"
       },
       {
        "intId": 2,
        "name": "hasETCSTrainToTrackPackets",
-       "composition": "ETCSTrainToTrackPacket",
-       "multiplicity": "0..*"
+       "composition": "ETCSTrainToTrackPacket"
       }
      ]
     },
@@ -8366,14 +7419,12 @@
       {
        "intId": 1,
        "name": "d_loc",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "q_lgtloc",
-       "dataType": "boolean"
+       "dataType": true
       }
      ]
     },
@@ -8383,9 +7434,7 @@
       {
        "intId": 1,
        "name": "d_suitability",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
@@ -8395,27 +7444,22 @@
       {
        "intId": 3,
        "name": "m_lineGauge",
-       "enumType": "LineGauge",
-       "multiplicity": "0..1"
+       "enumType": "LineGauge"
       },
       {
        "intId": 4,
        "name": "axleLoadCategory",
-       "enumType": "LoadCapabilityLineCategories",
-       "multiplicity": "0..1"
+       "enumType": "LoadCapabilityLineCategories"
       },
       {
        "intId": 5,
        "name": "m_voltage",
-       "enumType": "EnergySupplySystems",
-       "multiplicity": "0..1"
+       "enumType": "EnergySupplySystems"
       },
       {
        "intId": 6,
        "name": "nid_ctraction",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       }
      ]
     },
@@ -8425,44 +7469,32 @@
       {
        "intId": 1,
        "name": "l_consistFrontEngineNom",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..4095"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "l_consistFrontEngineMin",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..4095"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "l_consistFrontEngineMax",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..4095"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "l_consistRearEngineNom",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..4095"
+       "dataType": true
       },
       {
        "intId": 5,
        "name": "l_consistRearEngineMin",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..4095"
+       "dataType": true
       },
       {
        "intId": 6,
        "name": "l_consistRearEngineMax",
-       "dataType": "uint32",
-       "unit": "m",
-       "range": "0..4095"
+       "dataType": true
       }
      ]
     },
@@ -8472,30 +7504,22 @@
       {
        "intId": 1,
        "name": "l_section",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "q_sectionTimer",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "t_sectionTimer",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "unit": "s",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "d_sectionTimerStopLoc",
-       "dataType": "decimal",
-       "multiplicity": "0..1",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       }
      ]
     },
@@ -8515,23 +7539,17 @@
       {
        "intId": 1,
        "name": "d_trackcond",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "l_trackcond",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "m_platform",
-       "dataType": "uint32",
-       "unit": "mm",
-       "range": "200..1100"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -8551,14 +7569,12 @@
       {
        "intId": 2,
        "name": "q_textdisplay",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "d_textdisplay",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 4,
@@ -8573,23 +7589,17 @@
       {
        "intId": 6,
        "name": "nid_ntc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 7,
        "name": "l_textdisplay",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 8,
        "name": "t_textdisplay",
-       "dataType": "uint32",
-       "unit": "s",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 9,
@@ -8604,48 +7614,37 @@
       {
        "intId": 11,
        "name": "nid_ntc_e",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 12,
        "name": "q_textconfirm",
-       "dataType": "uint32",
-       "range": "0..3"
+       "dataType": true
       },
       {
        "intId": 13,
        "name": "q_conftextdisplay",
-       "dataType": "boolean",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 14,
        "name": "q_textreport",
-       "dataType": "boolean",
-       "multiplicity": "0..1"
+       "dataType": true
       },
       {
        "intId": 15,
        "name": "nid_textmessage",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..255"
+       "dataType": true
       },
       {
        "intId": 16,
        "name": "nid_c",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       },
       {
        "intId": 17,
        "name": "nid_rbc",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..16383"
+       "dataType": true
       }
      ]
     },
@@ -9055,9 +8054,7 @@
       {
        "intId": 2,
        "name": "countryTractionId",
-       "dataType": "uint32",
-       "multiplicity": "0..1",
-       "range": "0..1023"
+       "dataType": true
       }
      ]
     },
@@ -9222,20 +8219,17 @@
       {
        "intId": 1,
        "name": "d_gradient",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "q_gdir",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "g_a",
-       "dataType": "uint32",
-       "range": "0..255"
+       "dataType": true
       }
      ]
     },
@@ -9245,29 +8239,22 @@
       {
        "intId": 1,
        "name": "q_diff",
-       "dataType": "uint32",
-       "range": "0..2",
-       "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.1.102.1"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "nc_cddiff",
-       "enumType": "CantDeficiencies",
-       "multiplicity": "0..1"
+       "enumType": "CantDeficiencies"
       },
       {
        "intId": 3,
        "name": "nc_diff",
-       "enumType": "OtherSpecificStaticSpeedProfileCategory",
-       "multiplicity": "0..1"
+       "enumType": "OtherSpecificStaticSpeedProfileCategory"
       },
       {
        "intId": 4,
        "name": "v_diff",
-       "dataType": "uint32",
-       "unit": "km/h",
-       "range": "0..600",
-       "formatNote": "The value must be a multiple of 5km/h"
+       "dataType": true
       }
      ]
     },
@@ -9277,27 +8264,22 @@
       {
        "intId": 1,
        "name": "d_static",
-       "dataType": "decimal",
-       "range": "0.0..327670.0",
-       "formatNote": "The actual value depends on Q_SCALE"
+       "dataType": true
       },
       {
        "intId": 2,
        "name": "v_static",
-       "dataType": "uint32",
-       "range": "0..127",
-       "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.1.171"
+       "dataType": true
       },
       {
        "intId": 3,
        "name": "q_front",
-       "dataType": "boolean"
+       "dataType": true
       },
       {
        "intId": 4,
        "name": "hasTransmittedSpecificStaticSpeed",
-       "composition": "TransmittedSpecificStaticSpeed",
-       "multiplicity": "0..31"
+       "composition": "TransmittedSpecificStaticSpeed"
       }
      ]
     }

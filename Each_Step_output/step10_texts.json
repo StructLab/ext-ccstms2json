@@ -70,8 +70,7 @@
        "subsetName": "Q_FRONT"
       }
      ],
-     "info": "Defines the axle load speed profile for a section of track",
-     "belongsToSubPackage": "PropertiesArea"
+     "info": "Defines the axle load speed profile for a section of track"
     },
     {
      "name": "Balise",
@@ -92,7 +91,6 @@
       }
      ],
      "info": "Defines a technical device on the railway trackbed",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -129,7 +127,7 @@
        "composition": "Balise",
        "multiplicity": "1..8",
        "ordered": "byIndex",
-       "info": "Defines the balises within the balise group. ETCS-positionInGroup is equal to the position this array",
+       "info": "Defines the balises within the balise group. ETCS-positionInGroup is equal to the position in this array",
        "label": "Balises",
        "subsetName": "Balise"
       },
@@ -138,7 +136,7 @@
        "name": "bgFunction",
        "enumType": "BaliseGroupFunction",
        "multiplicity": "1..*",
-       "info": "Defines the function of the balise. To be clarified, if derivable from baliseTelegram",
+       "info": "Defines the function of the balise group.",
        "label": "Balise Group Function"
       },
       {
@@ -157,8 +155,7 @@
        "label": "ETCS Marker"
       }
      ],
-     "info": "Defines a group of balises on the railway trackbed.",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines a group of balises on the railway trackbed."
     },
     {
      "name": "Bridge",
@@ -187,7 +184,6 @@
       }
      ],
      "info": "It is a structure constructed for the exclusive purpose of carrying railroad traffic across an obstruction. It can be used for defining non-stopping areas, big metal mass, resistance to traffic load etc.",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -219,7 +215,6 @@
       }
      ],
      "info": "An infrastructure element installed at the end of a track to prevent rolling stock from moving beyond the track termination. It serves as the physical end point of the track and may provide energy absorption in the event of a train overrun.",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -309,7 +304,6 @@
       }
      ],
      "info": "Defines the physical track asset Crossing without possibility to switch between two linear elements",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -405,7 +399,6 @@
       }
      ],
      "info": "Defines the physical track asset Derailer",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -443,8 +436,7 @@
        "label": "Name"
       }
      ],
-     "info": "Defines the ETCS Marker Boards",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines the ETCS Marker Boards"
     },
     {
      "name": "FunctionalArea",
@@ -466,7 +458,7 @@
       {
        "intId": 3,
        "name": "faVersionTimestamp",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "version information of the functional area which is valid since timestamp",
        "label": "FaVersionTimestamp"
       },
@@ -654,7 +646,7 @@
       {
        "intId": 3,
        "name": "gaVersionTimestamp",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "version information of the geometry area which is valid since timestamp",
        "label": "GaVersionTimestamp"
       },
@@ -707,7 +699,6 @@
       }
      ],
      "info": "Defines the geometric primitive for a horizontal arc of circle",
-     "belongsToSubPackage": "geometry",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/HorizontalGeometrySegment"
      }
@@ -734,7 +725,6 @@
       }
      ],
      "info": "Defines the geometric primitive for a horizontal linear segment",
-     "belongsToSubPackage": "geometry",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/HorizontalGeometrySegment"
      }
@@ -765,7 +755,6 @@
       }
      ],
      "info": "Defines a curvi-linear geometric primitive, mathematically represents a horizontal segment of the centre line of a railway track",
-     "belongsToSubPackage": "geometry",
      "union": true
     },
     {
@@ -805,7 +794,6 @@
       }
      ],
      "info": "Defines a geometric primitive for a horizontal transition curve, a clothoid.",
-     "belongsToSubPackage": "geometry",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/HorizontalGeometrySegment"
      }
@@ -904,7 +892,6 @@
       }
      ],
      "info": "A level crossing is an intersection where a railway line crosses a road or a path at the same level. It can be used for the implementation of the ETCS trackside or to identify potential collision scenarios",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -1034,8 +1021,7 @@
        "label": "Cant Points"
       }
      ],
-     "info": "Defines the geometry of the linear element centre line as a list of parametrised curves. The geometry is smooth; no discontinuities in azimuth or inclination.",
-     "belongsToSubPackage": "geometry"
+     "info": "Defines the geometry of the linear element centre line as a list of parametrised curves. The geometry is smooth; no discontinuities in azimuth or inclination."
     },
     {
      "name": "LinearElementLoadingGauge",
@@ -1094,7 +1080,6 @@
       }
      ],
      "info": "Defines adirected linear object (with a linear extension) located on a LinearElement",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/LinearElement"
      }
@@ -1132,8 +1117,7 @@
        "label": "Opposite Direction Profile"
       }
      ],
-     "info": "Defines the permitted speeds for a linear element in both directions",
-     "belongsToSubPackage": "PropertiesArea"
+     "info": "Defines the permitted speeds for a linear element in both directions"
     },
     {
      "name": "NationalBorder",
@@ -1177,8 +1161,7 @@
        "label": "Name"
       }
      ],
-     "info": "Defines a border point is used to separate the railway network due to different reasons. Typical examples are country borders, the change of owning infrastructure manager or the border of a station",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines a border point is used to separate the railway network due to different reasons. Typical examples are country borders, the change of owning infrastructure manager or the border of a station"
     },
     {
      "name": "NetAreaReference",
@@ -1219,7 +1202,6 @@
        "name": "hasSequence",
        "reference": "LinearElement",
        "multiplicity": "0..*",
-       "ordered": "byIndex",
        "info": "The ordered sequence of topological linear elements which create a linear net reference.",
        "label": "has sequence"
       }
@@ -1248,7 +1230,6 @@
       }
      ],
      "info": "Represents a point reference in the network.",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/NetBasicReference"
      }
@@ -1355,7 +1336,6 @@
       }
      ],
      "info": "An operational point (OP) means any location for train service operations, where train services may begin and end or change route, and where passenger or freight services may be provided; operational point also means any location at boundaries between Member States or infrastructure managers. In https://eur-lex.europa.eu/eli/reg_impl/2019/773/oj 2.1.2 Principal locations (stations, yards, junctions, freight terminals).",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -1433,8 +1413,7 @@
        "label": "Platform Edges"
       }
      ],
-     "info": "Defines the object platform",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines the object platform"
     },
     {
      "name": "PlatformEdge",
@@ -1488,7 +1467,6 @@
       }
      ],
      "info": "Platform for the purpose of RINF is understood as a platform edge. A platform concerns only the part of the structure neighbouring to the track (interfaced with trains).",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -1513,7 +1491,7 @@
       {
        "intId": 3,
        "name": "paVersionTimestamp",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "version information of the properties-area which is valid since timestamp",
        "label": "PaVersionTimestamp"
       },
@@ -1643,7 +1621,7 @@
       {
        "intId": 3,
        "name": "sgaVersionTimestamp",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "version information of the samples geometry area which is valid since timestamp",
        "label": "SgaVersionTimestamp"
       },
@@ -1750,8 +1728,7 @@
        "label": "Adjacent ATO-TS Instance"
       }
      ],
-     "info": "Defines a Segment Profile along a Linear Element",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines a Segment Profile along a Linear Element"
     },
     {
      "name": "SlipCrossing",
@@ -1767,7 +1744,7 @@
        "intId": 2,
        "name": "switches",
        "reference": "Switch",
-       "multiplicity": "0..*",
+       "multiplicity": "2..4",
        "formatNote": "SlipCrossing can only reference two or four switches for single slip crossing and double slip crossing respectively",
        "info": "Consists of simple points",
        "label": "Switches"
@@ -1789,7 +1766,6 @@
       }
      ],
      "info": "Defines the physical track asset Slip Crossing ; 2 instances switch point define a single slip crossing and 4 instances of switch point defined a double slip crossing ; Reversal time is the maximum of known reversal times of switches. If the reversal time of at least one switch in the slip point is unknown, the reversal time of the slip point is unknown as well.",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -1840,8 +1816,7 @@
        "label": "SpeedLimitCategory"
       }
      ],
-     "info": "Defines the specific static speed profile for a section of track",
-     "belongsToSubPackage": "PropertiesArea"
+     "info": "Defines the specific static speed profile for a section of track"
     },
     {
      "name": "SpeedLimitCategory",
@@ -1934,8 +1909,7 @@
        "subsetName": "Q_FRONT"
       }
      ],
-     "info": "Defines the static speed profile for a section of linear element or segment profile",
-     "belongsToSubPackage": "PropertiesArea"
+     "info": "Defines the static speed profile for a section of linear element or segment profile"
     },
     {
      "name": "StopLocation",
@@ -1985,8 +1959,7 @@
        "label": "Name"
       }
      ],
-     "info": "Defines the stop locations",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines the stop locations"
     },
     {
      "name": "StopTrainLimit",
@@ -2070,7 +2043,6 @@
       }
      ],
      "info": "A unit of track comprising two fixed rails (stock rails) and two movable rails (switch rails) used to direct vehicles from one track to another track.",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -2159,8 +2131,7 @@
        "label": "Stopping Point Reach Distance"
       }
      ],
-     "info": "Defines a fixed point on the infrastructure",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines a fixed point on the infrastructure"
     },
     {
      "name": "TopoArea",
@@ -2175,7 +2146,7 @@
       {
        "intId": 2,
        "name": "taVersionTimestamp",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "version information of the topo-area which is valid since timestamp",
        "label": "TaVersionTimestamp"
       },
@@ -2206,8 +2177,7 @@
        "label": "Name"
       }
      ],
-     "info": "Defines a container for rail network topology",
-     "belongsToSubPackage": "topology"
+     "info": "Defines a container for rail network topology"
     },
     {
      "name": "TopologicalCoordinate",
@@ -2228,8 +2198,7 @@
        "label": "offset from origin"
       }
      ],
-     "info": "Defines a topological coordinate on the track",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines a topological coordinate on the track"
     },
     {
      "name": "TrackCondition",
@@ -2272,7 +2241,7 @@
       {
        "intId": 3,
        "name": "tuaVersionTimestamp",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "version information of the track usage area which is valid since timestamp",
        "label": "TuaVersionTimestamp"
       },
@@ -2374,8 +2343,7 @@
        "label": "Reference Dir"
       }
      ],
-     "info": "Safety system used to detect the presence of vehicles on the railway track.",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Safety system used to detect the presence of vehicles on the railway track."
     },
     {
      "name": "TravelTimeMeasurementPoint",
@@ -2431,7 +2399,6 @@
       }
      ],
      "info": "A railway tunnel is an excavation or a construction around the track provided to allow the railway to pass for example higher land, buildings or water.",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -2455,8 +2422,7 @@
        "label": "Cross Section"
       }
      ],
-     "info": "Defines the tunnels tubes within a tunnel. Main Use-Case identify emergency management with rescue into neighbour tube",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines the tunnels tubes within a tunnel. Main Use-Case identify emergency management with rescue into neighbour tube"
     },
     {
      "name": "TvpSection",
@@ -2492,8 +2458,7 @@
        "label": "Train Detectors"
       }
      ],
-     "info": "Defines the train vacancy proving section",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines the train vacancy proving section"
     },
     {
      "name": "Underpass",
@@ -2522,7 +2487,6 @@
       }
      ],
      "info": "Defines the civil infrastructure object Underpass",
-     "belongsToSubPackage": "FunctionalArea",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/InfrastructureElement"
      }
@@ -2564,7 +2528,6 @@
       }
      ],
      "info": "Defines the geometric primitive for a vertical arc.",
-     "belongsToSubPackage": "geometry",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/VerticalGeometrySegment"
      }
@@ -2591,7 +2554,6 @@
       }
      ],
      "info": "Defines the geometric primitive for vertical linear segment",
-     "belongsToSubPackage": "geometry",
      "ontology": {
       "subClassOf": "http://data.europa.eu/949/VerticalGeometrySegment"
      }
@@ -2615,7 +2577,6 @@
       }
      ],
      "info": "Defines a curvi-linear geometric primitive, mathematically represents a vertical segment of the centre line of a railway track",
-     "belongsToSubPackage": "geometry",
      "union": true
     }
    ]
@@ -3628,7 +3589,7 @@
       {
        "intId": 3,
        "name": "versionTimestamp",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the version information which is valid since timestamp",
        "label": "Version Timestamp"
       },
@@ -3692,7 +3653,7 @@
       {
        "intId": 1,
        "name": "timeValue",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the time value in UTC",
        "label": "Time Value"
       },
@@ -3995,7 +3956,7 @@
       {
        "intId": 2,
        "name": "arrival",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the arrival time in UTC",
        "label": "Arrival"
       }
@@ -4080,7 +4041,7 @@
       {
        "intId": 8,
        "name": "scheduledArrival",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the scheduled arrival time. equal to scheduledDeparture for a passing train, see latestArrival inSS126. In the first station it is time of 'start of mission', in UTC",
        "label": "Scheduled Arrival"
       },
@@ -4204,14 +4165,14 @@
       {
        "intId": 2,
        "name": "operationalPlanIssuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "in UTC",
        "label": "Operational Plan Issued At"
       },
       {
        "intId": 3,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -4520,14 +4481,14 @@
       {
        "intId": 2,
        "name": "operationalPlanIssuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "refers to the issuedAt-value of the operational plan request, in UTC",
        "label": "Operational Plan Issued At"
       },
       {
        "intId": 3,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -4562,7 +4523,7 @@
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -4649,7 +4610,7 @@
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -4684,7 +4645,7 @@
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -4953,6 +4914,7 @@
        "intId": 2,
        "name": "allowedDrivingModes",
        "enumType": "OnboardOperatingMode",
+       "multiplicity": "0..*",
        "info": "Defines the allowed driving modes",
        "label": "Allowed Driving Modes"
       },
@@ -5103,6 +5065,7 @@
        "intId": 6,
        "name": "excludedSwitchableTracksideAssetsForFlankProtection",
        "reference": "tp.SwitchableTracksideAsset",
+       "multiplicity": "0..*",
        "info": "Defines the list of SwitchableTracksideAssets to be excluded from flank protection calculation.",
        "label": "ExcludedSwitchableTracksideAssetsForFlankProtection"
       }
@@ -5168,7 +5131,7 @@
       {
        "intId": 5,
        "name": "scheduledDeparture",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the scheduled departure time. see departure in SS126. In the last station it is 'end of mission', in UTC.",
        "label": "Scheduled Departure"
       },
@@ -5554,7 +5517,7 @@
       {
        "intId": 1,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -5649,7 +5612,7 @@
       {
        "intId": 1,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -5671,7 +5634,7 @@
       {
        "intId": 4,
        "name": "atoState",
-       "enumType": "AtoState",
+       "enumType": "ATOState",
        "info": "Defines the current ATO On-Board state",
        "label": "ATO State"
       },
@@ -5790,7 +5753,7 @@
       {
        "intId": 1,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -5871,7 +5834,7 @@
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the time at which the state was valid.",
        "label": "Issued At"
       }
@@ -5919,14 +5882,14 @@
       {
        "intId": 2,
        "name": "activationTime",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the time when the restrictionArea shall be created=implemented=activated in interlocking, in UTC",
        "label": "Activation Time"
       },
       {
        "intId": 3,
        "name": "deactivationTime",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the removal time in UTC. E.g. removal 10:04:20 means, that restriction is active until 10:04:19.999999. The relation is creationTime <= active < removalTime",
        "label": "Deactivation Time"
       },
@@ -5962,14 +5925,14 @@
       {
        "intId": 2,
        "name": "operationalPlanIssuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "in UTC",
        "label": "Operational Plan Issued At"
       },
       {
        "intId": 3,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -6013,7 +5976,7 @@
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -6261,14 +6224,14 @@
       {
        "intId": 2,
        "name": "activationTime",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the time when the warningArea shall be created=implemented=activated in interlocking, in UTC",
        "label": "Activation Time"
       },
       {
        "intId": 3,
        "name": "deactivationTime",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the removal time in UTC",
        "label": "Deactivation Time"
       },
@@ -6303,14 +6266,14 @@
       {
        "intId": 2,
        "name": "operationalPlanIssuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "in UTC",
        "label": "Operational Plan Issued At"
       },
       {
        "intId": 3,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "iDefines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -6354,7 +6317,7 @@
       {
        "intId": 2,
        "name": "issuedAt",
-       "dataType": "timestamp",
+       "dataType": "dateTime",
        "info": "Defines the issue-point in time with microsecond-resolution builds a version-id for acknowledgements and validity-estimations, in UTC",
        "label": "Issued At"
       },
@@ -6560,8 +6523,7 @@
        "label": "OffsetTransitionUnreachable"
       }
      ],
-     "info": "Defines the ETCS Marker Boards",
-     "belongsToSubPackage": "FunctionalArea"
+     "info": "Defines the ETCS Marker Boards"
     },
     {
      "name": "FieldObjectController",

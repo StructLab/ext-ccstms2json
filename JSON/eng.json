@@ -1,0 +1,286 @@
+{
+  "structs": [
+    {
+      "name": "BufferStop",
+      "info": "An infrastructure element installed at the end of a track to prevent rolling stock from moving beyond the track termination. It serves as the physical end point of the track and may provide energy absorption in the event of a train overrun.",
+      "ontology": {"subClassOf": "http://data.europa.eu/949/InfrastructureElement"},
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.BufferStop",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "dangerPoint", "reference": "DangerPoint", "multiplicity": "0..1",
+          "info": "refers to the associated danger point"},
+        {"intId": 3, "name": "lengthOfBufferStop", "dataType": "double", "unit": "m",
+          "info": "Defines the length of the buffer stop from the buffer along the LinearElement. ",
+          "ontology": {"subPropertyOf": "http://data.europa.eu/949/length"}},
+        {"intId": 4, "name": "bsType", "enumType": "BufferStopType", "info": "Defines buffer stop type"}
+      ]
+    },
+    {
+      "name": "Switch",
+      "info": "A unit of track comprising two fixed rails (stock rails) and two movable rails (switch rails) used to direct vehicles from one track to another track.",
+      "ontology": {"subClassOf": "http://data.europa.eu/949/InfrastructureElement"},
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.Switch",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "foulingPoints", "reference": "FoulingPoint", "multiplicity": "1..*",
+          "info": "refers to fouling points"},
+        {"intId": 3, "name": "tipShift", "dataType": "double", "unit": "m",
+          "info": "Defines the tip distance from the start of the switch on main and branching tracks"},
+        {"intId": 4, "name": "bladeLength", "dataType": "double", "unit": "m",
+          "info": "Defines the length of the  blade of switch along main and branching tracks",
+          "ontology": {"subPropertyOf": "http://data.europa.eu/949/length"}},
+        {"intId": 5, "name": "routeRequiresPointRight", "reference": "TrackUsagePath", "multiplicity": "0..*",
+          "info": "list of trackUsagePaths that require this Switch to allow travelling through pointRight."},
+        {"intId": 6, "name": "routeRequiresPointLeft", "reference": "TrackUsagePath", "multiplicity": "0..*",
+          "info": "list of trackUsagePaths that require this Switch to allow travelling through pointLeft."}
+      ]
+    },
+    {
+      "name": "Crossing",
+      "info": "Defines the physical track asset Crossing without possibility to switch between two linear elements",
+      "ontology": {"subClassOf": "http://data.europa.eu/949/InfrastructureElement"},
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.Crossing",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "foulingPoints", "reference": "FoulingPoint", "multiplicity": "1..*",
+          "info": "refers to fouling points"}
+      ]
+    },
+    {
+      "name": "LevelCrossing",
+      "info": "A level crossing is an intersection where a railway line crosses a road or a path at the same level. It can be used for the implementation of the ETCS trackside or to identify potential collision scenarios",
+      "ontology": {"subClassOf": "http://data.europa.eu/949/InfrastructureElement"},
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.LevelCrossing",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "dangerPoints", "reference": "DangerPoint", "multiplicity": "1..*", "info": "refers to danger points"}
+      ]
+    },
+    {
+      "name": "BaliseGroup", "info": "Defines a group of balises on the railway trackbed.",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.BaliseGroup",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "etcsMVersion", "enumType": "ss026.ETCSMVersions",
+          "info": "This gives the version of the ETCS system. Each part indicates the first and second number of the version respectively: The first number distinguishes not compatible versions (The three MSBs)_ The second number indicates compatibility within a version X. (The four LSBs)"},
+        {"intId": 3, "name": "q_link", "dataType": "boolean",
+          "info": "true when the balise group is linked, otherwise, false (unlinked)"}
+      ]
+    },
+    {
+      "name": "Balise", "info": "Defines a technical device on the railway trackbed.",
+      "ontology": {"subClassOf": "http://data.europa.eu/949/InfrastructureElement"},
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.Balise",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "fixed", "dataType": "boolean", "info": "Defines if the balise is fixed or virtual"},
+        {"intId": 3, "name": "m_dup", "enumType": "DuplicationType",
+          "info": "Defines whether the information of the balise is a duplicate of the balise before or after"},
+        {"intId": 4, "name": "m_mcount", "dataType": "uint32", "range": "0..255",
+          "info": "the purpose of message counter is to make it possible for the ERTMS/ETCS on-board to detect which balise group message the telegram belongs to."},
+        {"intId": 5, "name": "n_pig", "dataType": "uint32", "range": "0..7",
+          "info": "position in the group. Defines the position of the balise in the balise group."},
+        {"intId": 6, "name": "q_updown", "dataType": "boolean",
+          "info": "Balise telegram transmission direction. This defines the direction of the information in the balise telegram. True when it is Up-link (Track-to-Train) and false when it is Down-link (Train-to-Track)"},
+        {"intId": 7, "name": "verticallyOriented", "dataType": "boolean",
+          "info": "Defines the orientation of the balise. false when oriented parallel to the sleepers"},
+        {"intId": 8, "name": "standardSize", "dataType": "boolean",
+          "info": "Defines if the balise is of standard size. false when balise is of reduced size"},
+        {"intId": 9, "name": "etcsPackets", "composition": "ss026.ETCSTrackToTrainPacket", "multiplicity": "0..*",
+          "info": "Defines the ETCS packets associates to the Balise Group."},
+        {"intId": 10, "name": "telegram", "dataType": "string", "multiplicity": "0..1",
+          "formatNote": "Binary bit string representing the encoded ETCS telegram. The value shall consist of either exactly 341 bits (short telegram) or exactly 1023 bits (long telegram).",
+          "info": "Defines the encoded ETCS telegram content of the balise"},
+        {"intId": 11, "name": "telegramChecksum", "dataType": "string", "multiplicity": "0..1",
+          "info": "Defines the checksum to verify the integrity of the stored telegram"},
+        {"intId": 12, "name": "sleeperFastening", "dataType": "string", "multiplicity": "0..1",
+          "info": "Defines the fastening system used for the balise on the sleeper"},
+        {"intId": 13, "name": "baliseMountingSystem", "dataType": "string", "multiplicity": "0..1",
+          "info": "Defines the mounting system used for the balise"},
+        {"intId": 14, "name": "designType", "dataType": "string", "multiplicity": "0..1",
+          "info": "Defines the manufacturer type for the balise"},
+        {"intId": 15, "name": "sleepersType", "enumType": "SleepersType",
+          "info": "Defines the sleepersType on which the Balise was mounted"}
+      ]
+    },
+    {
+      "name": "Sleepers", "info": "Sleepers are components on which the rails arranged with corresponding gauge.",
+      "ontology": {"subClassOf": "http://data.europa.eu/949/InfrastructureElement"},
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "linearElementSections", "composition": "infra.LinearElementSection", "multiplicity": "1..*",
+          "info": "composes of linear element's sections"},
+        {"intId": 3, "name": "sleepersType", "enumType": "SleepersType", "info": "defines sleepers type"}
+      ]
+    },
+    {
+      "name": "DangerPoint",
+      "info": "a specific location on the railway where a potential conflict or danger may arise between trains or between trains and        other object",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "name", "dataType": "string", "info": "User-friendly name, only if different from id"},
+        {"intId": 3, "name": "topologicalCoordinate", "composition": "infra.TopologicalCoordinate",
+          "info": "Defines the point location on the linear element"}
+      ]
+    },
+    {
+      "name": "FoulingPoint",
+      "info": "the point on a railway track beyond which a train is not allowed to proceed if another train or object is occupying that       portion of the track",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "name", "dataType": "string", "info": "User-friendly name, only if different from id",
+          "multiplicity": "0..1"},
+        {"intId": 3, "name": "topologicalCoordinate", "composition": "infra.TopologicalCoordinate",
+          "info": "Defines the point location on the linear element"}
+      ]
+    },
+    {
+      "name": "TrackUsagePath",
+      "info": "A defined sequence of track elements and associated infrastructure forming a continuous operational path.",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "switches", "reference": "Switch", "multiplicity": "0..*", "info": "Defines the list of switch(es)"},
+        {"intId": 3, "name": "derailers", "reference": "infra.Derailer", "multiplicity": "0..*",
+          "info": "Defines the list of derailer(s)"},
+        {"intId": 4, "name": "levelCrossings", "reference": "LevelCrossing", "multiplicity": "0..*",
+          "info": "Defines the list of level crossings"},
+        {"intId": 5, "name": "pathBody", "composition": "infra.NetLinearReference",
+          "info": "List of linear references included in the track usage path."},
+        {"intId": 6, "name": "precedingTrackUsagePath", "reference": "TrackUsagePath", "multiplicity": "0..1",
+          "info": "Defines the immediately preceding TrackUsagePath in the operational sequence.",
+          "ontology": {"propertyTypes": ["http://www.w3.org/2002/07/owl#IrreflexiveProperty", "http://www.w3.org/2002/07/owl#AsymmetricProperty"]}}
+      ]
+    },
+    {
+      "name": "EngArea", "info": "Defines the container for the Engineering area",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.TopoArea",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "topoArea", "reference": "infra.TopoArea", "info": "reference to the corresponding TopoArea"},
+        {"intId": 3, "name": "defaultSleepersType", "enumType": "SleepersType", "info": "Defines the default sleeper type"},
+        {"intId": 4, "name": "switches", "composition": "Switch", "multiplicity": "0..*", "info": "Defines the list of switches"},
+        {"intId": 5, "name": "crossings", "composition": "Crossing", "multiplicity": "0..*",
+          "info": "Defines the list of crossings"},
+        {"intId": 6, "name": "levelCrossings", "composition": "LevelCrossing", "multiplicity": "0..*",
+          "info": "Defines the list of level crossings"},
+        {"intId": 7, "name": "baliseGroups", "composition": "BaliseGroup", "multiplicity": "0..*",
+          "info": "Defines the balise groups"},
+        {"intId": 8, "name": "sleepers", "composition": "Sleepers", "multiplicity": "0..*", "info": "Defines the list of sleepers"},
+        {"intId": 9, "name": "trackUsagePaths", "composition": "TrackUsagePath", "multiplicity": "0..*",
+          "info": "Defines the list of track usage paths"},
+        {"intId": 10, "name": "dangerPoints", "composition": "DangerPoint", "multiplicity": "0..*",
+          "info": "Defines the list of danger points"},
+        {"intId": 11, "name": "foulingPoints", "composition": "FoulingPoint", "multiplicity": "0..*",
+          "info": "Defines the list of fouling points"},
+        {"intId": 12, "name": "bufferStops", "composition": "BufferStop", "multiplicity": "0..*",
+          "info": "Defines the list of buffer stops"}
+      ]
+    },
+    {
+      "name": "LocationAccuracyArea",
+      "info": "Represents an area containing positional accuracy definitions for one or more LinearElements. The accuracy information is provided through LinearElementAccuracyProfiles, which specify the expected positional deviation of the LinearElement geometry at defined offsets along its length.",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.TopoArea",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "topoArea", "reference": "infra.TopoArea", "info": "reference to the corresponding TopoArea"},
+        {"intId": 3, "name": "accuracyProfiles", "composition": "LinearElementAccuracyProfile", "multiplicity": "*",
+          "info": "Defines the accuracies for defined linear elements"}
+      ]
+    },
+    {
+      "name": "LinearElementAccuracyProfile",
+      "info": "Defines the positional accuracy of a LinearElement along its length, indicating how precisely its geometry is known or measured.",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.LinearElement",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "linearElement", "reference": "infra.LinearElement",
+          "info": "reference to the corresponding LinearElement"},
+        {"intId": 3, "name": "offsetAccuracies", "composition": "OffsetAccuracy", "multiplicity": "0..*", "ordered": "byIndex",
+          "info": "must be sorted in accending order according to offset from 0 to LinearElement.length"}
+      ]
+    },
+    {
+      "name": "OffsetAccuracy", "info": "Positional accuracy specified at a defined offset along a LinearElement.",
+      "attrs": [
+        {"intId": 1, "name": "offset", "dataType": "double", "unit": "m",
+          "info": "offset on the LinearElement with defined accuracy."},
+        {"intId": 2, "name": "accuracy", "dataType": "double", "unit": "m",
+          "info": "defines absolute deviation of the offset as 1sigma"}
+      ]
+    },
+    {
+      "name": "LinearElementKm",
+      "info": "Defines the kilometre referencing information for a LinearElement. It contains an ordered set of KilometricPosts that associate positions along the LinearElement with corresponding railway kilometre values.",
+      "attrs": [
+        {"intId": 1, "name": "linearElement", "reference": "infra.LinearElement",
+          "info": "reference to the corresponding linear element"},
+        {"intId": 2, "name": "kilometricPosts", "composition": "KilometricPost", "multiplicity": "*", "ordered": "byIndex",
+          "info": "Defines the kilometre points on the track. These are sorted by pos from 0 to length"}
+      ]
+    },
+    {
+      "name": "KilometricPost", "ontology": {"subClassOf": "http://data.europa.eu/949/InfrastructureElement"},
+      "info": "An object that represents Kilometer information at specific location on a LinearElement",
+      "attrs": [
+        {"intId": 1, "name": "pos", "dataType": "double", "unit": "m", "info": "position on the associated LinearElement"},
+        {"intId": 2, "name": "kilometer", "dataType": "double", "unit": "m", "info": "Defines exact kilometer value"},
+        {"intId": 3, "name": "kmPostName", "dataType": "string", "multiplicity": "0..1", "info": "Name of the Kilometric Post."}
+      ]
+    },
+    {
+      "name": "KmArea",
+      "info": "Represents an area containing kilometre referencing information for one or more LinearElements. The kilometre values are defined through associated LinearElementKm profiles and their KilometricPosts.",
+      "attrs": [
+        {"intId": 1, "name": "id", "dataType": "string", "key": "global", "sameKeyAs": "infra.TopoArea",
+          "info": "Identity of the object; used for referencing"},
+        {"intId": 2, "name": "topoArea", "reference": "infra.TopoArea",
+          "info": "reference to the corresponding TopoArea"},
+        {"intId": 3, "name": "linearElementKm", "composition": "LinearElementKm", "multiplicity": "*", "ordered": "byKey",
+          "info": "Contains the kilometre referencing definitions for the LinearElements belonging to the area."}
+      ]
+    },
+    {
+      "name": "ETCSEngineering", "info": "Defines the container for the ETCS Engineering",
+      "attrs": [
+        {"intId": 1, "name": "engAreas", "composition": "EngArea", "multiplicity": "*",
+          "info": "Defines the list of engineering areas", "ordered": "byKey"},
+        {"intId": 2, "name": "locationAccuracyAreas", "composition": "LocationAccuracyArea", "multiplicity": "*",
+          "info": "Defines the list of location accuracy areas", "ordered": "byKey"},
+        {"intId": 3, "name": "kmAreas", "composition": "KmArea", "multiplicity": "*", "info": "Defines the list of km areas",
+          "ordered": "byKey"}
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "BufferStopType",
+      "enumLiterals": [
+        {"intId": 0, "name": "friction", "info": "is of type friction"},
+        {"intId": 1, "name": "hydraulic", "info": "is of type hydraulic"},
+        {"intId": 2, "name": "fixated", "info": "is of type fixated"},
+        {"intId": 3, "name": "other", "info": "is of type other"}
+      ]
+    },
+    {
+      "name": "DuplicationType",
+      "info": "Flags to indicate whether the information of the balise is a duplicate of the balise before or after.",
+      "enumLiterals": [
+        {"intId": 0, "name": "noDuplicates", "info": " does not duplicate any balise"},
+        {"intId": 1, "name": "duplicateNextBalise",
+          "info": "used to indicate that the balise is a duplicate of the next balise (seen in the nominal direction of the balise group)."},
+        {"intId": 2, "name": "duplicatePreviousBalise",
+          "info": "used to indicate that the balise is a duplicate of the previous balise (seen in the nominal direction of the balise group)."}
+      ]
+    },
+    {
+      "name": "SleepersType",
+      "enumLiterals": [
+        {"intId": 0, "name": "unknownSleepersType", "info": " sleeper type unknown"},
+        {"intId": 1, "name": "composite", "info": " is of type composite"},
+        {"intId": 2, "name": "concrete", "info": "is of type concrete"},
+        {"intId": 3, "name": "steel", "info": "is of type steel"},
+        {"intId": 4, "name": "wood", "info": "is of type wood"}
+      ]
+    }
+  ]
+}

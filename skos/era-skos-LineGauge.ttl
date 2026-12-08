@@ -4,7 +4,7 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-@prefix era-linegauge: <http://data.europa.eu/949/concepts/line-guage/> .
+@prefix era-linegauge: <http://data.europa.eu/949/concepts/line-gauge/> .
 
 #################################################################
 #
@@ -12,14 +12,14 @@
 #
 #################################################################
 
-era-linegauge:LineGuage a skos:ConceptScheme ;
-    rdfs:label "Line Guage"@en ;
+era-linegauge:LineGauge a skos:ConceptScheme ;
+    rdfs:label "Line Gauge"@en ;
     cc:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:issued "2025-02-19"^^xsd:date ;
     dct:modified "2025-03-06"^^xsd:date ;
-    rdfs:comment "Defining which loading guage(s) are permitted ona line (refer to TSI INF)"@en ;
-    skos:hiddenLabel "CCSTMS_LineGuage" ;
-    skos:prefLabel "Line Guage"@en .
+    rdfs:comment "Defining which loading gauge(s) are permitted ona line (refer to TSI INF)"@en ;
+    skos:hiddenLabel "CCSTMS_LineGauge" ;
+    skos:prefLabel "Line Gauge"@en .
 	
 	
 #################################################################
@@ -31,31 +31,31 @@ era-linegauge:LineGuage a skos:ConceptScheme ;
 era-linegauge:g1 a skos:Concept ;
     rdfs:comment "xxxx xxx1"@en ;
     skos:hiddenLabel "CCSTMS_g1_0"@en ;
-    skos:inScheme era-linegauge:LineGuage ;
+    skos:inScheme era-linegauge:<LineGauge> ;
     skos:notation "g1"^^xsd:string ;
     skos:prefLabel "G1"@en ;
-    skos:topConceptOf era-linegauge:LineGuage .
+    skos:topConceptOf era-linegauge:LineGauge .
 
 era-linegauge:gA a skos:Concept ;
     rdfs:comment "xxxx xx1x"@en ;
     skos:hiddenLabel "CCSTMS_gA_1"@en ;
-    skos:inScheme era-linegauge:LineGuage ;
+    skos:inScheme era-linegauge:LineGauge ;
     skos:notation "gA"^^xsd:string ;
     skos:prefLabel "gA"@en ;
-    skos:topConceptOf era-linegauge:LineGuage .
+    skos:topConceptOf era-linegauge:LineGauge .
 
 era-linegauge:gB a skos:Concept ;
     rdfs:comment "xxxx x1xx"@en ;
     skos:hiddenLabel "CCSTMS_gB_2"@en ;
-    skos:inScheme era-linegauge:LineGuage ;
+    skos:inScheme era-linegauge:LineGauge ;
     skos:notation "gB"^^xsd:string ;
     skos:prefLabel "gB"@en ;
-    skos:topConceptOf era-linegauge:LineGuage .
+    skos:topConceptOf era-linegauge:LineGauge .
 
 era-linegauge:gC a skos:Concept ;
     rdfs:comment "xxxx 1xxx"@en ;
     skos:hiddenLabel "CCSTMS_gC_3"@en ;
-    skos:inScheme era-linegauge:LineGuage ;
+    skos:inScheme era-linegauge:LineGauge ;
     skos:notation "gC"^^xsd:string ;
     skos:prefLabel "gC"@en ;
-    skos:topConceptOf era-linegauge:LineGuage .
+    skos:topConceptOf era-linegauge:LineGauge .

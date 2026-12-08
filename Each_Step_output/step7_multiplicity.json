@@ -1175,7 +1175,7 @@
        "intId": 2,
        "name": "switches",
        "reference": "Switch",
-       "multiplicity": "0..*"
+       "multiplicity": "2..4"
       },
       {
        "intId": 3,
@@ -3378,7 +3378,8 @@
       {
        "intId": 2,
        "name": "allowedDrivingModes",
-       "enumType": "OnboardOperatingMode"
+       "enumType": "OnboardOperatingMode",
+       "multiplicity": "0..*"
       },
       {
        "intId": 3,
@@ -3484,7 +3485,8 @@
       {
        "intId": 6,
        "name": "excludedSwitchableTracksideAssetsForFlankProtection",
-       "reference": "tp.SwitchableTracksideAsset"
+       "reference": "tp.SwitchableTracksideAsset",
+       "multiplicity": "0..*"
       }
      ]
     },
@@ -3875,7 +3877,7 @@
       {
        "intId": 4,
        "name": "atoState",
-       "enumType": "AtoState"
+       "enumType": "ATOState"
       },
       {
        "intId": 5,

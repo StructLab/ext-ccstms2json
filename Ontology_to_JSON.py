@@ -12,7 +12,10 @@ The output file of one step is the input file of the next step.
     step 8  real data type, unit and range        -> step8_details.json
     step 9  ordered and formatNote                -> step9_order_notes.json
     step 10 info, label, key, exp, subsetName, ontology, sameKeyAs, sub-package, union -> step10_texts.json
+            (the sub-package is era:belongsToSubPackage of the class in the ontology)
     step 11 fill in the value lists              -> kinds_<DOMAIN>.json  (the final files)
+            The final files use the compact layout: every attribute and every enum value on ONE row.
+            Only the layout is different. The program checks that the data and the key order are the same.
 
 THE RULES
   Kind of an attribute. The SHACL decides, in this order:
@@ -30,7 +33,7 @@ THE RULES
           CCSTMS_ , without "CCSTMS_" and without the index at the end (CCSTMS_CD_80mm_1 -> CD_80mm).
           If there is no such label, the code at the end of the address is used (80).
 
-Put in one folder: ontology.ttl, the *-shapes_*.ttl files, the SKOS files, this program.
+Put in one folder: ontology.ttl, the SHACL files (any name, every .ttl file in SHACL_FOLDER is read), the SKOS files, this program.
 (Change SHACL_FOLDER or SKOS_FOLDER below if they are somewhere else.)
 
 Run:   python ontology_to_json.py              all 11 steps, all domains
@@ -54,8 +57,8 @@ from rdflib.collection import Collection
 
 # ------------------------------------------------------------------ settings
 ONTOLOGY_FILE = "ontology.ttl"
-SHACL_FOLDER = "SHACL_shape"
-SKOS_FOLDER = "skos"
+SHACL_FOLDER = "SHACL_shape"   # the SHACL files: every .ttl file in this folder is read (the name does not matter)
+SKOS_FOLDER = "skos"           # the SKOS files (all subfolders are searched, too)
 
 ERA = "http://data.europa.eu/949/"
 XSD = "http://www.w3.org/2001/XMLSchema#"
@@ -141,6 +144,7 @@ SYMBOL_TO_UNIT = {
     "bar":     "unit:BAR",
     "ms":      "unit:MilliSEC",
     "day":     "unit:DAY",
+    # Added: this unit is in the ontology and was not in the given mapping.
     "km":      "unit:KiloM",
 }
 
@@ -183,6 +187,52 @@ def save_json(file_name, data):
     with open(file_name, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=1, ensure_ascii=False)
     print("   -> written:", file_name)
+
+
+def compact_json(obj, indent=2):
+    """
+    Writes JSON in the compact layout: every attribute and every enum value on ONE row.
+    (This is the code Felix gave us. Only the layout changes, never the data.)
+    """
+    def is_block(v):                       # a list of objects, e.g. "attrs", "enumLiterals"
+        return isinstance(v, list) and any(isinstance(x, dict) for x in v)
+
+    def inline(d):                         # members of an object on one row
+        return ", ".join(json.dumps(k) + ": " + json.dumps(v, ensure_ascii=False) for k, v in d.items())
+
+    def fmt(o, level):
+        pad, inner = " " * indent * level, " " * indent * (level + 1)
+        if is_block(o):
+            return "[\n" + ",\n".join(inner + fmt(v, level + 1) for v in o) + "\n" + pad + "]"
+        if isinstance(o, dict) and any(is_block(v) for v in o.values()):
+            lines, head = [], {}
+            for k, v in o.items():         # keep original order; group plain members on one row
+                if is_block(v):
+                    if head:
+                        lines.append(inline(head))
+                        head = {}
+                    lines.append(json.dumps(k) + ": " + fmt(v, level + 1))
+                else:
+                    head[k] = v
+            if head:
+                lines.append(inline(head))
+            return "{\n" + ",\n".join(inner + line for line in lines) + "\n" + pad + "}"
+        if isinstance(o, dict) and o:
+            return "{ " + inline(o) + " }"
+        return json.dumps(o, ensure_ascii=False)
+
+    return fmt(obj, 0)
+
+
+def save_compact_json(file_name, data):
+    """Writes a final file in the compact layout and checks that the data and the key order did not change."""
+    text = compact_json(data) + "\n"
+    with open(file_name, "w", encoding="utf-8") as file:
+        file.write(text)
+    same = json.loads(text, object_pairs_hook=list) == json.loads(json.dumps(data), object_pairs_hook=list)
+    print("   -> written:", file_name, "(compact layout, content check:", "OK" if same else "MISMATCH - please report", ")")
+    if not same:
+        print("   WARNING: the compact file is not identical to the data. Do not use", file_name)
 
 
 def load_json(file_name):
@@ -301,6 +351,13 @@ class Ontology:
             return None
         return str(address).split("/")[-1]
 
+    def get_list_address(self, attribute_name):
+        """The full address of the value list (era:inSkosConceptScheme) from the ontology, or None."""
+        address = self.graph.value(URIRef(ERA + attribute_name), LIST_NAME_PROPERTY)
+        if address is None:
+            return None
+        return str(address)
+
     def has_plain_type(self, attribute_name):
         """True if the attribute holds a plain value (text, number, date ...)."""
         range_node = self.graph.value(URIRef(ERA + attribute_name), RDFS.range)
@@ -353,6 +410,13 @@ class Ontology:
     def get_key(self, attribute_name):
         """era:key in the ontology ("local"), or None."""
         value = self.graph.value(URIRef(ERA + attribute_name), URIRef(ERA + "key"))
+        if value is None:
+            return None
+        return str(value)
+
+    def get_sub_package(self, class_name):
+        """era:belongsToSubPackage on the class in the ontology (for example "topology"), or None."""
+        value = self.graph.value(URIRef(ERA + class_name), URIRef(ERA + "belongsToSubPackage"))
         if value is None:
             return None
         return str(value)
@@ -417,18 +481,61 @@ class ShaclRules:
 
     def __init__(self, folder):
         self.files = []                  # [(file name, graph), ...]
-        for path in sorted(glob.glob(os.path.join(folder, "*-shapes_*.ttl"))):
+        self.file_groups = {}            # file name -> "infra", "eng", "eng-dataprep" ... (which shapes the file holds)
+        self.skipped_files = []          # *.ttl files in the folder that are not SHACL files
+        ontology_name = os.path.basename(ONTOLOGY_FILE).lower()
+        # Every .ttl file in the folder is read. The NAME of the file does not matter.
+        # A file counts as a SHACL file if it has at least one sh:path.
+        for path in sorted(glob.glob(os.path.join(folder, "*.ttl"))):
+            file_name = os.path.basename(path).lower()
+            if file_name == ontology_name:
+                continue
             graph = Graph()
-            graph.parse(path, format="turtle")
-            self.files.append((os.path.basename(path).lower(), graph))
+            try:
+                graph.parse(path, format="turtle")
+            except Exception as error:
+                print("   WARNING: cannot read", file_name, "-", error)
+                self.skipped_files.append(file_name)
+                continue
+            if (None, SH.path, None) not in graph:
+                self.skipped_files.append(file_name)
+                continue
+            self.files.append((file_name, graph))
+            self.file_groups[file_name] = self.find_group(file_name, graph)
         self.unusual_rules = []          # unusual rules we noticed, to show them on the screen
 
+    def find_group(self, file_name, graph):
+        """
+        Which shapes does the file hold: "infra", "eng", "eng-dataprep" ...
+        The CONTENT tells it: the shapes have addresses like http://data.europa.eu/949/shapes/infra#...
+        The address that most shapes of the file use wins. If there is none, the file name is used.
+        """
+        counts = {}
+        for subject in graph.subjects():
+            found = re.match(r".*/949/shapes/([^#/]+)#", str(subject))
+            if found is not None:
+                group = found.group(1).lower()
+                counts[group] = counts.get(group, 0) + 1
+        if len(counts) > 0:
+            best_group = None
+            for group in counts:
+                if best_group is None or counts[group] > counts[best_group]:
+                    best_group = group
+            return best_group
+        # No address found: use the start of the file name (infra-shapes_1.ttl -> infra).
+        group = file_name.split("-")[0]
+        if "dataprep" in file_name:
+            group = group + "-dataprep"
+        return group
+
     def get_graphs(self, domain_name):
-        """All SHACL graphs. The files of this domain come first."""
+        """All SHACL graphs. The files of this domain come first (its shapes and its dataprep shapes)."""
         own_graphs = []
         other_graphs = []
+        domain = domain_name.lower()
         for file_name, graph in self.files:
-            if file_name.startswith(domain_name.lower() + "-"):
+            group = self.file_groups[file_name]
+            if group == domain or group.startswith(domain + "-"):
                 own_graphs.append(graph)
             else:
                 other_graphs.append(graph)
@@ -441,7 +548,8 @@ class ShaclRules:
           attribute_shape = the block of the attribute (it has sh:order)
           rule_shape      = the block with the rules (sh:class, sh:node, sh:in ...).
                             Usually the same block. For a list of objects the rules for ONE
-                            element are in the small block '...-items'.
+                            element are in the small block '...-items' (old style)
+                            or in the block '...-members' (new style).
         """
         wanted_end = "#" + class_name + "-" + attribute_name
         for graph in self.get_graphs(domain_name):
@@ -450,10 +558,15 @@ class ShaclRules:
                     continue
                 rule_shape = attribute_shape
                 node_address = graph.value(attribute_shape, SH.node)
+                members_shape = URIRef(str(attribute_shape) + "-members")
                 if node_address is not None and str(node_address).endswith("-items"):
+                    # old style: sh:node <Class>-<attribute>-items, the rules are in the block inside
                     inner_shape = graph.value(node_address, SH.property)
                     if inner_shape is not None:
                         rule_shape = inner_shape
+                elif (members_shape, None, None) in graph:
+                    # new style: a second block <Class>-<attribute>-members holds the rules of one item
+                    rule_shape = members_shape
                 return graph, attribute_shape, rule_shape
         return None, None, None
 
@@ -507,7 +620,7 @@ class ShaclRules:
             return "enumType", self.get_list_name_from_message(graph, rule_shape)
 
         # 3. everything else is a reference
-        if sh_node is not None:
+        if sh_node is not None and node_kind != SH.IRI:
             self.add_unusual_rule(where, "has sh:node but nodeKind is not BlankNodeOrIRI: made a reference")
         if node_kind_is_blank_or_iri and sh_node is None:
             self.add_unusual_rule(where, "nodeKind is BlankNodeOrIRI but no sh:node: made a reference")
@@ -566,20 +679,6 @@ class ShaclRules:
             return None
         return str(smallest) + ".." + str(biggest)
 
-    def is_ordered_by_index(self, domain_name, class_name, attribute_name):
-        """
-        True if the SHACL has the rule <Class>-<attribute>-listWellFormed.
-        Its message says: "... is ordered byIndex and must therefore be a well-formed rdf:List".
-        """
-        graph, attribute_shape, rule_shape = self.find_shape(domain_name, class_name, attribute_name)
-        if graph is None:
-            return False
-        wanted_end = class_name + "-" + attribute_name + "-listWellFormed"
-        for rule in graph.subjects(RDF.type, SH.SPARQLConstraint):
-            if str(rule).endswith(wanted_end):
-                return True
-        return False
-
     def get_description(self, domain_name, class_name, attribute_name):
         """sh:description of the attribute rule card, or None."""
         graph, attribute_shape, rule_shape = self.find_shape(domain_name, class_name, attribute_name)
@@ -613,20 +712,6 @@ class ShaclRules:
                 forms.append((graph, form))
         return forms
 
-    def get_sub_package(self, domain_name, class_name):
-        """The comment 'sub-package: geometry' on the class form (in the shapes file of this domain) gives "geometry", or None."""
-        # Only the shapes file of THIS domain counts (not the other domains, not the dataprep files).
-        own_file_start = domain_name.lower() + "-shapes"
-        for file_name, graph in self.files:
-            if not file_name.startswith(own_file_start):
-                continue
-            for form in graph.subjects(SH.targetClass, URIRef(ERA + class_name)):
-                for comment in graph.objects(form, RDFS.comment):
-                    found = re.search(r"sub-package:\s*(\S+)", str(comment))
-                    if found is not None:
-                        return found.group(1)
-        return None
-
     def is_union(self, domain_name, class_name):
         """True if the class form has sh:xone: exactly one of the attributes must be present."""
         for graph, form in self.find_class_forms(domain_name, class_name):
@@ -650,6 +735,14 @@ class ShaclRules:
         if text.endswith("$"):
             text = text[:-1]
         return text
+
+    def is_list_attribute(self, graph, attribute_shape):
+        """A list (rdf:List): old style sh:node ...-items, or new style with a block <attribute>-members."""
+        node_address = graph.value(attribute_shape, SH.node)
+        if node_address is not None and str(node_address).endswith("-items"):
+            return True
+        members_shape = URIRef(str(attribute_shape) + "-members")
+        return (members_shape, None, None) in graph
 
     def get_item_bounds(self, graph, class_name, attribute_name):
         """
@@ -677,14 +770,13 @@ class ShaclRules:
     def get_multiplicity(self, domain_name, class_name, attribute_name):
         """
         The multiplicity as text, e.g. "1..1", "0..1", "1..8", "0..*". None if the SHACL has no rule.
-        List attributes (sh:node ...-items): the bounds of the items are used.
+        List attributes (sh:node ...-items, or a block ...-members): the bounds of the items are used.
         Otherwise sh:minCount (missing = 0) and sh:maxCount (missing = *).
         """
         graph, attribute_shape, rule_shape = self.find_shape(domain_name, class_name, attribute_name)
         if attribute_shape is None:
             return None
-        node_address = graph.value(attribute_shape, SH.node)
-        is_list = (node_address is not None and str(node_address).endswith("-items"))
+        is_list = self.is_list_attribute(graph, attribute_shape)
         if is_list:
             bounds = self.get_item_bounds(graph, class_name, attribute_name)
             if bounds is not None:
@@ -713,28 +805,52 @@ class SkosLabels:
 
     def __init__(self, folder):
         self.labels = {}                 # address of a value -> its label, e.g. CCSTMS_CD_80mm_1
+        self.schemes = {}                # address of a list (skos:ConceptScheme) -> the SKOS file that declares it
+        self.scheme_values = {}          # address of a list -> addresses of its values (they have a CCSTMS_ label)
         self.file_count = 0
-        ontology_name = os.path.basename(ONTOLOGY_FILE).lower()
         paths = sorted(glob.glob(os.path.join(folder, "**", "*.ttl"), recursive=True))
         for path in paths:
             file_name = os.path.basename(path).lower()
-            if file_name == ontology_name or "-shapes_" in file_name:
-                continue
             graph = Graph()
             try:
                 graph.parse(path, format="turtle")
             except Exception as error:
                 print("   WARNING: cannot read", file_name, "-", error)
                 continue
+            # No check of the file name: only the CONTENT counts (a skos:ConceptScheme and CCSTMS_ labels).
+            # A file without them (the ontology, a SHACL file ...) adds nothing.
+            for scheme_address in graph.subjects(RDF.type, SKOS.ConceptScheme):
+                self.schemes[str(scheme_address)] = file_name
             labels_in_file = 0
             for value_address, label in graph.subject_objects(SKOS.hiddenLabel):
                 if (value_address, SKOS.inScheme, None) not in graph:
                     continue             # this is the label of the list itself, not of a value
                 if str(label).startswith(LABEL_START):
                     self.labels[str(value_address)] = str(label)
+                    for scheme_address in graph.objects(value_address, SKOS.inScheme):
+                        if str(scheme_address) not in self.scheme_values:
+                            self.scheme_values[str(scheme_address)] = []
+                        if str(value_address) not in self.scheme_values[str(scheme_address)]:
+                            self.scheme_values[str(scheme_address)].append(str(value_address))
                     labels_in_file = labels_in_file + 1
             if labels_in_file > 0:
                 self.file_count = self.file_count + 1
+
+    def get_list_values(self, list_address):
+        """
+        The addresses of all values of a list (the list is found by its address, as skos:ConceptScheme).
+        Sorted by the number at the end of the label, then by the name. Returns None if no SKOS file declares the list.
+        """
+        if list_address not in self.schemes:
+            return None
+        addresses = list(self.scheme_values.get(list_address, []))
+        def sort_key(address):
+            index = self.get_value_index(address)
+            if index is None:
+                index = 999999
+            return (index, self.get_value_name(address)[0])
+        addresses.sort(key=sort_key)
+        return addresses
 
     def get_value_name(self, value_address):
         """
@@ -833,10 +949,9 @@ def find_kind(ontology, shacl, domain_name, class_name, attribute_name):
         target = ontology.add_domain_prefix(link[1], domain_name)
         return kind, target
 
-    # 2. A fixed list. The name from the SHACL message wins, otherwise the name from the ontology.
+    # 2. A fixed list. The name comes from the ontology (era:inSkosConceptScheme).
+    #    The SHACL message is not used when the ontology has the name.
     if list_name_in_ontology is not None:
-        if link is not None and link[1] is not None:
-            return "enumType", link[1]
         return "enumType", list_name_in_ontology
 
     # 3. A plain value
@@ -1085,33 +1200,32 @@ def step8_add_data_details(ontology, shacl, data):
 
 def step9_add_order_and_notes(ontology, shacl, data):
     # "ordered" (byIndex / byKey) and "formatNote" for the attributes that have them.
+    # Both come from the ONTOLOGY only (era:ordered and era:formatNote). The SHACL is not asked.
     ordered_written = 0
-    ordered_from_shacl = 0
+    by_index_count = 0
+    by_key_count = 0
     notes_written = 0
     for domain in data["domains"]:
-        domain_name = domain["name"]
         for class_entry in domain["classes"]:
-            class_name = class_entry["name"]
             for attribute in class_entry["attributes"]:
                 attribute_name = attribute["name"]
                 if attribute_name == "id":
                     continue
-                # 1. ordered: the SHACL knows byIndex (a list), the ontology knows byKey and byIndex
-                if shacl.is_ordered_by_index(domain_name, class_name, attribute_name):
-                    attribute["ordered"] = "byIndex"
-                    ordered_from_shacl = ordered_from_shacl + 1
+                # 1. ordered: era:ordered of the ontology ("byIndex" or "byKey")
+                ordered = ontology.get_ordered(attribute_name)
+                if ordered is not None:
+                    attribute["ordered"] = ordered
                     ordered_written = ordered_written + 1
-                else:
-                    ordered = ontology.get_ordered(attribute_name)
-                    if ordered is not None:
-                        attribute["ordered"] = ordered
-                        ordered_written = ordered_written + 1
+                    if ordered == "byIndex":
+                        by_index_count = by_index_count + 1
+                    elif ordered == "byKey":
+                        by_key_count = by_key_count + 1
                 # 2. formatNote: only the ontology has it
                 note = ontology.get_format_note(attribute_name)
                 if note is not None:
                     attribute["formatNote"] = note
                     notes_written = notes_written + 1
-    print("   ordered written:", ordered_written, "(", ordered_from_shacl, "found in the SHACL )")
+    print("   ordered written:", ordered_written, "(byIndex:", by_index_count, ", byKey:", by_key_count, ") - from era:ordered of the ontology")
     print("   formatNote written:", notes_written)
     return data
 
@@ -1139,7 +1253,7 @@ def step10_add_texts(ontology, shacl, data):
             if text is not None:
                 class_entry["info"] = text
                 counts["class info"] = counts["class info"] + 1
-            sub_package = shacl.get_sub_package(domain_name, class_name)
+            sub_package = ontology.get_sub_package(class_name)      # era:belongsToSubPackage of the ontology
             if sub_package is not None:
                 class_entry["belongsToSubPackage"] = sub_package
                 counts["sub-package"] = counts["sub-package"] + 1
@@ -1221,13 +1335,18 @@ def step10_add_texts(ontology, shacl, data):
     return data
 
 
-def step11_fill_value_lists(shacl, skos, data, wanted_domains):
+def step11_fill_value_lists(ontology, shacl, skos, data, wanted_domains):
     # wanted_domains: the domains the user asked for. An empty list means all domains.
     names_from_skos = 0
     names_from_code = []
     lists_without_values = []
     ids_from_position = []                                # values without a number in the SKOS label
     ids_used_twice = []                                   # a number used twice inside one list
+    lists_from_skos_count = 0                             # lists whose values came from the SKOS file of the list
+    lists_empty_in_skos = []                              # a SKOS file declares the list, but it has no values
+    lists_from_shacl = []                                 # no SKOS file declares the list: the SHACL list was used
+    lists_different = []                                  # the SKOS list and the SHACL list are not the same values
+    lists_not_in_skos = []                                # attribute -> list address that no SKOS file declares
 
     for domain in data["domains"]:
         domain_name = domain["name"]
@@ -1240,6 +1359,12 @@ def step11_fill_value_lists(shacl, skos, data, wanted_domains):
             for attribute in class_entry["attributes"]:
                 if "enumType" in attribute:
                     list_name = attribute["enumType"]
+                    # Does a SKOS file declare this list (the address from the ontology)?
+                    list_address = ontology.get_list_address(attribute["name"])
+                    if list_address is None:
+                        lists_not_in_skos.append(domain_name + " " + class_entry["name"] + "." + attribute["name"] + ": the ontology has no era:inSkosConceptScheme")
+                    elif list_address not in skos.schemes:
+                        lists_not_in_skos.append(domain_name + " " + class_entry["name"] + "." + attribute["name"] + ": " + list_address)
                     if list_name not in list_users:
                         list_users[list_name] = []
                     list_users[list_name].append((class_entry["name"], attribute["name"]))
@@ -1247,11 +1372,36 @@ def step11_fill_value_lists(shacl, skos, data, wanted_domains):
         # A full copy of every list this domain uses.
         enums = []
         for list_name in sorted(list_users):
+            # 1. The SHACL list (sh:in). It is used as a check, and as a fallback.
+            shacl_addresses = None
+            for class_name, attribute_name in list_users[list_name]:
+                shacl_addresses = shacl.get_value_addresses(domain_name, class_name, attribute_name)
+                if shacl_addresses is not None:
+                    break
+
+            # 2. The SKOS list: the ontology gives the address of the list, the SKOS file declaring it gives the values.
             addresses = None
             for class_name, attribute_name in list_users[list_name]:
-                addresses = shacl.get_value_addresses(domain_name, class_name, attribute_name)
-                if addresses is not None:
-                    break
+                list_address = ontology.get_list_address(attribute_name)
+                if list_address is not None:
+                    addresses = skos.get_list_values(list_address)
+                    if addresses is not None:
+                        break
+
+            # A list that a SKOS file declares but that has no values (no concept with inScheme and a CCSTMS_ label)
+            # is of no use: it is treated like a list that no SKOS file declares.
+            if addresses is not None and len(addresses) == 0:
+                lists_empty_in_skos.append(domain_name + ": " + list_name)
+                addresses = None
+
+            if addresses is not None:
+                lists_from_skos_count = lists_from_skos_count + 1
+                if shacl_addresses is not None and set(shacl_addresses) != set(addresses):
+                    lists_different.append(domain_name + ": " + list_name + " (SKOS " + str(len(addresses)) + " values, SHACL " + str(len(shacl_addresses)) + " values)")
+            else:
+                # no SKOS file declares this list: use the SHACL list (names and numbers still from the SKOS labels)
+                lists_from_shacl.append(domain_name + ": " + list_name)
+                addresses = shacl_addresses
             if addresses is None:
                 addresses = []
                 lists_without_values.append(domain_name + ": " + list_name)
@@ -1293,7 +1443,7 @@ def step11_fill_value_lists(shacl, skos, data, wanted_domains):
             classes.append(struct)
             attribute_count = attribute_count + len(class_entry["attributes"])
         file_name = "kinds_" + domain_name + ".json"
-        save_json(file_name, {"domain": domain_name, "structs": classes, "enums": enums})
+        save_compact_json(file_name, {"domain": domain_name, "structs": classes, "enums": enums})   # final files: compact layout
         print("      %-6s %4d classes, %4d attributes, %3d value lists" % (domain_name, len(classes), attribute_count, len(enums)))
 
     print()
@@ -1307,6 +1457,19 @@ def step11_fill_value_lists(shacl, skos, data, wanted_domains):
     print("   intId taken from the SKOS label number:", names_from_skos - len(ids_from_position))
     print("   intId without a number in the SKOS label (position in the list is used):", len(ids_from_position))
     for text in ids_from_position[:6]:
+        print("      ", text)
+    print("   lists whose values were taken from the SKOS file that declares the list:", lists_from_skos_count)
+    print("   lists where no SKOS file declares the list (values taken from the SHACL sh:in):", len(lists_from_shacl))
+    for text in lists_from_shacl:
+        print("      ", text)
+    print("   lists that a SKOS file declares but without any value (the SHACL sh:in values were used):", len(lists_empty_in_skos))
+    for text in lists_empty_in_skos:
+        print("      ", text)
+    print("   lists where the SKOS values and the SHACL sh:in values are not the same:", len(lists_different))
+    for text in lists_different:
+        print("      ", text)
+    print("   lists that no SKOS file declares (ontology address not found as skos:ConceptScheme):", len(lists_not_in_skos))
+    for text in sorted(set(lists_not_in_skos)):
         print("      ", text)
     print("   a number used twice inside one list:", len(ids_used_twice))
     for text in ids_used_twice[:8]:
@@ -1352,9 +1515,15 @@ def main():
     shacl = ShaclRules(SHACL_FOLDER)
     skos = SkosLabels(SKOS_FOLDER)
     print("SHACL files found:", len(shacl.files))
+    for file_name, graph in shacl.files:
+        print("   ", file_name, " (shapes of:", shacl.file_groups[file_name] + ")")
+    if len(shacl.skipped_files) > 0:
+        print("   .ttl files in the SHACL folder without any sh:path (not SHACL files, ignored):", ", ".join(shacl.skipped_files))
     if len(shacl.files) == 0:
-        print("WARNING: no *-shapes_*.ttl file in", os.path.abspath(SHACL_FOLDER))
+        print("WARNING: no SHACL file (a .ttl file with sh:path) in", os.path.abspath(SHACL_FOLDER))
         print("         Without them the kinds cannot be decided and the lists have no values.")
+        print("         Check SHACL_FOLDER in the settings at the top of this program (now:", repr(SHACL_FOLDER) + ").")
+        print("         The folder name is searched from the folder where you START the program.")
     print("SKOS files with", LABEL_START, "labels:", skos.file_count, "(", len(skos.labels), "values )")
     if skos.file_count == 0:
         print("WARNING: no SKOS file found in", os.path.abspath(SKOS_FOLDER), "- the value names will be codes (80, 100 ...).")
@@ -1416,7 +1585,7 @@ def main():
         print()
     if first_step <= 11:
         print("STEP 11 - fill in the value lists and write the final files")
-        step11_fill_value_lists(shacl, skos, data, wanted_domains)
+        step11_fill_value_lists(ontology, shacl, skos, data, wanted_domains)
         print()
     print("Done.")
 

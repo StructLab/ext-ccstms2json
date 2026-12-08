@@ -1,0 +1,2204 @@
+{
+  "structs": [
+    {
+      "name": "ETCSTrackToTrainPacket",
+      "info": "a unique packet number, the length of the packet in bits, the orientation information, optionally the scale for distance/length information and an information section containing a defined set of variables",
+      "attrs": [
+        {"intId": 1, "name": "packetId", "dataType": "uint32", "range": "0..255", "info": "defines the packet identifier"},
+        {"intId": 2, "name": "q_dir", "enumType": "QDir", "multiplicity": "0..1",
+          "info": "specifies the validity direction of transmitted data"},
+        {"intId": 3, "name": "q_scale", "dataType": "uint32", "range": "0..2", "multiplicity": "0..1",
+          "info": "An indicator specifying the uniform scale applied to describe distances within the packet containing Q_SCALE"},
+        {"intId": 4, "name": "trackToTrainPacket", "composition": "TrackToTrainPacket",
+          "info": "consists of variable group of the track-to-train ETCS-Packet"}
+      ]
+    },
+    {
+      "name": "TrackToTrainPacket",
+      "info": "multiple variables of track-to-train packets grouped into a single unit, with a defined internal structure",
+      "union": true,
+      "attrs": [
+        {"intId": 1, "name": "trackToTrainPacket_0", "composition": "ETCSTrackToTrainPacket_0",
+          "info": "Virtual Balise Cover marker"},
+        {"intId": 2, "name": "trackToTrainPacket_2", "composition": "ETCSTrackToTrainPacket_2", "info": "System Version order"},
+        {"intId": 3, "name": "trackToTrainPacket_3", "composition": "ETCSTrackToTrainPacket_3", "info": "National Values"},
+        {"intId": 4, "name": "trackToTrainPacket_5", "composition": "ETCSTrackToTrainPacket_5", "info": "Linking Information"},
+        {"intId": 5, "name": "trackToTrainPacket_6", "composition": "ETCSTrackToTrainPacket_6",
+          "info": "Virtual Balise Cover order"},
+        {"intId": 6, "name": "trackToTrainPacket_15", "composition": "ETCSTrackToTrainPacket_15",
+          "info": "Level 2 Movement Authority"},
+        {"intId": 7, "name": "trackToTrainPacket_16", "composition": "ETCSTrackToTrainPacket_16",
+          "info": "Repositioning Information"},
+        {"intId": 8, "name": "trackToTrainPacket_21", "composition": "ETCSTrackToTrainPacket_21", "info": "Gradient Profile"},
+        {"intId": 9, "name": "trackToTrainPacket_27", "composition": "ETCSTrackToTrainPacket_27",
+          "info": "International Static Speed Profile"},
+        {"intId": 10, "name": "trackToTrainPacket_31", "composition": "ETCSTrackToTrainPacket_31",
+          "info": "RBC transition order for RBC interfaced to FRMCS only"},
+        {"intId": 11, "name": "trackToTrainPacket_32", "composition": "ETCSTrackToTrainPacket_32",
+          "info": "Session Management for RBC interfaced to FRMCS only"},
+        {"intId": 12, "name": "trackToTrainPacket_39", "composition": "ETCSTrackToTrainPacket_39",
+          "info": "Track Condition Change of traction system"},
+        {"intId": 13, "name": "trackToTrainPacket_40", "composition": "ETCSTrackToTrainPacket_40",
+          "info": "Track Condition Change of allowed current consumption"},
+        {"intId": 14, "name": "trackToTrainPacket_41", "composition": "ETCSTrackToTrainPacket_41",
+          "info": "Level Transition Order"},
+        {"intId": 15, "name": "trackToTrainPacket_42", "composition": "ETCSTrackToTrainPacket_42", "info": "Session Management"},
+        {"intId": 16, "name": "trackToTrainPacket_44", "composition": "ETCSTrackToTrainPacket_44",
+          "info": "Data used by applications outside the ERTMS/ETCS system"},
+        {"intId": 17, "name": "trackToTrainPacket_45", "composition": "ETCSTrackToTrainPacket_45",
+          "info": "Radio Network registration"},
+        {"intId": 18, "name": "trackToTrainPacket_46", "composition": "ETCSTrackToTrainPacket_46",
+          "info": "Conditional Level Transition Order"},
+        {"intId": 19, "name": "trackToTrainPacket_49", "composition": "ETCSTrackToTrainPacket_49",
+          "info": "List of balises for SH Area"},
+        {"intId": 20, "name": "trackToTrainPacket_51", "composition": "ETCSTrackToTrainPacket_51",
+          "info": "Axle Load Speed Profile"},
+        {"intId": 21, "name": "trackToTrainPacket_52", "composition": "ETCSTrackToTrainPacket_52",
+          "info": "Permitted Braking Distance Information"},
+        {"intId": 22, "name": "trackToTrainPacket_57", "composition": "ETCSTrackToTrainPacket_57",
+          "info": "Movement Authority Request Parameters"},
+        {"intId": 23, "name": "trackToTrainPacket_58", "composition": "ETCSTrackToTrainPacket_58",
+          "info": "Position Report Parameters"},
+        {"intId": 24, "name": "trackToTrainPacket_63", "composition": "ETCSTrackToTrainPacket_63",
+          "info": "List of Balise Groups in SR Authority"},
+        {"intId": 25, "name": "trackToTrainPacket_64", "composition": "ETCSTrackToTrainPacket_64",
+          "info": "Inhibition of revocable TSRs from balises in level 2"},
+        {"intId": 26, "name": "trackToTrainPacket_65", "composition": "ETCSTrackToTrainPacket_65",
+          "info": "Temporary Speed Restriction"},
+        {"intId": 27, "name": "trackToTrainPacket_66", "composition": "ETCSTrackToTrainPacket_66",
+          "info": "Temporary Speed Restriction Revocation"},
+        {"intId": 28, "name": "trackToTrainPacket_67", "composition": "ETCSTrackToTrainPacket_67",
+          "info": "Track Condition Big Metal Masses"},
+        {"intId": 29, "name": "trackToTrainPacket_68", "composition": "ETCSTrackToTrainPacket_68", "info": "Track Condition"},
+        {"intId": 30, "name": "trackToTrainPacket_69", "composition": "ETCSTrackToTrainPacket_69",
+          "info": "Track Condition Station Platforms"},
+        {"intId": 31, "name": "trackToTrainPacket_70", "composition": "ETCSTrackToTrainPacket_70",
+          "info": "Route Suitability Data"},
+        {"intId": 32, "name": "trackToTrainPacket_71", "composition": "ETCSTrackToTrainPacket_71", "info": "Adhesion factor"},
+        {"intId": 33, "name": "trackToTrainPacket_73", "composition": "ETCSTrackToTrainPacket_73",
+          "info": "Packet for sending plain text messages"},
+        {"intId": 34, "name": "trackToTrainPacket_74", "composition": "ETCSTrackToTrainPacket_74",
+          "info": "Packet for sending fixed text messages"},
+        {"intId": 35, "name": "trackToTrainPacket_79", "composition": "ETCSTrackToTrainPacket_79",
+          "info": "Geographical Position Information"},
+        {"intId": 36, "name": "trackToTrainPacket_80", "composition": "ETCSTrackToTrainPacket_80", "info": "Mode profile"},
+        {"intId": 37, "name": "trackToTrainPacket_88", "composition": "ETCSTrackToTrainPacket_88",
+          "info": "Level Crossing information"},
+        {"intId": 38, "name": "trackToTrainPacket_90", "composition": "ETCSTrackToTrainPacket_90",
+          "info": "Track Ahead Free up to level 2/3 transition location"},
+        {"intId": 39, "name": "trackToTrainPacket_131", "composition": "ETCSTrackToTrainPacket_131",
+          "info": "RBC transition order"},
+        {"intId": 40, "name": "trackToTrainPacket_132", "composition": "ETCSTrackToTrainPacket_132",
+          "info": "Danger for Shunting information"},
+        {"intId": 41, "name": "trackToTrainPacket_133", "composition": "ETCSTrackToTrainPacket_133",
+          "info": "Radio infill area information"},
+        {"intId": 42, "name": "trackToTrainPacket_134", "composition": "ETCSTrackToTrainPacket_134", "info": "EOLM Packet"},
+        {"intId": 43, "name": "trackToTrainPacket_135", "composition": "ETCSTrackToTrainPacket_135",
+          "info": "Stop Shunting on desk opening"},
+        {"intId": 44, "name": "trackToTrainPacket_136", "composition": "ETCSTrackToTrainPacket_136",
+          "info": "Infill location reference"},
+        {"intId": 45, "name": "trackToTrainPacket_137", "composition": "ETCSTrackToTrainPacket_137",
+          "info": "Stop if in Staff Responsible"},
+        {"intId": 46, "name": "trackToTrainPacket_138", "composition": "ETCSTrackToTrainPacket_138",
+          "info": "Reversing area information"},
+        {"intId": 47, "name": "trackToTrainPacket_139", "composition": "ETCSTrackToTrainPacket_139",
+          "info": "Reversing supervision information"},
+        {"intId": 48, "name": "trackToTrainPacket_140", "composition": "ETCSTrackToTrainPacket_140",
+          "info": "Train running number from RBC"},
+        {"intId": 49, "name": "trackToTrainPacket_141", "composition": "ETCSTrackToTrainPacket_141",
+          "info": "Default Gradient for Temporary Speed Restriction"},
+        {"intId": 50, "name": "trackToTrainPacket_145", "composition": "ETCSTrackToTrainPacket_145",
+          "info": "Inhibition of balise group message consistency reaction"},
+        {"intId": 51, "name": "trackToTrainPacket_180", "composition": "ETCSTrackToTrainPacket_180",
+          "info": "LSSMA display toggle order"},
+        {"intId": 52, "name": "trackToTrainPacket_181", "composition": "ETCSTrackToTrainPacket_181",
+          "info": "Generic LS function marker"},
+        {"intId": 53, "name": "trackToTrainPacket_254", "composition": "ETCSTrackToTrainPacket_254",
+          "info": "Default balise, loop or RIU information"},
+        {"intId": 54, "name": "trackToTrainPacket_255", "composition": "ETCSTrackToTrainPacket_255", "info": "End of Information"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_0", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Virtual Balise Cover marker (Indication to on-board that the telegram can be ignored according to a VBC)",
+      "attrs": [
+        {"intId": 1, "name": "nid_vbcmk", "dataType": "uint32", "range": "0..63", "info": "Marker for Virtual Balise Cover."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_2", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " System Version order (This packet is used to tell the on-board which is the operated system version)",
+      "attrs": [
+        {"intId": 1, "name": "etcsMVersion", "enumType": "ETCSMVersions",
+          "info": "This gives the version of the ETCS system. Each part indicates the first and second number of the version respectively: The first number distinguishes not compatible versions (The three MSBs)_ The second number indicates compatibility within a version X. (The four LSBs)"}
+      ]
+    },
+    {
+      "name": "CorrectionFactor",
+      "info": "Defines the correction factors used to adjust train operation parameters based on train length. These factors are part of the National Values and are used to determine the integrated correction factor Kr for specific train length intervals.",
+      "attrs": [
+        {"intId": 1, "name": "l_nvkrint", "dataType": "uint32",
+          "formatNote": "one of 0, 25, 50, 75, 100, 150, 200, 300, 400, (steps of 100m) ... 2700", "range": "0..2700", "unit": "m",
+          "info": "Train length step used to define the integrated correction factor Kr. This  variable is part of the National Values."},
+        {"intId": 2, "name": "m_nvkrint", "dataType": "decimal", "formatNote": "N.NN value must be a multiple of 0.05",
+          "range": "0.00..1.55",
+          "info": "Integrated correction factor Kr. This is the train length dependent integrated correction factor. M_NVKRINT(l) is valid for a train length between L_NVKRINT(l) and L_NVKRINT(l+1). M_NVKRINT is valid between 0m and L_NVKRINT(1)Th variable is part of the National Values."}
+      ]
+    },
+    {
+      "name": "NVKSubItem",
+      "info": "Defines the speed-dependent correction factors used for braking calculations as part of the National Values. These factors determine the integrated correction factor Kv based on estimated train speed and emergency brake deceleration conditions",
+      "attrs": [
+        {"intId": 1, "name": "v_nvkvint", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600",
+          "info": "Speed step used to define the integrated correction factor Kv. This variable is part of the National Values."},
+        {"intId": 2, "name": "m_nvkvint", "dataType": "decimal", "formatNote": "N.NN value must be a multiple of 0.02",
+          "range": "0.00..2.54", "multiplicity": "0..1",
+          "info": "Integrated correction factor Kv. This is the speed dependent integrated correction factor. M_NVKVINT(n) is valid for an estimated speed between V_NVKVINT(n) and V_NVKVINT(n+1). M_NVKVINT is valid between 0 km/h and V_NVKVINT(1)This variable is part of the National Values. Comment : Valid between V_NVKVINT and V_NVKVINT(1) If Q_NVKVINTSET = 1, gives the correction factor if maximum emergency brake deceleration is lower than A_NVP12"},
+        {"intId": 3, "name": "m_nvkvint_2", "dataType": "decimal", "formatNote": "N.NN value must be a multiple of 0.02",
+          "range": "0.00..2.54", "multiplicity": "0..1",
+          "info": "Only if q_nvkvintset = 1; valid between v_nvkvint(n) and v_nvkvint(n+1). Gives the correction factor if maximum emergency brake deceleration is higher than a_nvp23"}
+      ]
+    },
+    {
+      "name": "NVKItem",
+      "info": "Defines the correction factor set Kv used for braking calculations based on speed and deceleration limits. This includes thresholds for selecting the appropriate Kv set, speed-dependent correction factors, and associated sub-items. These values are part of the National Values and are used to refine braking performance for Conventional Passenger trains.",
+      "attrs": [
+        {"intId": 1, "name": "q_nvkvintset", "dataType": "boolean",
+          "info": "Type of kv_int set. True, if it is Conventional passenger trains; False, if its Freight Trains."},
+        {"intId": 2, "name": "a_nvp12", "dataType": "decimal", "formatNote": "N.NN value must be a multiple 0.05",
+          "range": "0.00..3.15", "unit": "m/s2", "multiplicity": "0..1",
+          "info": "Lower deceleration limit to determine the set of Kv to be used. Lower  deceleration  limit  to  determine  the  set  of  correction  factor  Kv  to  be  used  for  Conventional Passenger  trains. This variable is part of the National Values."},
+        {"intId": 3, "name": "a_nvp23", "dataType": "decimal", "formatNote": "N.NN value must be a multiple 0.05",
+          "range": "0.00..3.15", "unit": "m/s2", "multiplicity": "0..1",
+          "info": "Upper deceleration limit to determine the set of Kv to be used. Upper deceleration limit to determine the set of correction factor Kv to be used for Conventional Passenger trains. This variable is part of the National Values."},
+        {"intId": 4, "name": "v_nvkvint", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600",
+          "info": "Speed step used to define the integrated correction factor Kv. This variable is part of the National Values. "},
+        {"intId": 5, "name": "m_nvkvint", "dataType": "decimal", "formatNote": "N.NN value must be a multiple of 0.02",
+          "range": "0.00..2.54", "multiplicity": "0..1",
+          "info": "Integrated correction factor Kv. This is the speed dependent integrated  correction factor. M_NVKVINT(n) is valid for an estimated speed between V_NVKVINT(n) and V_NVKVINT(n+1). M_NVKVINT is valid between 0 km/h and V_NVKVINT(1)This variable is part of the National Values. Comment : Valid between V_NVKVINT and  V_NVKVINT(1) If Q_NVKVINTSET = 1, gives the correction factor if maximum emergency brake deceleration is lower than A_NVP12"},
+        {"intId": 6, "name": "m_nvkvint_2", "dataType": "decimal", "formatNote": "N.NN value must be a multiple of 0.02",
+          "range": "0.00..2.54", "multiplicity": "0..1",
+          "info": "Only if q_nvkvintset = 1; valid between v_nvkvint and v_nvkvint(1). Gives the correction factor if maximum emergency brake deceleration is higher than a_nvp23"},
+        {"intId": 7, "name": "nvkSubItems", "composition": "NVKSubItem", "multiplicity": "0..31", "info": "List of NVKSubItem"}
+      ]
+    },
+    {
+      "name": "NVK",
+      "info": "Defines the integrated correction factors Kv, Kr, and Kt used for speed- and train length-dependent braking performance adjustments. It aggregates multiple correction factor sets, including train length steps, speed-dependent correction factors, and their associated validation parameters, as part of the National Values.",
+      "attrs": [
+        {"intId": 1, "name": "nvkItems", "composition": "NVKItem", "multiplicity": "1..32",
+          "info": "q_nvkvintset and other variables follows"},
+        {"intId": 2, "name": "l_nvkrint", "dataType": "uint32",
+          "formatNote": "one of 0, 25, 50, 75, 100, 150, 200, 300, 400, (steps of 100m) ... 2700", "range": "0..2700", "unit": "m",
+          "info": "Train length step used to define the integrated correction factor Kr. This  variable is part of the National Values."},
+        {"intId": 3, "name": "m_nvkrint", "dataType": "decimal", "formatNote": "N.NN value must be a multiple of 0.05",
+          "range": "0.00..1.55",
+          "info": "Integrated correction factor Kr. This is the train length dependent integrated correction factor. M_NVKRINT(l) is valid for a train length between L_NVKRINT(l) and L_NVKRINT(l+1). M_NVKRINT is valid between 0m and L_NVKRINT(1)This variable is part of the National Values."},
+        {"intId": 4, "name": "correctionFactors", "composition": "CorrectionFactor", "multiplicity": "0..31",
+          "info": "integration correction factors"},
+        {"intId": 5, "name": "m_nvktint", "dataType": "decimal", "formatNote": "N.NN value must be a multiple of 0.05",
+          "range": "0.00..1.55", "info": "Integrated correction factor Kt."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_3", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " National Values.Downloads a set of National Values to the train",
+      "attrs": [
+        {"intId": 1, "name": "d_validnv", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to start of validity of national values."},
+        {"intId": 2, "name": "nid_c", "dataType": "uint32", "range": "0..1023",
+          "info": "Identity number of the country or region. Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries."},
+        {"intId": 3, "name": "nid_c_next", "dataType": "uint32", "range": "0..1023", "multiplicity": "0..31",
+          "info": "Identification of additional national area(s) to which the set applies."},
+        {"intId": 4, "name": "v_nvshunt", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600", "info": "Shunting mode speed limit (This variable is part of the National Values.)"},
+        {"intId": 5, "name": "v_nvstff", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600",
+          "info": "Staff Responsible mode speed limit (This variable is part of the National Values)"},
+        {"intId": 6, "name": "v_nvonsight", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600", "info": "On Sight mode speed limit (This variable is part of the National Values.) "},
+        {"intId": 7, "name": "v_nvlimsuperv", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600",
+          "info": "Limited Supervision mode speed limit (This variable is part of the National Values.)"},
+        {"intId": 8, "name": "v_nvunfit", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600", "info": "Unfitted mode speed limit (This variable is part of the National Values.)"},
+        {"intId": 9, "name": "v_nvrel", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600", "info": "Release Speed (This variable is part of the National Values.)"},
+        {"intId": 10, "name": "d_nvroll", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Roll away distance limit (This variable is part of the National Values and is used for Roll Away Protection and Reverse Movement Protection. Within the (national/default) limits of D_NVROLL the train may be moved for uncoupling.)"},
+        {"intId": 11, "name": "q_nvsbtsmperm", "dataType": "boolean",
+          "info": "Permission to use service brake in target speed            monitoring (This variable is part of the National Values.)"},
+        {"intId": 12, "name": "q_nvemrrls", "dataType": "boolean",
+          "info": "Qualifier Emergency Brake Release (Permission  to  revoke  the emergency  brake  command  when  the  Permitted  Speed  limit  is  no  longer exceeded or at standstill (for ceiling speed and target speed monitoring))"},
+        {"intId": 13, "name": "q_nvguiperm", "dataType": "boolean",
+          "info": "Permission to use the guidance curve (This variable is part of the National Values.)"},
+        {"intId": 14, "name": "q_nvsbfbperm", "dataType": "boolean",
+          "info": "Permission to use the service brake feedback (This variable is part of the National Values)"},
+        {"intId": 15, "name": "q_nvinhsmicperm", "dataType": "boolean",
+          "info": "Permission to inhibit the compensation of the speed   measurement inaccuracy (Qualifier to inhibit the compensation of the speed measurement inaccuracy for the calculation of   the EBI related supervision limits. This variable is part of the National Values.)"},
+        {"intId": 16, "name": "v_nvallowovtrp", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600",
+          "info": "Speed limit allowing the driver to select the “override” function (This variable is part of the National Values)"},
+        {"intId": 17, "name": "v_nvsupovtrp", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600",
+          "info": "Override speed limit to be supervised when the “override” function is active. (This variable is part of the National Values. Length of variable)"},
+        {"intId": 18, "name": "d_nvovtrp", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Maximum distance for overriding the train trip. (This variable is part of the National Values)",
+          "ontology": {"subPropertyOf": "http://data.europa.eu/949/dNvovtrp"}},
+        {"intId": 19, "name": "t_nvovtrp", "dataType": "uint32", "range": "0..255", "unit": "s",
+          "info": "Maximum time for overriding the train trip. (This variable is part of the National Values)"},
+        {"intId": 20, "name": "d_nvpotrp", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Maximum distance for reversing in Post Trip mode. (This variable is part of the National Values)",
+          "ontology": {"subPropertyOf": "http://data.europa.eu/949/dNvpotrp"}},
+        {"intId": 21, "name": "mNvcontact", "enumType": "ETCSReactionsNVContact", "info": "same enum values as M_NVCONTACT"},
+        {"intId": 22, "name": "t_nvcontact", "dataType": "uint32", "range": "0..255", "unit": "s",
+          "info": "Maximal time without new safe message (If  no safe message  has  been  received  from  the  track  for  more  than  T_NVCONTACT  seconds,  an appropriate action according to M_NVCONTACT must be triggered. This variable is part of the National Values)"},
+        {"intId": 23, "name": "m_nvderun", "dataType": "boolean",
+          "info": "Entry of Driver ID permitted while running (This variable is part of the National Values)"},
+        {"intId": 24, "name": "d_nvstff", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Maximumdistance for running in Staff Responsible mode (This variable is part of the National Values.)"},
+        {"intId": 25, "name": "q_nvdriver_adhes", "dataType": "boolean",
+          "info": "Qualifier for the modification of trackside adhesion factor by driver. (This variable is part of the National Values.)"},
+        {"intId": 26, "name": "a_nvmaxredadh1", "dataType": "uint32", "range": "0..63",
+          "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.0.1",
+          "info": "Maximumdeceleration under reduced adhesion conditions (1) (Maximum deceleration under reduced adhesion conditions applicable for trains: With brake position (Passenger train in P) and with special/additional brakes independent from wheel/rail adhesion. This variable is part of the National Values.)"},
+        {"intId": 27, "name": "a_nvmaxredadh2", "dataType": "uint32", "range": "0..63",
+          "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.0.2",
+          "info": "Maximum deceleration under reduced adhesion conditions (2) (Maximum deceleration under reduced adhesion conditions applicable for trains: with brake position  (Passenger train in P), and without special/additional brakes independent from wheel/rail adhesion. This variable is  part of the National Values)"},
+        {"intId": 28, "name": "a_nvmaxredadh3", "dataType": "uint32", "range": "0..63",
+          "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.0.3",
+          "info": "Maximum deceleration under reduced adhesion conditions. Maximum deceleration under reduced adhesion conditions applicable for trains: with brake position (Freight train in P), or with brake position (Freight train in G). This variable is part of the National Values."},
+        {"intId": 29, "name": "q_nvlocacc", "dataType": "uint32", "range": "0..63", "unit": "m",
+          "info": "Default accuracy of the balise location (absolute value)"},
+        {"intId": 30, "name": "m_nvavadh", "dataType": "decimal", "range": "0.00..1.00",
+          "formatNote": "N.NN The value must be a multiple of 0.05",
+          "info": "Weighting factor for available wheel/rail adhesion (This variable is part of the National Values)"},
+        {"intId": 31, "name": "m_nvebcl", "dataType": "uint32", "range": "0..9",
+          "info": "Confidence level for emergency brake safe deceleration on dry rails. This variable is part of the National Values. Based on the required confidence level, the on-board equipment selects its  corresponding rolling stock correction factor Kdry_rst(V).The confidence level on emergency brake safe deceleration represents the probability of the following individual event: the rolling stock emergency brake subsystem of the train does ensure a deceleration at least equal to A_brake_emergency(V) * Kdry_rst(V), when the emergency brake is commanded on dry rails."},
+        {"intId": 32, "name": "q_nvkint", "dataType": "boolean",
+          "info": "Qualifier for integrated correction factors (This variable is part of the National Values)"},
+        {"intId": 33, "name": "nVKs", "composition": "NVK", "multiplicity": "0..1", "info": "exists only if Q_NVKINT is true."}
+      ]
+    },
+    {
+      "name": "LinkItem",
+      "info": "Defines the attributes for linking balise groups in railway signaling, ensuring proper navigation and train positioning. This includes linking distances, country and region qualifiers, balise group identity, link orientation, reaction to inconsistencies, and location accuracy to maintain safe and reliable operations.",
+      "attrs": [
+        {"intId": 1, "name": "d_link", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Incremental linking distance to next linked balise group"},
+        {"intId": 2, "name": "nid_c", "dataType": "uint32", "range": "0..1023", "multiplicity": "0..1",
+          "info": "New Country Qualifier (Qualifier to indicate whether the next balise group is in the same country / railway administration as the one before inside the packet or not.For  the  first  balise group  in  the  packet,  if not provided,  it  is  the  same  country  /  railway administration  as  the  one  of  the LRBG  within  the  radio  message,  the  one  of  balise  group  within  the balise telegram giving the packet, or the one of the loop within the loop message giving the packet)"},
+        {"intId": 3, "name": "nid_bg", "dataType": "uint32", "range": "0..16383",
+          "info": "Identity number of the balise group. Identity number of a balise group    or loop within the country or region defined by NID_C."},
+        {"intId": 4, "name": "q_linkorientation", "dataType": "boolean",
+          "info": "Qualifier for the direction of the linked balise group. Indicates whether the linked balise group will be overpassed by the train in nominal or reverse directio"},
+        {"intId": 5, "name": "q_linkreaction", "enumType": "ETCSReactionsNVContact",
+          "info": "linking reaction. Qualifier for the reaction to be performed if a linking or a balise group message consistency problem occurs with the balise group linked to."},
+        {"intId": 6, "name": "q_locacc", "dataType": "uint32", "range": "0..63", "unit": "m",
+          "info": "Accuracy of the balise location. This  Qualifier defines the absolute value of the accuracy of the Balise location"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_5", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Linking Information",
+      "attrs": [
+        {"intId": 1, "name": "links", "composition": "LinkItem", "multiplicity": "1..33",
+          "info": "List of Balise Group linking information"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_6", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Virtual Balise Cover order(The packet sets/removes a Virtual Balise Cover)",
+      "attrs": [
+        {"intId": 1, "name": "q_vbco", "dataType": "boolean",
+          "info": "Qualifier for Virtual Balise Cover order (Qualifier to set or remove a VBC)"},
+        {"intId": 2, "name": "nid_vbcmk", "dataType": "uint32", "range": "0..63", "info": "Marker for Virtual Balise Cover"},
+        {"intId": 3, "name": "nid_c", "dataType": "uint32", "range": "0..1023",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries )"},
+        {"intId": 4, "name": "t_vbc", "dataType": "uint32", "unit": "day", "multiplicity": "0..1", "range": "0..255",
+          "info": "Virtual Balise Cover (VBC) validity period"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_15", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Transmission of a movement authority for level 2.",
+      "attrs": [
+        {"intId": 1, "name": "v_ema", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h", "unit": "km/h",
+          "range": "0..600", "info": "Permitted speed at the End of Movement Authority. Resolution is 5 km/h"},
+        {"intId": 2, "name": "t_ema", "dataType": "uint32", "range": "0..1023", "unit": "s",
+          "info": "Time for which the target speed is valid measured from the moment information is received"},
+        {"intId": 3, "name": "hasSectionTimer", "composition": "SectionTimer", "multiplicity": "1..32",
+          "info": "refers to section timer information"},
+        {"intId": 4, "name": "q_endTimer", "dataType": "boolean",
+          "info": "Qualifier to indicate whether end section timer information exists for the End section in the MA"},
+        {"intId": 5, "name": "t_endTimer", "dataType": "uint32", "multiplicity": "0..1", "unit": "s", "range": "0..1023",
+          "info": "Time for which the End section is valid measured from the moment the train reaches the location defined by D_ENDTIMERSTARTLOC."},
+        {"intId": 6, "name": "d_endTimerStartLoc", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance from the End section timer start location to the End of Movement Authority"},
+        {"intId": 7, "name": "q_dangerPoint", "dataType": "boolean",
+          "info": "This variable is set to 1 if either a danger point exists or a release speed has to be specified"},
+        {"intId": 8, "name": "d_dp", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance from the End of Movement Authority to danger point"},
+        {"intId": 9, "name": "v_releaseDP", "dataType": "uint32", "multiplicity": "0..1",
+          "formatNote": "The value must be a multiple of 5km/h", "unit": "km/h", "range": "0..600",
+          "info": "Release speed associated with the danger point"},
+        {"intId": 10, "name": "q_overlap", "dataType": "boolean",
+          "info": "This variable is set to 1 if either an overlap exists or a release speed has to be specified"},
+        {"intId": 11, "name": "d_startOL", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance from the overlap timer start location to the End of Movement Authority"},
+        {"intId": 12, "name": "t_ol", "dataType": "uint32", "multiplicity": "0..1", "range": "0..1023", "unit": "s",
+          "info": "The time span the train can expect the overlap to be available, measured from the moment the train reaches the location defined by D_STARTOL."},
+        {"intId": 13, "name": "d_ol", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "The distance from the End of Movement Authority to the end of overlap"},
+        {"intId": 14, "name": "v_releaseOL", "dataType": "uint32", "multiplicity": "0..1", "range": "0..127",
+          "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.1.169",
+          "info": "Release speed associated with the overlap"}
+      ]
+    },
+    {
+      "name": "SectionTimer", "info": "Section Timer Information",
+      "attrs": [
+        {"intId": 1, "name": "l_section", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length of section in the MA"},
+        {"intId": 2, "name": "q_sectionTimer", "dataType": "boolean",
+          "info": "Qualifier to indicate whether there is a Section Time-Out related to the section, False means No Section Timer information"},
+        {"intId": 3, "name": "t_sectionTimer", "dataType": "uint32", "multiplicity": "0..1", "range": "0..1023", "unit": "s",
+          "info": "Time for which the section is valid."},
+        {"intId": 4, "name": "d_sectionTimerStopLoc", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance from beginning of section to the Section Time-out stop location"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_16", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Repositioning Information (Transmission of the update of an MA section)",
+      "attrs": [
+        {"intId": 1, "name": "l_section", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length of section in the MA"}
+      ]
+    },
+    {
+      "name": "TransmittedGradient", "info": " Parameters of the transmitted gradients through the Balise or RBC",
+      "attrs": [
+        {"intId": 1, "name": "d_gradient", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Incremental distance to next change of gradient"},
+        {"intId": 2, "name": "q_gdir", "dataType": "boolean",
+          "info": "Qualifier for gradient slope. Note: 0 = downhill, 1 = uphill"},
+        {"intId": 3, "name": "g_a", "dataType": "uint32", "range": "0..255",
+          "info": "This is the absolute value of the engineered gradient between two defined locations."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_21", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Gradient Profile. Transmission of the gradient",
+      "attrs": [
+        {"intId": 1, "name": "hasTransmittedGradient", "composition": "TransmittedGradient", "multiplicity": "1..32",
+          "info": "referes to the transmitted gradients"}
+      ]
+    },
+    {
+      "name": "TransmittedSpecificStaticSpeed",
+      "info": "Defines a single specific static speed restriction transmitted as part of the Static Speed Profile (SSP). It specifies conditions under which a different static line speed applies to certain train categories or cant deficiency classes.",
+      "attrs": [
+        {"intId": 1, "name": "q_diff", "dataType": "uint32", "range": "0..2",
+          "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.1.102.1",
+          "info": "Qualifier for specific SSP categories. In case of 'other specific' SSP, it tells ERTMS/ETCS on-board equipment whether it replaces or not the Cant Deficiency SSP as selected by on-board (ref. 3.11.3.2.3), when the train belongs to an 'other international' train category to which the 'other specific' SSP applies"},
+        {"intId": 2, "name": "nc_cddiff", "enumType": "infra.CantDeficiencies", "multiplicity": "0..1",
+          "info": "It is the 'Cant Deficiency' SSP category for which a different value for the static line speed exists. Used together with V_DIFF to permit certain trains to go faster or lower than the 'international basic static speed' given by V_STATIC. Note: nc_cddiff only needed If Q_DIFF(n) = 0 "},
+        {"intId": 3, "name": "nc_diff", "enumType": "infra.OtherSpecificStaticSpeedProfileCategory", "multiplicity": "0..1",
+          "info": "It is the 'other specific' SSP category for which a different value for the static line speed exists. Used together with V_DIFF to permit trains belonging to the corresponding 'other international' train category to go faster or lower than the 'international basic static speed' given by V_STATIC. Value 0 of NC_DIFF corresponds to the LSB of NC_TRAIN, value 14 of NC_DIFF to MSB (15-bit variable) of NC_TRAIN."},
+        {"intId": 4, "name": "v_diff", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h", "unit": "km/h",
+          "range": "0..600", "info": "Absolute Positive Speed associated to a train category. Resolution is 5 km/h"}
+      ]
+    },
+    {
+      "name": "TransmittedStaticSpeed",
+      "info": "Static speed profile and optionally speed limits depending on the international train category ",
+      "attrs": [
+        {"intId": 1, "name": "d_static", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Incremental distance to next discontinuity in a international SSP profile"},
+        {"intId": 2, "name": "v_static", "dataType": "uint32", "range": "0..127",
+          "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.1.171",
+          "info": "Basic static speed profile speed after discontinuity (k). Resolution is 5 km/h"},
+        {"intId": 3, "name": "q_front", "dataType": "boolean",
+          "info": "Qualifier for validity end point of profile element (Qualifier to indicate if a speed limit given for a profile element is to be applied until the front of the train (no train length delay) or the end of the train (train length delay) has left the element)"},
+        {"intId": 4, "name": "hasTransmittedSpecificStaticSpeed", "composition": "TransmittedSpecificStaticSpeed",
+          "multiplicity": "0..31", "info": "refers to the transmitted specific static speed profile"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_27", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "International Static Speed Profile",
+      "attrs": [
+        {"intId": 1, "name": "hasTransmittedStaticSpeed", "composition": "TransmittedStaticSpeed", "multiplicity": "1..32",
+          "info": "Incremental distance to next discontinuity in a international SSP profile"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_31", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Packet to order an RBC transition. RBC transition order for RBC interfaced to FRMCS only",
+      "attrs": [
+        {"intId": 1, "name": "d_rbctr", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to RBC transition:"},
+        {"intId": 2, "name": "nid_c", "dataType": "uint32", "range": "0..1023",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries )"},
+        {"intId": 3, "name": "nid_rbc", "dataType": "uint32", "range": "0..16383",
+          "info": "RBC ETCS identity number (This variable provides the identity of the RBC belonging to NID_C. The RBC ETCS identity is given by NID_C + NID_RBC.)"},
+        {"intId": 4, "name": "q_sleepsession", "dataType": "boolean",
+          "info": "Session management for sleeping equipment. (Set to False when ignoring session establishment order;  True when executing sessions establishment order.)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_32", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Session Managementfor RBC interfaced to FRMCS only. Packet to give the identity of the RBC with which a session shall be established or terminated.",
+      "attrs": [
+        {"intId": 1, "name": "q_rbc", "dataType": "boolean", "info": "Qualifier for communication session order"},
+        {"intId": 2, "name": "nid_c", "dataType": "uint32", "range": "0..1023", "multiplicity": "0..1",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries )"},
+        {"intId": 3, "name": "nid_rbc", "dataType": "uint32", "multiplicity": "0..1", "range": "0..16383",
+          "info": "RBC ETCS identity number (This variable provides the identity of the RBC belonging to NID_C. The RBC ETCS identity is given by NID_C + NID_RBC )"},
+        {"intId": 4, "name": "q_sleepsession", "dataType": "boolean",
+          "info": "Session management for sleeping equipment (Qualifier for a Sleeping onboard equipment to execute or not the (session establishment) order)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_39", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Track Condition Change of traction system (The packet gives information about change of the traction system)",
+      "attrs": [
+        {"intId": 1, "name": "d_traction", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to change of traction"},
+        {"intId": 2, "name": "m_voltage", "enumType": "infra.EnergySupplySystems",
+          "info": "Special/Reserved values for Traction System voltage. It indicates the voltage of the traction system installed on a specific line or respectively that can be used by an engine. The identity of the traction system  is given by M_VOLTAGE and, if M_VOLTAGE  ≠ 0, by the country identifier of the traction system (NID_CTRACTION). Note that values from 6 to 15 are currently unassigned"},
+        {"intId": 3, "name": "nid_ctraction", "dataType": "uint32", "multiplicity": "0..1", "range": "0..1023",
+          "info": "Country identifier of the traction system. It identifies the information, additional to M_VOLTAGE, required to fully define the traction system. Note that NID_CTRACTION given only if M_VOLTAGE ≠ 0"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_40", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Track Condition Change of allowed current consumption (The packet gives information about change of the allowed current consumption)",
+      "attrs": [
+        {"intId": 1, "name": "d_current", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to change of allowed current consumption"},
+        {"intId": 2, "name": "m_current", "dataType": "uint32", "range": "0..1023", "unit": "A", "exp": 1,
+          "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.1.62.1",
+          "info": "Allowed current consumption (It defines the allowed current consumption to be used by the train), Resolution is 10 A. "}
+      ]
+    },
+    {
+      "name": "LevelTransitionWithAck",
+      "info": "Defines the parameters for level transitions requiring acknowledgment in ETCS operations. This includes the target ETCS level, the associated national system identity, and the length of the acknowledgment area required for a safe transition.",
+      "attrs": [
+        {"intId": 1, "name": "m_leveltr", "enumType": "ETCSLevels", "info": "Required level"},
+        {"intId": 2, "name": "nid_ntc", "dataType": "uint32", "multiplicity": "0..1", "range": "0..255",
+          "info": "National System identity (Each value of this variable represents the identity of a National System)"},
+        {"intId": 3, "name": "l_ackleveltr", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Length of the acknowledgement area in rear of the required level."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_41", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Level Transition Order (Packet to identify where a level transition shall take place. In case of mixed levels, the successive M_LEVELTR’s go from the highest priority level to the lowest one)",
+      "attrs": [
+        {"intId": 1, "name": "d_leveltr", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to level transition"},
+        {"intId": 2, "name": "m_leveltr", "enumType": "ETCSLevels", "info": "Required level"},
+        {"intId": 3, "name": "nid_ntc", "dataType": "uint32", "multiplicity": "0..1", "range": "0..255",
+          "info": "National System identity. Each value of this variable represents the identity of a National System."},
+        {"intId": 4, "name": "l_ackleveltr", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Length of the acknowledgement area in rear of the required level."},
+        {"intId": 5, "name": "levelTransitionWithAck", "composition": "LevelTransitionWithAck", "multiplicity": "1..32",
+          "info": "List of level transitions requiring acknowledgment in ETCS operation"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_42", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Session Management (Packet to give the identity and telephone number of the RBC with which a session shall be established or terminated)",
+      "attrs": [
+        {"intId": 1, "name": "q_rbc", "dataType": "boolean", "info": "Qualifier for communication session order"},
+        {"intId": 2, "name": "nid_c", "dataType": "uint32", "range": "0..1023", "multiplicity": "0..1",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries ) "},
+        {"intId": 3, "name": "nid_rbc", "dataType": "uint32", "multiplicity": "0..1", "range": "0..16383",
+          "info": "RBC ETCS identity number (This variable provides the identity of the RBC belonging to NID_C. The RBC ETCS identity is given by NID_C + NID_RBC )"},
+        {"intId": 4, "name": "rbcPhone", "dataType": "string", "subsetName": "NID_RADIO", "multiplicity": "0..1",
+          "formatNote": "Binary Coded Decimal NNNN NNNN NNNN NNNN with N a decimal number (0-9). seeTSI CCS Subset 26, chapter 7. 7.5.1.95",
+          "info": "Radio subscriber number (Quoted as a 16 digit decimal number. The  number  is  to  be  entered  “left  adjusted”  starting  with  the  first  digit  to  be  dialed.  Padding  by  the special value F shall be added after the least significant digit of the number. For further information about NID_RADIO  refer to SUBSET-054.)"},
+        {"intId": 5, "name": "q_sleepsession", "dataType": "boolean",
+          "info": "Session management for sleeping equipment (Qualifier for a Sleeping onboard equipment to execute or not the (session establishment) order)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_44", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Data used by applications outside the ERTMS/ETCS system (Messages between trackside and on-board devices, which contain information used by applications outside the ERTMS/ETCS system)",
+      "attrs": [
+        {"intId": 1, "name": "nid_xuser", "dataType": "uint32", "range": "0..511",
+          "info": "Identity of user system (Identity of user system for which remainder of packet is intended)"},
+        {"intId": 2, "name": "nid_ntc", "dataType": "uint32", "multiplicity": "0..1", "range": "0..255",
+          "info": "National System identity (Each value of this variable represents the identity of a National System). Applicable only if nid_xuser = 102 (National System Functions)"},
+        {"intId": 3, "name": "otherData", "dataType": "bytes",
+          "info": "Other data, depending on the Identity of user system - NID_XUSER"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_45", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Radio Network transition order (Packet to give the Radio Network type and, if any, the GSM-R Radio Network identity)",
+      "attrs": [
+        {"intId": 1, "name": "q_networktype", "enumType": "NetworkType",
+          "info": "Indicates with which radio communication system(s) the trackside is fitted."},
+        {"intId": 2, "name": "nid_mn", "dataType": "string", "multiplicity": "0..1",
+          "formatNote": "Binary Coded Decimal NNNNNN with N a decimal number (0-9). seeTSI CCS Subset 26, chapter 7. 7.5.1.95.1",
+          "info": "Identity of Radio Network. The NID_MN identifies the GSM-R network the calling mobile station has to register with. The NID_MN consists of up to 6 digits which are entered left adjusted into the data field, the leftmost digit is the digit to be dialled first. In case the NID_MN is shorter than 6 digits, the remaining space is to be filled with special character F"}
+      ]
+    },
+    {
+      "name": "LevelTransition",
+      "info": "Defines the parameters for level transitions in ETCS operations, specifying the required ETCS level and the associated national system identity to ensure seamless interoperability between signaling systems.",
+      "attrs": [
+        {"intId": 1, "name": "m_leveltr", "enumType": "ETCSLevels", "info": "Required level"},
+        {"intId": 2, "name": "nid_ntc", "dataType": "uint32", "multiplicity": "0..1", "range": "0..255",
+          "info": "National System identity (Each value of this variable represents the identity of a National System.)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_46", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Conditional Level Transition Order (Packet for a conditional level transition. The successive M_LEVELTR’s go from the highest priority level to the lowest one)",
+      "attrs": [
+        {"intId": 1, "name": "m_leveltr", "enumType": "ETCSLevels", "info": "Required level"},
+        {"intId": 2, "name": "nid_ntc", "dataType": "uint32", "multiplicity": "0..1", "range": "0..255",
+          "info": "National System identity (Each value of this variable represents the identity of a National System.)"},
+        {"intId": 3, "name": "levelTransitions", "composition": "LevelTransition", "multiplicity": "0..31",
+          "info": "List of level transitions parameters"}
+      ]
+    },
+    {
+      "name": "CountryBalise", "info": "The new country's and balise group's identification number",
+      "attrs": [
+        {"intId": 1, "name": "nid_c", "dataType": "uint32", "range": "0..1023", "multiplicity": "0..1",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries )"},
+        {"intId": 2, "name": "nid_bg", "dataType": "uint32", "range": "0..16383",
+          "info": "Identity number of the balise group (Identity number of a balise group or loop within the country or region defined by NID_C)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_49", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " List of balises for SH Area (Used to list balise group(s) which the train can pass over in SH mode)",
+      "attrs": [
+        {"intId": 1, "name": "hasCountryBalise", "composition": "CountryBalise", "multiplicity": "0..31",
+          "info": "List of the additional country balises for Shunting Area or SR Authority"}
+      ]
+    },
+    {
+      "name": "AxleLoadRestriction", "info": "Defines the restriction with respect to the axle load",
+      "attrs": [
+        {"intId": 1, "name": "axleLoadCategory", "enumType": "infra.LoadCapabilityLineCategories", "subsetName": "M_AXLELOADCAT",
+          "info": "Axle load category (The values allocated below correspond to a list of increasing axle load categories (i.e. B1 > HS17, B2 > B1, D2 > C4, ….etc) and it is used by the on-board equipment to compare its axle load category with the axle load category sent by trackside.For the underlying meaning of the axle load categories listed (with the exception of HS17) refer to CR INF TSI.The category HS17 (axle load <= 17t) corresponds to a static load per axle only, as specified in HS RST TSI  clause  4.2.3.2.  The  introduction  of  this  artefact  is  necessary  to  ensure  backward  compatibility, without any negative performance impact, in case ASPs are used on lines operated with system version X = 1).see ss026, 7.5.1.62 M_AXLELOADCAT"},
+        {"intId": 2, "name": "v_axleLoad", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600",
+          "info": "Speed restriction related to axleload. Speed restriction to be applied if the axle  load  category  of  the  train  M_AXLELOADCAT(n)"}
+      ]
+    },
+    {
+      "name": "AxleLoadSelection",
+      "info": "Defines the selection criteria for axle load-based speed restrictions in a railway network. It represents a structured profile containing axle load constraints, distances, and validity conditions necessary for safe train operations.",
+      "attrs": [
+        {"intId": 1, "name": "d_axleload", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Incremental distance to the start of the next Axle load speed profile. Note that Only if Q_TRACKINIT = 0, D_AXLELOAD and the following variables follow"},
+        {"intId": 2, "name": "l_axleload", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length of speed restriction due to Axle load."},
+        {"intId": 3, "name": "q_front", "dataType": "boolean", "multiplicity": "0..1",
+          "info": "Qualifier for validity end point of profile element. Qualifier to indicate if a speed limit given for a profile element is to be applied until the front of the train (no train length delay) or the end of the train (train length delay) has left the element."},
+        {"intId": 4, "name": "axleLoadRestrictions", "composition": "AxleLoadRestriction", "multiplicity": "0..31",
+          "info": "List of axle load restrictions for the selection"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_51", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Axle Load Speed Profile (This packet gives the speed restrictions for trains with axle load category higher than or equal to the specified value for the speed restriction)",
+      "attrs": [
+        {"intId": 1, "name": "q_trackinit", "dataType": "boolean",
+          "info": "Qualifier for resuming the initial states of the related track description of the packet"},
+        {"intId": 2, "name": "d_trackinit", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance to start of empty profile. Distance to where initial states of the related track description in the packet shall be resumed."},
+        {"intId": 3, "name": "d_axleload", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Incremental distance to the start of the next Axle load speed profile. Note that Only if Q_TRACKINIT = 0, D_AXLELOAD and the following variables follow"},
+        {"intId": 4, "name": "l_axleload", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length of speed restriction due to Axle load."},
+        {"intId": 5, "name": "q_front", "dataType": "boolean", "multiplicity": "0..1",
+          "info": "Qualifier for validity end point of profile element. Qualifier to indicate if a speed limit given for a profile element is to be applied until the front of the train (no train length delay) or the end of the train (train length delay) has left the element."},
+        {"intId": 6, "name": "axleLoadRestrictions", "composition": "AxleLoadRestriction", "multiplicity": "0..31",
+          "info": "List of axle load restrictions for the selection"},
+        {"intId": 7, "name": "axleLoadSelections", "composition": "AxleLoadSelection", "multiplicity": "0..31",
+          "info": "List of the selection criteria for axle load-based restrictions"}
+      ]
+    },
+    {
+      "name": "PBDSelection",
+      "info": "Defines the selection criteria for Permitted Braking Distance (PBD) constraints, ensuring safe braking within defined limits. This includes parameters such as braking distance, gradient slope, speed restrictions, and braking mode qualifiers, which influence braking performance calculations.",
+      "attrs": [
+        {"intId": 1, "name": "d_pbd", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Permitted Braking Distance. Only  if  Q_TRACKINIT  =  0,  D_PBDand the following variables follow"},
+        {"intId": 2, "name": "q_gdir", "dataType": "boolean",
+          "info": "Qualifier for gradient slope. Note: 0 = downhill, 1 = uphill"},
+        {"intId": 3, "name": "g_pbdsr", "dataType": "uint32", "range": "0..255",
+          "info": "Default gradient for PBD Speed restriction (Defines a default gradient to be used for calculation of speed restriction to ensure permitted braking distance.)"},
+        {"intId": 4, "name": "q_pbdsr", "dataType": "boolean",
+          "info": "Qualifier for Permitted Braking Distance (Qualifier  defining  whether  the  permitted  braking  distance is  to be achieved with the Service Brake or Emergency Brake)"},
+        {"intId": 5, "name": "d_pbdsr", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Incremental distance to the start of the next speed restriction to ensure permitted braking distance."},
+        {"intId": 6, "name": "l_pbdsr", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Length of speed restriction to ensure permitted braking distance."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_52", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Permitted Braking Distance Information (This packet requests the on-board calculation of speed restrictions which ensure a given permitted brake distance in case of an EB, or SB, intervention)",
+      "attrs": [
+        {"intId": 1, "name": "q_trackinit", "dataType": "boolean",
+          "info": "Qualifier for resuming the initial states of the related track description of the packet."},
+        {"intId": 2, "name": "d_trackinit", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance to start of empty profile (Distance to where initial states of the related track description in the packet shall be resumed.)"},
+        {"intId": 3, "name": "pbdSelection", "composition": "PBDSelection", "multiplicity": "0..32",
+          "info": "List of permitted braking distance constraints"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_57", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Movement Authority Request Parameters. This packet is intended to give parameters telling when and how often the train has to ask for a movement authority.",
+      "attrs": [
+        {"intId": 1, "name": "t_mar", "dataType": "uint32", "range": "0..255", "unit": "s",
+          "info": "Time before reaching the perturbation location. A value of 255 seconds means that no MA request triggering with regards to this function"},
+        {"intId": 2, "name": "t_timeoutrqst", "dataType": "uint32", "unit": "s", "range": "0..1023",
+          "info": "Time before any section timer expires or the LOA speed timer expires"},
+        {"intId": 3, "name": "t_cycrqst", "dataType": "uint32", "range": "0..255", "unit": "s",
+          "info": "Time between two cyclic requests for a movement authority. As long as at least one reason for sending MA requests is applicable, the on-board will repeat its request every T_CYCRQST seconds "}
+      ]
+    },
+    {
+      "name": "PositionReportLocation",
+      "info": "Defines a specific location or distance reference at which the train must send a position report. Includes the distance increment to the reporting location and a qualifier indicating whether reporting is triggered by the front or rear of the train passing the location.",
+      "attrs": [
+        {"intId": 1, "name": "d_loc", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Incremental distance between locations where the train has to report its position."},
+        {"intId": 2, "name": "q_lgtloc", "dataType": "boolean",
+          "info": "Qualifier for the specified report location. This qualifier tells whether the train has to report its position when the max safe front end or when the min safe rear end has over passed the location defined by D_LOC. False - Min safe rear end; True - Max safe front end"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_58", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Position Report Parameters. This packet is intended to give parameters telling when and how often the position has to be reported.",
+      "attrs": [
+        {"intId": 1, "name": "t_cycloc", "dataType": "uint32", "unit": "s", "range": "0..255",
+          "info": "Time Interval between two position reports sent by the train"},
+        {"intId": 2, "name": "d_cycloc", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance between two position reports from the train. The train has to report its position every D_CYCLOC meters."},
+        {"intId": 3, "name": "m_loc", "enumType": "PositionReportLocationType",
+          "info": "Time between two cyclic requests for a movement authority. As long as at least one reason for sending MA requests is applicable, the on-board will repeat its request every T_CYCRQST seconds"},
+        {"intId": 4, "name": "hasPositionReportLocation", "composition": "PositionReportLocation", "multiplicity": "0..31",
+          "info": "refers to the position report locations"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_63", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "List of Balise Groups in SR Authority. Used to list balise group(s) which the train can pass over in SR mode",
+      "attrs": [
+        {"intId": 1, "name": "hasCountryBalise", "composition": "CountryBalise", "multiplicity": "0..31",
+          "info": "List of the additional country balises for Shunting Area or SR Authority "}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_64", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Inhibition of revocable TSRs from balises in level 2. This packet is used to inhibit revocable TSRs from balises in level 2.",
+      "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_65", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Temporary Speed Restriction (Transmission of temporary speed restriction)",
+      "attrs": [
+        {"intId": 1, "name": "nid_tsr", "dataType": "uint32", "range": "0..255",
+          "info": "Identity number of Temporary Speed Restriction"},
+        {"intId": 2, "name": "d_tsr", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to beginning of temporary speed restriction"},
+        {"intId": 3, "name": "l_tsr", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length of the temporary speed restriction"},
+        {"intId": 4, "name": "q_front", "dataType": "boolean",
+          "info": "Qualifier for validity end point of profile element (Qualifier to indicate if a speed limit given for a profile element is to be applied until the front of the train (no train length delay) or the end of the train (train length delay) has left the element)"},
+        {"intId": 5, "name": "v_tsr", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h", "unit": "km/h",
+          "range": "0..600", "info": "Permitted speed for the temporary speed restriction. "}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_66", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Temporary Speed Restriction Revocation (Transmission of temporary speed restriction revocation)",
+      "attrs": [
+        {"intId": 1, "name": "nid_tsr", "dataType": "uint32", "range": "0..255",
+          "info": "Identity number of Temporary Speed Restriction; Identity of TSR to be revoked"}
+      ]
+    },
+    {
+      "name": "DLTrackCond",
+      "info": "Defines the parameters for dynamic line track conditions, specifying the distance to track condition changes and the validity length of the condition. These parameters are used to manage integrity check alarms of balise transmission within the defined section.",
+      "attrs": [
+        {"intId": 1, "name": "d_trackcond", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Track condition distance (The incremental distance to where the track conditions change)"},
+        {"intId": 2, "name": "l_trackcond", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Length for which the defined track condition is valid. (The distance for which integrity check alarms of balise transmission shall be ignored)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_67", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Track Condition Big Metal Masses.This packet gives details concerning where to ignore integrity check alarms of balise transmission due to big metal masses trackside",
+      "attrs": [
+        {"intId": 1, "name": "dlTrackConditions", "composition": "DLTrackCond", "multiplicity": "1..32",
+          "info": "List of track condition (distance-length)"}
+      ]
+    },
+    {
+      "name": "DLMCondition",
+      "info": "Defines the track conditions, specifying the distance to track condition changes, the validity length of the condition, and the type of track condition to ensure safe and efficient train movement.",
+      "attrs": [
+        {"intId": 1, "name": "d_trackcond", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Track condition distance (The incremental distance to where the track conditions change. Comment : Only if Q_TRACKINIT = 0, D_TRACKCOND  and  the  following variables follow)"},
+        {"intId": 2, "name": "l_trackcond", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length for which the defined track condition is valid."},
+        {"intId": 3, "name": "m_trackcond", "enumType": "infra.TransmittedTrackConditions", "info": "Type of track condition"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_68", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Track Condition.The packet gives details concerning the track ahead to support the driver when e.g. lower pantograph",
+      "attrs": [
+        {"intId": 1, "name": "q_trackinit", "dataType": "boolean",
+          "info": "Qualifier for resuming the initial states of the related track description of the packet"},
+        {"intId": 2, "name": "d_trackinit", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance to start of empty profile (Distance to where initial states of the related track description in the packet shall be resumed.)"},
+        {"intId": 3, "name": "trackCondSelection", "composition": "DLMCondition", "multiplicity": "0..32",
+          "info": "List the track condition parameters"}
+      ]
+    },
+    {
+      "name": "TCSPCondition",
+      "info": "Defines the conditions related to track characteristics and platform parameters, ensuring accurate assessment of track suitability. This includes track condition change distances, validity lengths, platform height specifications, and platform positioning, as referenced in TSI infrastructure standards.",
+      "attrs": [
+        {"intId": 1, "name": "d_trackcond", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Track condition distance (The incremental distance to where the track conditions change.)"},
+        {"intId": 2, "name": "l_trackcond", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length for which the defined track condition is valid"},
+        {"intId": 3, "name": "m_platform", "dataType": "uint32", "range": "200..1100", "unit": "mm",
+          "info": "Special/Reserved values for the Nominal height of platform above rail level (refer to TSI infrastructure)"},
+        {"intId": 4, "name": "q_platform", "enumType": "PlatformPosition",
+          "info": "defines the platform position with respect to the direction of authorized movement"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_69", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Track Condition Station Platforms (The packet gives details concerning the location and height of station platforms for use by the train’s door control system)",
+      "attrs": [
+        {"intId": 1, "name": "q_trackinit", "dataType": "boolean",
+          "info": "Qualifier for resuming the initial states of the related track description of the packet"},
+        {"intId": 2, "name": "d_trackinit", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance to start of empty profile (Distance to where initial states of the related track description in the packet shall be resumed.)"},
+        {"intId": 3, "name": "trackCondPlatformSelection", "composition": "TCSPCondition", "multiplicity": "0..32",
+          "info": "List the conditions related to track characteristics and platform parameters"}
+      ]
+    },
+    {
+      "name": "RouteSuitability",
+      "info": "Defines the parameters for route suitability assessment, ensuring compatibility between railway infrastructure and rolling stock. This includes route suitability changes, loading gauge constraints, axle load categories, traction system voltage, and country-specific traction system identifiers, allowing on-board systems to validate operational feasibility.",
+      "attrs": [
+        {"intId": 1, "name": "d_suitability", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance to change in route suitability (The incremental distance to where the route suitability data changes.)"},
+        {"intId": 2, "name": "q_suitability", "enumType": "Q_Suitability", "info": "Type of route suitability data"},
+        {"intId": 3, "name": "m_lineGauge", "enumType": "LineGauge", "multiplicity": "0..1",
+          "info": "defining which loading gauge(s) are permitted on a line (refer to TSI INF)"},
+        {"intId": 4, "name": "axleLoadCategory", "enumType": "infra.LoadCapabilityLineCategories", "multiplicity": "0..1",
+          "subsetName": "M_AXLELOADCAT",
+          "info": "Axle load category (The values allocated below correspond to a list of increasing axle load categories (i.e. B1 > HS17, B2 > B1, D2 > C4, ….etc) and it is used by the on-board equipment to compare its axle load category with the axle load category sent by trackside.For the underlying meaning of the axle load categories listed (with the exception of HS17) refer to CR INF TSI.The category HS17 (axle load <= 17t) corresponds to a static load per axle only, as specified in HS RST TSI  clause  4.2.3.2.  The  introduction  of  this  artefact  is  necessary  to  ensure  backward  compatibility, without any negative performance impact, in case ASPs are used on lines operated with system version X = 1).see ss026, 7.5.1.62 M_AXLELOADCAT"},
+        {"intId": 5, "name": "m_voltage", "enumType": "infra.EnergySupplySystems", "multiplicity": "0..1",
+          "info": "Special/Reserved values for Traction System voltage. It indicates the voltage of the traction system installed on a specific line or respectively that can be used by an engine. The identity of the traction system  is given by M_VOLTAGE and, if M_VOLTAGE  ≠ 0, by the country identifier of the traction system (NID_CTRACTION). Note that values from 6 to 15 are currently unassigned"},
+        {"intId": 6, "name": "nid_ctraction", "dataType": "uint32", "multiplicity": "0..1", "range": "0..1023",
+          "info": "Country identifier of the traction system. It identifies the information, additional to M_VOLTAGE, required to fully define the traction system. "}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_70", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Route suitability data (The packet gives the characteristics needed to enter a route) ",
+      "attrs": [
+        {"intId": 1, "name": "q_trackinit", "dataType": "boolean",
+          "info": "Qualifier for resuming the initial states of the related track description of the packet"},
+        {"intId": 2, "name": "d_trackinit", "dataType": "decimal", "multiplicity": "0..1", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance to start of empty profile (Distance to where initial states of the related track description in the packet shall be resumed)"},
+        {"intId": 3, "name": "routeSuitabilities", "composition": "RouteSuitability", "multiplicity": "0..32",
+          "info": "Lists of RouteSuitabilities"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_71", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "This packet is used when the trackside requests a change of the adhesion factor to be used in the brake model.",
+      "attrs": [
+        {"intId": 1, "name": "d_adhesion", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to start of area with reduced adhesion factor."},
+        {"intId": 2, "name": "l_adhesion", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Length of reduced adhesion (Length for which the reduced adhesion factor apply.)"},
+        {"intId": 3, "name": "m_adhesion", "dataType": "boolean", "info": "Adhesion factor."}
+      ]
+    },
+    {
+      "name": "TextMessageConfig",
+      "info": "Defines the configuration parameters for text message display and acknowledgment in railway operations. This includes message classification, display conditions based on distance, mode, and level, as well as qualifiers for text confirmation, reporting, and national system identity. These parameters ensure proper handling of onboard text messages and their interaction with trackside signaling and RBC communication.",
+      "attrs": [
+        {"intId": 1, "name": "q_textclass", "enumType": "TextClass",
+          "info": "Class of message to be displayed (Q_TEXTCLASS specifies the class of the text message included in the same packet (either plain or fixed message))"},
+        {"intId": 2, "name": "q_textdisplay", "dataType": "boolean",
+          "info": "Qualifier for the combination of text message events (Q_TEXTDISPLAY defines whether the start/end events for text message are to be combined or not.)"},
+        {"intId": 3, "name": "d_textdisplay", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance from where on a text shall be displayed."},
+        {"intId": 4, "name": "m_modetextdisplay", "enumType": "DisplayOperatingMode",
+          "info": "Onboard operating mode for text display (The text is displayed when entering / as long as in the defined mode)"},
+        {"intId": 5, "name": "m_leveltextdisplay", "enumType": "DisplayOperatingLevel",
+          "info": "Onboard operating level for text display (The text is displayed when entering / as long as in the defined level)"},
+        {"intId": 6, "name": "nid_ntc", "dataType": "uint32", "multiplicity": "0..1", "range": "0..255",
+          "info": "National System identity. Each value of this variable represents the identity of a National System."},
+        {"intId": 7, "name": "l_textdisplay", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length on which a text shall be displayed. "},
+        {"intId": 8, "name": "t_textdisplay", "dataType": "uint32", "unit": "s", "range": "0..1023",
+          "info": "Duration for which a text shall be displayed."},
+        {"intId": 9, "name": "m_modetextdisplay_e", "enumType": "DisplayOperatingMode",
+          "info": "Onboard operating mode for text display. The text is displayed when entering / as long as in the defined mode. Comment : End event"},
+        {"intId": 10, "name": "m_leveltextdisplay_e", "enumType": "DisplayOperatingLevel",
+          "info": "Onboard operating level for text display.The text is displayed when entering / as long as in the defined level."},
+        {"intId": 11, "name": "nid_ntc_e", "dataType": "uint32", "multiplicity": "0..1", "range": "0..255",
+          "info": "National System identity. Each value of this variable represents the identity of a National System. "},
+        {"intId": 12, "name": "q_textconfirm", "dataType": "uint32", "range": "0..3", "info": "Qualifier for text confirmation. "},
+        {"intId": 13, "name": "q_conftextdisplay", "dataType": "boolean", "multiplicity": "0..1",
+          "info": "Qualifier for text confirmation versus end of text display. (Gives  the  relationship  between  the  event  (driver  acknowledgement)  and  the  list  of  events  (location), (time), (mode), (level) defining the end condition for text display.)"},
+        {"intId": 14, "name": "q_textreport", "dataType": "boolean", "multiplicity": "0..1",
+          "info": "Qualifier for reporting acknowledgement of text by driver. "},
+        {"intId": 15, "name": "nid_textmessage", "dataType": "uint32", "multiplicity": "0..1", "range": "0..255",
+          "info": "Text message identifier (Identity of a text message from trackside to be used in a report of driver acknowledgement to the RBC.)"},
+        {"intId": 16, "name": "nid_c", "dataType": "uint32", "multiplicity": "0..1", "range": "0..1023",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries )"},
+        {"intId": 17, "name": "nid_rbc", "dataType": "uint32", "multiplicity": "0..1", "range": "0..16383",
+          "info": "RBC ETCS identity number (This variable provides the identity of the RBC belonging to NID_C. The RBC ETCS identity is given by NID_C + NID_RBC.)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_73", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Packet for sending plain text messages",
+      "attrs": [
+        {"intId": 1, "name": "textMessageConfig", "composition": "TextMessageConfig",
+          "info": "List of the configuration parameters for text message display and acknowledgment"},
+        {"intId": 2, "name": "l_text", "dataType": "uint32", "range": "0..225",
+          "info": "Length of text string  (L_TEXT defines the length of a text string (L_TEXT * X_TEXT))"},
+        {"intId": 3, "name": "x_text", "dataType": "string", "info": "Text string used to transmit plain text messages"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_74", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Packet for sending fixed text messages",
+      "attrs": [
+        {"intId": 1, "name": "textMessageConfig", "composition": "TextMessageConfig",
+          "info": "List of the configuration parameters for text message display and acknowledgment"},
+        {"intId": 2, "name": "q_text", "dataType": "uint32", "range": "0..225",
+          "info": "Fixed message to be displayed (Q_TEXT is a pointer to select a fixed text message from the defined table. The language selected by the driver for the DMI shall be used additionally as a qualifier to choose the appropriate language table.)"}
+      ]
+    },
+    {
+      "name": "GeoPosItem",
+      "info": "Defines the parameters for geographical position referencing in railway operations. This includes balise group identity, position offsets, track kilometre references, and direction qualifiers to support accurate location tracking and reporting along the railway network.",
+      "attrs": [
+        {"intId": 1, "name": "nid_c", "dataType": "uint32", "range": "0..1023", "multiplicity": "0..1",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries )"},
+        {"intId": 2, "name": "nid_bg", "dataType": "uint32", "range": "0..16383",
+          "info": "Identity number of the balise group. Identity number of a balise group or loop within the country or region defined by NID_C."},
+        {"intId": 3, "name": "d_posoff", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Offset from the location reference of the geographical position reference balise group to the related track kilometre reference..The geographical position reporting function uses this variables content as an offset from the  location reference of the geographical position reference balise group to the related track kilometre reference."},
+        {"intId": 4, "name": "q_mposition", "dataType": "boolean",
+          "info": "Qualifier for track kilometre direction. Qualifier to indicate the direction of counting of the geographical position track kilometre in relation to the geographical position reference balise group directionality."},
+        {"intId": 5, "name": "m_position", "dataType": "uint32", "range": "0..16777215", "unit": "m",
+          "formatNote": "The integer value representing the equivalent binary. Values from 10,000,000 to 16,777,214 are spare/invalid. See Subset 26, chapter 7. 7.5.1.76",
+          "info": "Track kilometre reference value. The geographical position reporting function uses this variables content as a reference value. "}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_79", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Geographical Position Information. This packet gives geographical location information for one or multiple references to the train",
+      "attrs": [
+        {"intId": 1, "name": "geoPosItems", "composition": "GeoPosItem", "multiplicity": "1..32",
+          "info": "List of Geographical Position Reference"}
+      ]
+    },
+    {
+      "name": "ModeProfileItem",
+      "info": "Defines the parameters for mode profile transitions in railway operations, specifying the required mode, associated speed limits, and spatial constraints. This includes incremental distances, supervision qualifiers, and acknowledgment areas to ensure proper mode application within the movement authority framework.",
+      "attrs": [
+        {"intId": 1, "name": "d_mamode", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Incremental distance to the start of the next Mode Profile"},
+        {"intId": 2, "name": "m_mamode", "enumType": "MAMode",
+          "info": "Required mode for a part of the MA. None. Comment : OS, LS, SH"},
+        {"intId": 3, "name": "v_mamode", "dataType": "uint32",
+          "formatNote": "The integer value representing the equivalent binary. As in TSI CCS Subset 26, chapter 7. 7.5.1.159",
+          "range": "0..127", "info": "Required mode related speed."},
+        {"intId": 4, "name": "l_mamode", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length of the area of the required mode."},
+        {"intId": 5, "name": "l_ackmamode", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Length of the acknowledgement area in rear of the start of the required mode."},
+        {"intId": 6, "name": "q_mamode", "dataType": "boolean",
+          "info": "Qualifier to indicate the supervision of the beginning of the  mode profile. This qualifier defines whether the beginning of the mode profile shall be considered as the SvL, or if the SvL shall be derived from the movement authority."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_80", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Mode profileassociated to an MA",
+      "attrs": [
+        {"intId": 1, "name": "modeProfiles", "composition": "ModeProfileItem", "multiplicity": "1..32",
+          "info": "List of mode profile transition items"}
+      ]
+    },
+    {
+      "name": "LXStatus",
+      "info": "Defines the status parameters for a Level Crossing (LX) in railway operations, including the permitted speed when the crossing is not protected, the requirement for stopping before the crossing, and the designated stopping area length to ensure safe passage.",
+      "attrs": [
+        {"intId": 1, "name": "v_lx", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h", "unit": "km/h",
+          "range": "0..600",
+          "info": "Permitted speed for the LX speed restriction. Speed at which the LX can be passed when it is not protected. "},
+        {"intId": 2, "name": "q_stoplx", "dataType": "boolean",
+          "info": "Qualifier for stopping in rear of the LX. Indicates whether stopping the train in rear of a non protected LX is required. "},
+        {"intId": 3, "name": "l_stoplx", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "multiplicity": "0..1",
+          "info": "Length of the stopping area in rear of the start location of the LX area."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_88", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Level Crossing information",
+      "attrs": [
+        {"intId": 1, "name": "nid_lx", "dataType": "uint32", "range": "0..255", "info": "Identity number of the Level Crossing."},
+        {"intId": 2, "name": "d_lx", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to LX start location."},
+        {"intId": 3, "name": "l_lx", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length of the LX area."},
+        {"intId": 4, "name": "q_lxstatus", "dataType": "boolean",
+          "info": "Indicate whether the Level Crossing is protected or not."},
+        {"intId": 5, "name": "lx_Status", "composition": "LXStatus", "multiplicity": "0..1",
+          "info": "Only required for the level crossings that are protected"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_90", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Track Ahead Free up to level 2/3 transition location (Notification to on-board that track ahead is free from the balise group transmitting this information up to the level 2/3 transition location)",
+      "attrs": [
+        {"intId": 1, "name": "nid_c", "dataType": "uint32", "range": "0..1023", "multiplicity": "0..1",
+          "info": "New Country Qualifier (Qualifier to indicate whether the next balise group is in the same country / railway administration as the one before inside the packet or not.For the first balise group in the packet, if Q_NEWCOUNTRY = 0, it is the same country / railway administration as the one of the LRBG within the radio message, the one of balise group within the balise telegram giving the packet, or the one of the loop within the loop message giving the packet.)"},
+        {"intId": 2, "name": "nid_bg", "dataType": "uint32", "range": "0..16383",
+          "info": "Identity number of Level 2/3 transition location balise group (Identity number of a balise group or loop within the country or region defined by NID_C.)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_131", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Packet to order an RBC transition. RBC transition order for RBC interfaced to GSM-R",
+      "attrs": [
+        {"intId": 1, "name": "d_rbctr", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to RBC transition:"},
+        {"intId": 2, "name": "nid_c", "dataType": "uint32", "range": "0..1023",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries )"},
+        {"intId": 3, "name": "nid_rbc", "dataType": "uint32", "range": "0..16383",
+          "info": "RBC ETCS identity number (This variable provides the identity of the RBC belonging to NID_C. The RBC ETCS identity is given by NID_C + NID_RBC.)"},
+        {"intId": 4, "name": "rbcPhone", "dataType": "string", "subsetName": "NID_RADIO",
+          "formatNote": "Binary Coded Decimal NNNN NNNN NNNN NNNN with N a decimal number (0-9). seeTSI CCS Subset 26, chapter 7. 7.5.1.95",
+          "info": "Radio subscriber number (Quoted as a 16 digit decimal number. The  number  is  to  be  entered  “left  adjusted”  starting  with  the  first  digit  to  be  dialled.  Padding  by  the special value F shall be added after the least significant digit of the number. For further information about NID_RADIO  refer to SUBSET-054.)"},
+        {"intId": 5, "name": "q_sleepsession", "dataType": "boolean",
+          "info": "Session management for sleeping equipment. (Set to False when ignoring session establishment order;  True when executing sessions establishment order.)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_132", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Danger for Shunting information (Transmission of the aspect of a shunting signal)",
+      "attrs": [
+        {"intId": 1, "name": "q_aspect", "dataType": "boolean",
+          "info": "Aspect of “danger for shunting” signal. (set to False to Stop if in SH mode, otherwise True to Go if in SH mode)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_133", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Radio infill area information",
+      "attrs": [
+        {"intId": 1, "name": "q_riu", "dataType": "boolean", "info": "Qualifier for communication session order."},
+        {"intId": 2, "name": "nid_c", "dataType": "uint32", "range": "0..1023",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries )"},
+        {"intId": 3, "name": "nid_riu", "dataType": "uint32", "range": "0..16383",
+          "info": "Identity of radio infill unit. This variable provides the identity of the RIU belonging to NID_C. The RIU ETCS identity is given by NID_C + NID_RIU."},
+        {"intId": 4, "name": "rbcPhone", "dataType": "string", "subsetName": "NID_RADIO",
+          "formatNote": "Binary Coded Decimal NNNN NNNN NNNN NNNN with N a decimal number (0-9). seeTSI CCS Subset 26, chapter 7. 7.5.1.95",
+          "info": "Radio subscriber number. (Quoted as a 16 digit decimal number. The  number  is  to  be  entered  “left  adjusted”  starting  with  the  first  digit  to  be  dialled.  Padding  by  the special value F shall be added after the least significant digit of the number.)"},
+        {"intId": 5, "name": "d_infill", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance to location where to connect/disconnect to a radio infill unit."},
+        {"intId": 6, "name": "nid_c_next", "dataType": "uint32", "range": "0..1023", "multiplicity": "0..1",
+          "info": "Refers to the next main signal balise group (relevant only for the case of establishing a communication session"},
+        {"intId": 7, "name": "nid_bg", "dataType": "uint32", "multiplicity": "0..1", "range": "0..16383",
+          "info": "Identity number of the balise group. Identity number of a balise group or loop within the country or region defined by NID_C."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_134", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "EOLM Packet. This packet announces a loop.",
+      "attrs": [
+        {"intId": 1, "name": "nid_loop", "dataType": "uint32", "range": "0..16383",
+          "info": "Identity number of the loop. (Identity  number  of  a  loop  within  the  country  or  region  defined  by  NID_C  given  in  the  EOLM  balise header)"},
+        {"intId": 2, "name": "d_loop", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance between EOLM and start of loop (The EOLM specifies the distance to the beginning of the loop transmission.)"},
+        {"intId": 3, "name": "l_loop", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Length of loop. (L_LOOP specifies the length of the loop starting from the distance indicated by D_LOOP)"},
+        {"intId": 4, "name": "q_loopdir", "dataType": "boolean",
+          "info": "Qualifier to indicate the direction of the loop. set to False if it is opposite direction, else, True if it is same direction"},
+        {"intId": 5, "name": "q_sscode", "dataType": "uint32", "range": "0..15",
+          "info": "Spread Spectrum Code for Euroloop. Specifies the code required to receive telegrams from a specific Euroloop installation."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_135", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Stop Shunting on desk opening (Packet to stop Shunting on desk opening)", "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_136", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Infill location reference (Defines location reference for all data contained in the same radio message or balise/loop telegram respectively, following this packet.)",
+      "attrs": [
+        {"intId": 1, "name": "nid_c", "dataType": "uint32", "range": "0..1023", "multiplicity": "0..1",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries )"},
+        {"intId": 2, "name": "nid_bg", "dataType": "uint32", "range": "0..16383",
+          "info": "Identity number of the balise group (Identity number of a balise group or loop within the country or region defined by NID_C.)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_137", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Stop if in Staff Responsible (Information to stop a train in staff responsible.)",
+      "attrs": [
+        {"intId": 1, "name": "q_srstop", "dataType": "boolean",
+          "info": "(Stop if in Staff Responsible) information (Specifies whether an onboard equipment in staff responsible has to stop or not))"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_138", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Reversing area information (Used to send start and length of reversing area to the on-board)",
+      "attrs": [
+        {"intId": 1, "name": "d_startreverse", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to start of reversing permitted area."},
+        {"intId": 2, "name": "l_reversearea", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Length of the reversing permitted area."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_139", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Reversing supervision information (Used to send supervision parameters (distance to run, speed) of reversing area to the on-board)",
+      "attrs": [
+        {"intId": 1, "name": "d_reverse", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Maximum distance to run in RV mode (Distance from reference location to end location of the distance to run in RV mode.)"},
+        {"intId": 2, "name": "v_reverse", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600", "info": "Reversing mode speed limit."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_140", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Train running number from RBC",
+      "attrs": [
+        {"intId": 1, "name": "nid_operational", "dataType": "string",
+          "formatNote": "Binary Coded Decimal NNNN NNNN with N a decimal number (0-9). seeTSI CCS Subset 26, chapter 7. 7.5.1.92",
+          "info": "This is the operational train running number. The NID_OPERATIONAL consists of up to 8 digits which are entered left adjusted into the data field, the leftmost digit is the digit to be entered first. In case the NID_OPERATIONAL is shorter than 8 digits, the remaining space is to be filled with special character 'F' in the binary representation as uint32."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_141", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Default Gradient for Temporary Speed Restriction (It defines a default gradient to be used for TSR supervision when no gradient profile (packet 21) is available)",
+      "attrs": [
+        {"intId": 1, "name": "q_gdir", "dataType": "boolean",
+          "info": "Qualifier for gradient slope: False = downhill; True = uphill"},
+        {"intId": 2, "name": "g_tsr", "dataType": "uint32", "range": "0..255", "unit": "permill",
+          "info": "Default gradient for TSR supervision. Defines  a  default  gradient  to  be  used  for  TSR  supervision  when  no  gradient  profile  (packet  21)  is available."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_145", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Inhibition of balise group message consistency reaction.Indication to on-board that the balise group message consistency reaction (service brake command) can be inhibited for this balise group message only, in case one or more balise telegram(s) of the group is/are missed or is/are detected but not decoded.",
+      "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_180", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " LSSMA display toggle order (Used to toggle on/off the display of the Lowest Supervised Speed within the MA.)",
+      "attrs": [
+        {"intId": 1, "name": "q_lssma", "dataType": "boolean",
+          "info": "Qualifier for the LSSMA display (This qualifier tells whether the on-board has to toggle on/off the display of the lowest supervised speed within the MA.)"},
+        {"intId": 2, "name": "t_lssma", "dataType": "uint32", "unit": "s", "range": "0..255", "multiplicity": "0..1",
+          "info": "Delay to toggle on the LSSMA display."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_181", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " Generic LS function marker (Used to enable the generic toggling on/off of the display of the Lowest Supervised Speed within the MA.)",
+      "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_254", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": "Default balise, loop or RIU information (Indication to on-board that balise telegram, loop message or RIU information contains default information due to a fault of the trackside equipment.)",
+      "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainPacket_255", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainBalisePacket"},
+      "info": " End of Information (This packet consists only of NID_PACKET containing 8 bit 1smessage/telegram when receiving eight bits set to one in the NID_PACKET field.)",
+      "attrs": []
+    },
+    {
+      "name": "PacketMgmt", "info": "Defines the container for ETCS track-to-train and train-to-track packet definitions.",
+      "attrs": [
+        {"intId": 1, "name": "hasETCSTrackToTrainPacket", "composition": "ETCSTrackToTrainPacket", "multiplicity": "*",
+          "info": "Defines the collection of ETCS track-to-train packet definitions."},
+        {"intId": 2, "name": "hasETCSTrainToTrackPackets", "composition": "ETCSTrainToTrackPacket", "multiplicity": "*",
+          "info": "Defines the collection of ETCS train-to-track packet definitions."}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket",
+      "info": "a unique packet number, the length of the packet in bits, the orientation information, optionally the scale for distance/length information and an information section containing a defined set of variables",
+      "attrs": [
+        {"intId": 1, "name": "packetId", "dataType": "uint32", "range": "0..255", "info": "defines the packet identifier"},
+        {"intId": 2, "name": "q_scale", "dataType": "uint32", "range": "0..2", "multiplicity": "0..1",
+          "info": "An indicator specifying the uniform scale applied to describe distances within the packet containing Q_SCALE"},
+        {"intId": 3, "name": "trainToTrackPacket", "composition": "TrainToTrackPacket",
+          "info": "consists of variable group of the train-to-track ETCS-Packet"}
+      ]
+    },
+    {
+      "name": "TrainToTrackPacket",
+      "info": "multiple variables of track-to-train packets grouped into a single unit, with a defined internal structure",
+      "union": true,
+      "attrs": [
+        {"intId": 1, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "info": "Position Report"},
+        {"intId": 2, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1",
+          "info": "Position Report based on two balise groups"},
+        {"intId": 3, "name": "trainToTrackPacket_2", "composition": "ETCSTrainToTrackPacket_2",
+          "info": "Onboard supported system versions"},
+        {"intId": 4, "name": "trainToTrackPacket_4", "composition": "ETCSTrainToTrackPacket_4",
+          "info": "Error reporting to the RBC"},
+        {"intId": 5, "name": "trainToTrackPacket_5", "composition": "ETCSTrainToTrackPacket_5", "info": "Train running number"},
+        {"intId": 6, "name": "trainToTrackPacket_9", "composition": "ETCSTrainToTrackPacket_9",
+          "info": "Level 2 transition information"},
+        {"intId": 7, "name": "trainToTrackPacket_10", "composition": "ETCSTrainToTrackPacket_10",
+          "info": "Safe consist length information for Supervised Manoeuvre"},
+        {"intId": 8, "name": "trainToTrackPacket_11", "composition": "ETCSTrainToTrackPacket_11", "info": "Validated train data"},
+        {"intId": 9, "name": "trainToTrackPacket_12", "composition": "ETCSTrainToTrackPacket_12",
+          "info": "Default train data for Supervised Manoeuvre"},
+        {"intId": 10, "name": "trainToTrackPacket_44", "composition": "ETCSTrainToTrackPacket_44",
+          "info": "Data used by applications outside the ERTMS/ETCS system"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket_0", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackBalisePacket"},
+      "info": "Position Report.This packet is used to report the train position and speed as well as some additional information (e.g. mode, level, etc.)",
+      "attrs": [
+        {"intId": 1, "name": "nid_lrbg", "dataType": "uint32", "range": "0..16777215",
+          "info": "Country/region identity (NID_C 10 bits) + balise identity number of last relevant balise group (NID_BG 14 bits)."},
+        {"intId": 2, "name": "d_lrbg", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance between the last relevant balise group and the estimated front end of the train (the side of the active cab)."},
+        {"intId": 3, "name": "q_dirlrbg", "enumType": "RunningDirection",
+          "info": "Orientation of the train in relation to the direction of the LRBG"},
+        {"intId": 4, "name": "q_dlrbg", "enumType": "RunningDirection",
+          "info": "Qualifier telling on which side of the LRBG the estimated front end is"},
+        {"intId": 5, "name": "l_doubtover", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "L_DOUBTOVER is the over-reading amount plus the Q_LOCACC (location accuracy) of the LRBG"},
+        {"intId": 6, "name": "l_doubtunder", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "L_DOUBTUNDER is the under-reading amount plus the Q_LOCACC (location accuracy) of the LRBG"},
+        {"intId": 7, "name": "q_integrity", "enumType": "TrainIntegrityType",
+          "info": "Qualifier for train integrity status. It identifies the train integrity informaiton available. The releated safe train length information is given by l_trainint"},
+        {"intId": 8, "name": "l_trainint", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "unit": "m", "multiplicity": "0..1",
+          "info": "Safe train length.Information sent to the RBC allowing the trackside to retrieve what was the position of the min safe rear end of the train at the time the train was last known to be integer. It is counted from the estimated position of the train front reported to the RBC. Only If Q_INTEGRITY = 'Train integrity confirmed by external source' or 'Train integrity confirmed by driver'. In binary protocols use 0 as not_available"},
+        {"intId": 9, "name": "vTrain", "dataType": "uint32", "range": "0..127", "subsetName": "V_TRAIN",
+          "formatNote": "The integer value representing the equivalent binary. Values from 121 to 126 are spare/invalid. See Subset 26, chapter 7. 7.5.1.172",
+          "info": "Train speed with a resolution of 5km/h"},
+        {"intId": 10, "name": "q_dirtrain", "enumType": "RunningDirection",
+          "info": "Direction of train movement in relation to the LRBG orientation"},
+        {"intId": 11, "name": "m_mode", "enumType": "OnboardOperatingMode", "info": "Onboard operating mode"},
+        {"intId": 12, "name": "m_level", "enumType": "ETCSLevels", "info": "current operating ETCS-level"},
+        {"intId": 13, "name": "nid_ntc", "dataType": "uint32", "range": "0..255", "multiplicity": "0..1",
+          "info": "National system identity (Each value of this variable represents the identity of a National System.), If m_level = NTC"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket_1", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackBalisePacket"},
+      "info": "Position Report based on two balise groups. This packet is an extension of the 'standard position report' packet 0. It is used in case of single balise groups if the orientation of the LRBG is unknown but the on-board equipment is able to report a second balise group (the one detected before) to give a direction reference for the directional information in the position report.",
+      "attrs": [
+        {"intId": 1, "name": "nid_lrbg", "dataType": "uint32", "range": "0..16777215",
+          "info": "Country/region identity (NID_C 10 bits) + balise identity number of last relevant balise group (NID_BG + 14 bits)."},
+        {"intId": 2, "name": "nid_prvlrbg", "dataType": "uint32", "range": "0..16777215",
+          "info": "Used as reference for all directional information in the packet: a move from PRVLRBG towards the LRBG defines the 'nominal' direction"},
+        {"intId": 3, "name": "d_lrbg", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance between the last relevant balise group and the estimated front end of the train (the side of the active cab)."},
+        {"intId": 4, "name": "q_dirlrbg", "enumType": "RunningDirection",
+          "info": "Orientation of the train in relation to the direction of the LRBG"},
+        {"intId": 5, "name": "q_dlrbg", "enumType": "RunningDirection",
+          "info": "Qualifier telling on which side of the LRBG the estimated front end is"},
+        {"intId": 6, "name": "l_doubtover", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "L_DOUBTOVER is the over-reading amount plus the Q_LOCACC (location accuracy) of the LRBG"},
+        {"intId": 7, "name": "l_doubtunder", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "L_DOUBTUNDER is the under-reading amount plus the Q_LOCACC (location accuracy) of the LRBG"},
+        {"intId": 8, "name": "q_integrity", "enumType": "TrainIntegrityType",
+          "info": "Qualifier for train integrity status. It identifies the train integrity informaiton available. The releated safe train length information is given by l_trainint"},
+        {"intId": 9, "name": "l_trainint", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "unit": "m", "multiplicity": "0..1",
+          "info": "Safe train length.Information sent to the RBC allowing the trackside to retrieve what was the position of the min safe rear end of the train at the time the train was last known to be integer. It is counted from the estimated position of the train front reported to the RBC. Only If Q_INTEGRITY = 'Train integrity confirmed by external source' or 'Train integrity confirmed by driver'. In binary protocols use 0 as not_available"},
+        {"intId": 10, "name": "vTrain", "dataType": "uint32", "range": "0..127", "subsetName": "V_TRAIN",
+          "formatNote": "The integer value representing the equivalent binary. Values from 121 to 126 are spare/invalid. See Subset 26, chapter 7. 7.5.1.172",
+          "info": "Train speed with a resolution of 5km/h"},
+        {"intId": 11, "name": "q_dirtrain", "enumType": "RunningDirection",
+          "info": "Direction of train movement in relation to the LRBG orientation"},
+        {"intId": 12, "name": "m_mode", "enumType": "OnboardOperatingMode", "info": "Onboard operating mode"},
+        {"intId": 13, "name": "m_level", "enumType": "ETCSLevels", "info": "current operating ETCS-level"},
+        {"intId": 14, "name": "nid_ntc", "dataType": "uint32", "range": "0..255", "multiplicity": "0..1",
+          "info": "National system identity (Each value of this variable represents the identity of a National System.), If m_level = NTC"}
+      ]
+    },
+    {
+      "name": "SystemVersion", "info": "System versions that the on-board equipment is able to operate.",
+      "attrs": [
+        {"intId": 1, "name": "etcsMVersion", "enumType": "ETCSMVersions",
+          "info": "This gives the version of the ETCS system. Each part indicates the first and second number of the version respectively: The first number distinguishes not compatible versions (The three MSBs)_ The second number indicates compatibility within a version X. (The four LSBs)"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket_2", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackBalisePacket"},
+      "info": "Onboard supported system versions.",
+      "attrs": [
+        {"intId": 1, "name": "hasSystemVersion", "composition": "SystemVersion", "multiplicity": "1..32",
+          "info": "supported system versions"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket_4", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackBalisePacket"},
+      "info": "Error reporting to the RBC.",
+      "attrs": [
+        {"intId": 1, "name": "m_error", "dataType": "uint32", "range": "0..255",
+          "info": "Identifier of the type of error in accordance with UNISIG Subset 26-7, Chapter 7.5.1.64"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket_5", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackBalisePacket"},
+      "info": "Train running number",
+      "attrs": [
+        {"intId": 1, "name": "nid_operational", "dataType": "string",
+          "formatNote": "Binary Coded Decimal NNNN NNNN with N a decimal number (0-9). seeTSI CCS Subset 26, chapter 7. 7.5.1.92",
+          "info": "This is the operational train running number. The NID_OPERATIONAL consists of up to 8 digits which are entered left adjusted into the data field, the leftmost digit is the digit to be entered first. In case the NID_OPERATIONAL is shorter than 8 digits, the remaining space is to be filled with special character 'F' in the binary representation as uint32."}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket_9", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackBalisePacket"},
+      "info": "Level 2/3 transition information, contains identity of the level 2 transition balise group",
+      "attrs": [
+        {"intId": 1, "name": "nid_ltrbg", "dataType": "uint32", "range": "0..16777215",
+          "info": "Identity of the balise group at the level 2 transition location towards which the train is running. Country/region identity (NID_C) + balise identity number of the level 2 transition location balise group (NID_BG)."}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket_10", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackBalisePacket"},
+      "info": "Safe consist length information for Supervised Manoeuvre.",
+      "attrs": [
+        {"intId": 1, "name": "q_safeconsistlength", "dataType": "boolean",
+          "info": "Qualifier to indicate if the safe consist length information is available. True when Safe consist length information available, and False when no safe consist length information is available"},
+        {"intId": 2, "name": "safeConsistInfo", "composition": "SafeConsist", "multiplicity": "0..1",
+          "info": "safe consist length information.Only if Q_SAFECONSISTLENGTH = 1"}
+      ]
+    },
+    {
+      "name": "SafeConsist", "info": "Actualsafe consist length information for Supervised Manoeuvre.",
+      "attrs": [
+        {"intId": 1, "name": "l_consistFrontEngineNom", "dataType": "uint32", "unit": "m", "range": "0..4095",
+          "info": "This is the nominal length of the consist in front of the engine without any coupling play and/or any other uncertainties in the consist length information, counted from the front end of the engine taking into account the active cab."},
+        {"intId": 2, "name": "l_consistFrontEngineMin", "dataType": "uint32", "unit": "m", "range": "0..4095",
+          "info": "This is the minimum length of the consist in front of the engine, counted from the front end of the engine taking into account the active cab, and considering the coupling play and/or any other uncertainties in the consist length information."},
+        {"intId": 3, "name": "l_consistFrontEngineMax", "dataType": "uint32", "unit": "m", "range": "0..4095",
+          "info": "This is the maximum length of the consist in front of the engine, counted from the front end of the engine taking into account the active cab, and considering the coupling play and/or any other uncertainties in the consist length information."},
+        {"intId": 4, "name": "l_consistRearEngineNom", "dataType": "uint32", "unit": "m", "range": "0..4095",
+          "info": "This is the nominal length of the consist in rear of the engine without any coupling play and/or any other uncertainties in the consist length information, counted from the front end of the engine taking into account the active cab."},
+        {"intId": 5, "name": "l_consistRearEngineMin", "dataType": "uint32", "unit": "m", "range": "0..4095",
+          "info": "This is the minimum length of the consist in front of the engine, counted from the front end of the engine taking into account the active cab, and considering the coupling play and/or any other uncertainties in the consist length information."},
+        {"intId": 6, "name": "l_consistRearEngineMax", "dataType": "uint32", "unit": "m", "range": "0..4095",
+          "info": "This is the maximum length of the consist in rear of the engine, counted from the front end of the engine taking into account the active cab, and considering the coupling play and/or any other uncertainties in the consist length information."}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket_11", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackBalisePacket"},
+      "info": "Validated train data.",
+      "attrs": [
+        {"intId": 1, "name": "cantDeficiencyCategory", "enumType": "infra.CantDeficiencies", "subsetName": "NC_CDTRAIN",
+          "info": "Defines the Cant Deficiency Train category to which the train belongs. see ss026, 7.5.1.82.2 NC_CDTRAIN"},
+        {"intId": 2, "name": "otherTrainCategory", "enumType": "OtherInternationalTrainCategory", "subsetName": "NC_TRAIN",
+          "info": "Other train category (different from Cant Deficiency) to which the train belongs. Thanks to NC_TRAIN, the train knows the 'Other specific' SSP category it must consider. By receiving a list of static speed profile, thanks to NC_DIFF, the train can select the SSP it must obey. Each bit represents one category. A train can belong to various categories. see ss026, 7.5.1.84 NC_TRAIN"},
+        {"intId": 3, "name": "trainLength", "dataType": "uint32", "range": "0..4095", "unit": "m", "subsetName": "L_TRAIN",
+          "info": "This is the length of the train acquired as Train Data. When the safe consist length is captured as part of valid Train Data, L_TRAIN is equal to L_CONSISTREARENGINEMAX, considering that valid Train Data can only be captured and sent to the RBC with the leading engine/cab located at the very front of the train. see ss026, 7.5.1.56 L_TRAIN"},
+        {"intId": 4, "name": "vMaxTrain", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600", "subsetName": "V_MAXTRAIN",
+          "info": "Maximum train speed. Resolution is 5 Km/h. see ss026, 7.5.1.160 V_MAXTRAIN"},
+        {"intId": 5, "name": "loadingGaugeType", "enumType": "infra.LoadingGaugeType", "subsetName": "M_LOADINGGAUGE",
+          "info": "Defining the loading gauge profile of a train (refer to LOC&PAS TSI). see ss026, 7.5.1.68 M_LOADINGGAUGE"},
+        {"intId": 6, "name": "axleLoadCategory", "enumType": "infra.LoadCapabilityLineCategories", "subsetName": "M_AXLELOADCAT",
+          "info": "Axle load category (The values allocated below correspond to a list of increasing axle load categories (i.e. B1 > HS17, B2 > B1, D2 > C4, ….etc) and it is used by the on-board equipment to compare its axle load category with the axle load category sent by trackside.For the underlying meaning of the axle load categories listed (with the exception of HS17) refer to CR INF TSI.The category HS17 (axle load <= 17t) corresponds to a static load per axle only, as specified in HS RST TSI  clause  4.2.3.2.  The  introduction  of  this  artefact  is  necessary  to  ensure  backward  compatibility, without any negative performance impact, in case ASPs are used on lines operated with system version X = 1).see ss026, 7.5.1.62 M_AXLELOADCAT"},
+        {"intId": 7, "name": "airtight", "enumType": "AirtightType", "subsetName": "M_AIRTIGHT",
+          "info": "indicates whether the train is fitted with an airtight system or not. see ss026, 7.5.1.61 M_AIRTIGHT"},
+        {"intId": 8, "name": "axleNumber", "dataType": "uint32", "range": "0..1023", "subsetName": "N_AXLE",
+          "info": "This gives the number of axles of the single unit (fixed train set or locomotive) in which the onboard equipment is fitted. See ss026, 7.5.1.79.1 N_AXLE"},
+        {"intId": 9, "name": "tractionVoltage", "composition": "TractionVoltage", "multiplicity": "0..31",
+          "info": "supported Traction System voltage. see ss026, 7.4.3.5. Identity of the traction system NID_CTRACTION(k) given only if  M_VOLTAGE(k) ≠ 0"},
+        {"intId": 10, "name": "nidNtc", "dataType": "uint32", "range": "0..255", "multiplicity": "0..31", "subsetName": "NID_NTC",
+          "info": "National System identity (Each value of this variable represents the identity of a National System).see ss026, 7.5.1.98 NID_NTC"}
+      ]
+    },
+    {
+      "name": "TractionVoltage",
+      "info": "It indicates the voltage of the traction system installed on a specific line or respectively that can be used by an engine",
+      "attrs": [
+        {"intId": 1, "name": "mVoltage", "enumType": "infra.EnergySupplySystems", "subsetName": "M_VOLTAGE",
+          "info": "Special/Reserved values for Traction System voltage. It indicates the voltage of the traction system installed on a specific line or respectively that can be used by an engine. The identity of the traction system  is given by M_VOLTAGE and, if M_VOLTAGE ≠ 0, by the country identifier of the traction system (NID_CTRACTION). see ss026,7.5.1.78 M_VOLTAGE"},
+        {"intId": 2, "name": "countryTractionId", "dataType": "uint32", "multiplicity": "0..1", "range": "0..1023",
+          "subsetName": "NID_CTRACTION",
+          "info": "Country identifier of the traction system. It identifies the information, additional to M_VOLTAGE, required to fully define the traction system. Note that NID_CTRACTION given only if M_VOLTAGE ≠ 0. see ss026,7.5.1.86.1 NID_CTRACTION"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket_12", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackBalisePacket"},
+      "info": "Default train data for Supervised Manoeuvre.",
+      "attrs": [
+        {"intId": 1, "name": "cantDeficiencyCategory", "enumType": "infra.CantDeficiencies", "subsetName": "NC_CDTRAIN",
+          "info": "Defines the Cant Deficiency Train category to which the train belongs. see ss026, 7.5.1.82.2 NC_CDTRAIN"},
+        {"intId": 2, "name": "otherTrainCategory", "enumType": "OtherInternationalTrainCategory", "subsetName": "NC_TRAIN",
+          "info": "Other train category (different from Cant Deficiency) to which the train belongs. Thanks to NC_TRAIN, the train knows the 'Other specific' SSP category it must consider. By receiving a list of static speed profile, thanks to NC_DIFF, the train can select the SSP it must obey. Each bit represents one category. A train can belong to various categories. see ss026, 7.5.1.84 NC_TRAIN"},
+        {"intId": 3, "name": "vMaxTrain", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h",
+          "unit": "km/h", "range": "0..600", "subsetName": "V_MAXTRAIN",
+          "info": "Maximum train speed. Resolution is 5 Km/h. see ss026, 7.5.1.160 V_MAXTRAIN"},
+        {"intId": 4, "name": "loadingGaugeType", "enumType": "infra.LoadingGaugeType", "subsetName": "M_LOADINGGAUGE",
+          "info": "Defining the loading gauge profile of a train (refer to LOC&PAS TSI). see ss026, 7.5.1.68 M_LOADINGGAUGE"},
+        {"intId": 5, "name": "axleLoadCategory", "enumType": "infra.LoadCapabilityLineCategories", "subsetName": "M_AXLELOADCAT",
+          "info": "Axle load category (The values allocated below correspond to a list of increasing axle load categories (i.e. B1 > HS17, B2 > B1, D2 > C4, ….etc) and it is used by the on-board equipment to compare its axle load category with the axle load category sent by trackside.For the underlying meaning of the axle load categories listed (with the exception of HS17) refer to CR INF TSI.The category HS17 (axle load <= 17t) corresponds to a static load per axle only, as specified in HS RST TSI  clause  4.2.3.2.  The  introduction  of  this  artefact  is  necessary  to  ensure  backward  compatibility, without any negative performance impact, in case ASPs are used on lines operated with system version X = 1).see ss026, 7.5.1.62 M_AXLELOADCAT"},
+        {"intId": 6, "name": "airtight", "enumType": "AirtightType", "subsetName": "M_AIRTIGHT",
+          "info": "indicates whether the train is fitted with an airtight system or not. see ss026, 7.5.1.61 M_AIRTIGHT"},
+        {"intId": 7, "name": "axleNumber", "dataType": "uint32", "range": "0..1023", "subsetName": "N_AXLE",
+          "info": "This gives the number of axles of the single unit (fixed train set or locomotive) in which the onboard equipment is fitted. See ss026, 7.5.1.79.1 N_AXLE"},
+        {"intId": 8, "name": "tractionVoltage", "composition": "TractionVoltage", "multiplicity": "0..31",
+          "info": "supported Traction System voltage. see ss026, 7.4.3.5. Identity of the traction system NID_CTRACTION(k) given only if  M_VOLTAGE(k) ≠ 0"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackPacket_44", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackBalisePacket"},
+      "info": "Data used by applications outside the ERTMS/ETCS system. Messages between on-board and trackside devices, which contain information used by applications outside the ERTMS/ETCS system.",
+      "attrs": [
+        {"intId": 1, "name": "nid_xuser", "dataType": "uint32", "range": "0..511",
+          "info": "Identity of user system (Identity of user system for which remainder of packet is intended)"},
+        {"intId": 2, "name": "otherData", "dataType": "bytes",
+          "info": "Other data, depending on the Identity of user system - NID_XUSER"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM",
+      "info": "Defines the structure of an ETCS Track-to-Train radio message, including the standard message header and the payload containing the encoded TrackToTrain message content.",
+      "attrs": [
+        {"intId": 1, "name": "msgId", "dataType": "uint32", "range": "0..255",
+          "info": "Message identifier with respect to the defined values of NID_MESSAGE, refer to chapters 8.5.2 and 8.5.3"},
+        {"intId": 2, "name": "l_message", "dataType": "uint32", "range": "0..1023",
+          "info": "L_MESSAGE indicates the length of the message in bytes, including all packets and all variables defined in the message header (NID_MESSAGE and L_MESSAGE also)."},
+        {"intId": 3, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Time, according to trainborne clock, at which message is sent. Resolution is 10 ms"},
+        {"intId": 4, "name": "m_ack", "dataType": "boolean",
+          "info": "A qualifier for acknowledgement request that iIndicates whether the message must be acknowledged or not. False - No acknowledgement required; True - Acknowledgement required"},
+        {"intId": 5, "name": "nid_lrbg", "dataType": "uint32", "range": "0..16777215", "multiplicity": "0..1",
+          "info": "Country/region identity (NID_C 10 bits) + balise identity number of last relevant balise group (NID_BG 14 bits)."},
+        {"intId": 6, "name": "trackToTrainRM", "composition": "TrackToTrainRM",
+          "info": "Defines the payload containing the encoded Track-to-Train radio message content."}
+      ]
+    },
+    {
+      "name": "TrackToTrainRM",
+      "info": "multiple variables of track-to-train radio messages grouped into a single unit, with a defined internal structure",
+      "union": true,
+      "attrs": [
+        {"intId": 1, "name": "trackToTrainRM_2", "composition": "ETCSTrackToTrainRM_2",
+          "info": "Payload structure for ETCS Track-to-Train Message 2."},
+        {"intId": 2, "name": "trackToTrainRM_3", "composition": "ETCSTrackToTrainRM_3",
+          "info": "Payload structure for ETCS Track-to-Train Message 3"},
+        {"intId": 3, "name": "trackToTrainRM_4", "composition": "ETCSTrackToTrainRM_4",
+          "info": "Payload structure for ETCS Track-to-Train Message 4."},
+        {"intId": 4, "name": "trackToTrainRM_5", "composition": "ETCSTrackToTrainRM_5",
+          "info": "Payload structure for ETCS Track-to-Train Message 5."},
+        {"intId": 5, "name": "trackToTrainRM_6", "composition": "ETCSTrackToTrainRM_6",
+          "info": "Payload structure for ETCS Track-to-Train Message 6."},
+        {"intId": 6, "name": "trackToTrainRM_7", "composition": "ETCSTrackToTrainRM_7",
+          "info": "Payload structure for ETCS Track-to-Train Message 7."},
+        {"intId": 7, "name": "trackToTrainRM_8", "composition": "ETCSTrackToTrainRM_8",
+          "info": "Payload structure for ETCS Track-to-Train Message 8."},
+        {"intId": 8, "name": "trackToTrainRM_9", "composition": "ETCSTrackToTrainRM_9",
+          "info": "Payload structure for ETCS Track-to-Train Message 9."},
+        {"intId": 9, "name": "trackToTrainRM_15", "composition": "ETCSTrackToTrainRM_15",
+          "info": "Payload structure for ETCS Track-to-Train Message 15."},
+        {"intId": 10, "name": "trackToTrainRM_16", "composition": "ETCSTrackToTrainRM_16",
+          "info": "Payload structure for ETCS Track-to-Train Message 16."},
+        {"intId": 11, "name": "trackToTrainRM_18", "composition": "ETCSTrackToTrainRM_18",
+          "info": "Payload structure for ETCS Track-to-Train Message 18."},
+        {"intId": 12, "name": "trackToTrainRM_24", "composition": "ETCSTrackToTrainRM_24",
+          "info": "Payload structure for ETCS Track-to-Train Message 24."},
+        {"intId": 13, "name": "trackToTrainRM_27", "composition": "ETCSTrackToTrainRM_27",
+          "info": "Payload structure for ETCS Track-to-Train Message 27."},
+        {"intId": 14, "name": "trackToTrainRM_28", "composition": "ETCSTrackToTrainRM_28",
+          "info": "Payload structure for ETCS Track-to-Train Message 28."},
+        {"intId": 15, "name": "trackToTrainRM_32", "composition": "ETCSTrackToTrainRM_32",
+          "info": "Payload structure for ETCS Track-to-Train Message 32."},
+        {"intId": 16, "name": "trackToTrainRM_33", "composition": "ETCSTrackToTrainRM_33",
+          "info": "Payload structure for ETCS Track-to-Train Message 33."},
+        {"intId": 17, "name": "trackToTrainRM_34", "composition": "ETCSTrackToTrainRM_34",
+          "info": "Payload structure for ETCS Track-to-Train Message 34."},
+        {"intId": 18, "name": "trackToTrainRM_38", "composition": "ETCSTrackToTrainRM_38",
+          "info": "Payload structure for ETCS Track-to-Train Message 38."},
+        {"intId": 19, "name": "trackToTrainRM_39", "composition": "ETCSTrackToTrainRM_39",
+          "info": "Payload structure for ETCS Track-to-Train Message 39."},
+        {"intId": 20, "name": "trackToTrainRM_40", "composition": "ETCSTrackToTrainRM_40",
+          "info": "Payload structure for ETCS Track-to-Train Message 40."},
+        {"intId": 21, "name": "trackToTrainRM_41", "composition": "ETCSTrackToTrainRM_41",
+          "info": "Payload structure for ETCS Track-to-Train Message 41."},
+        {"intId": 22, "name": "trackToTrainRM_43", "composition": "ETCSTrackToTrainRM_43",
+          "info": "Payload structure for ETCS Track-to-Train Message 43."},
+        {"intId": 23, "name": "trackToTrainRM_45", "composition": "ETCSTrackToTrainRM_45",
+          "info": "Payload structure for ETCS Track-to-Train Message 45."}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_2", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "SR Authorisation",
+      "attrs": [
+        {"intId": 1, "name": "q_scale", "dataType": "uint32", "range": "0..2",
+          "info": "An indicator specifying the uniform scale applied to describe distances within the packet containing Q_SCALE"},
+        {"intId": 2, "name": "d_sr", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance that can be run in SR mode"},
+        {"intId": 3, "name": "trackToTrainPacket_63", "composition": "ETCSTrackToTrainPacket_63", "multiplicity": "0..1",
+          "info": "List of Balise Groups in SR Authority"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_3", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Movement Authority",
+      "attrs": [
+        {"intId": 1, "name": "trackToTrainPacket_15", "composition": "ETCSTrackToTrainPacket_15",
+          "info": "Level 2 Movement Authority"},
+        {"intId": 2, "name": "hasOptionalTrackToTrainPackets", "composition": "ETCSTrackToTrainPacket", "multiplicity": "0..*",
+          "info": "Level 2 Movement Authority"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_4", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "SM Authorisation",
+      "attrs": [
+        {"intId": 1, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Time stamp of the Supervised Manoeuvre request. Resolution is 10 ms"},
+        {"intId": 2, "name": "q_scale", "dataType": "uint32", "range": "0..2",
+          "info": "An indicator specifying the uniform scale applied to describe distances within the packet containing Q_SCALE"},
+        {"intId": 3, "name": "d_ref", "dataType": "int32", "range": "-327680..327670",
+          "formatNote": "Encoded as signed integer (2’s complement). Actual distance = raw value × scale factor defined by Q_SCALE (10 cm, 1 m, or 10 m).",
+          "info": "Distance between the LRBG and the new shifted location reference. The positive values are in the nominal direction of the LRBG. Note that the negative value are coded in 2’s complement"},
+        {"intId": 4, "name": "v_sm", "dataType": "uint32", "formatNote": "The value must be a multiple of 5km/h", "unit": "km/h",
+          "range": "0..600", "info": "Supervised Manoeuvre mode speed limit. Resolution is 5 km/h"},
+        {"intId": 5, "name": "trackToTrainPacket_15", "composition": "ETCSTrackToTrainPacket_15",
+          "info": "Level 2 Movement Authority"},
+        {"intId": 6, "name": "trackToTrainPacket_21", "composition": "ETCSTrackToTrainPacket_21",
+          "info": "refers to transmission of the gradient"},
+        {"intId": 7, "name": "trackToTrainPacket_27", "composition": "ETCSTrackToTrainPacket_27",
+          "info": "refers to international Static Speed Profile"},
+        {"intId": 8, "name": "hasOptionalTrackToTrainPackets", "composition": "ETCSTrackToTrainPacket", "multiplicity": "0..*",
+          "info": "refers to the option track-to-train packets. See Subset026-8, CH 8.4.4"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_5", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "SM Refused",
+      "attrs": [
+        {"intId": 1, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Time stamp of the Supervised Manoeuvre request. Resolution is 10 ms"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_6", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Recognition of exit from TRIP mode", "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainRM_7", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Acknowledgment of safe consist length info for SM",
+      "attrs": [
+        {"intId": 1, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Time stamp of the message Safe consist length info for SM. Resolution is 10 ms"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_8", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Acknowledgment of Train Data",
+      "attrs": [
+        {"intId": 1, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Reference to received train data message. Resolution is 10 ms"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_9", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Request to Shorten MA",
+      "attrs": [
+        {"intId": 1, "name": "trackToTrainPacket_15", "composition": "ETCSTrackToTrainPacket_15",
+          "info": "Level 2 Movement Authority"},
+        {"intId": 2, "name": "hasOptionalTrackToTrainPackets", "composition": "ETCSTrackToTrainPacket", "multiplicity": "0..*",
+          "info": "refers to the option track-to-train packets. See Subset026-8, CH 8.4.4"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_15", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Conditional Emergency Stop",
+      "attrs": [
+        {"intId": 1, "name": "nid_em", "dataType": "uint32", "range": "0..15",
+          "info": "Emergency message identity. Identifies the number of the emergency message"},
+        {"intId": 2, "name": "q_scale", "dataType": "uint32", "range": "0..2",
+          "info": "An indicator specifying the uniform scale applied to describe distances within the packet containing Q_SCALE"},
+        {"intId": 3, "name": "d_ref", "dataType": "int32", "range": "-327680..327670",
+          "formatNote": "Encoded as signed integer (2’s complement). Actual distance = raw value × scale factor defined by Q_SCALE (10 cm, 1 m, or 10 m).",
+          "info": "Distance between the LRBG and the new shifted location reference. The positive values are in the nominal direction of the LRBG. Note that the negative value are coded in 2’s complement"},
+        {"intId": 4, "name": "q_dir", "enumType": "QDir", "info": "specifies the validity direction of transmitted data"},
+        {"intId": 5, "name": "d_emergencyStop", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE", "info": "Distance to emergency stop location"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_16", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Unconditional Emergency Stop",
+      "attrs": [
+        {"intId": 1, "name": "nid_em", "dataType": "uint32", "range": "0..15",
+          "info": "Emergency message identity. Identifies the number of the emergency message"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_18", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Revocation of Emergency Stop",
+      "attrs": [
+        {"intId": 1, "name": "nid_em", "dataType": "uint32", "range": "0..15",
+          "info": "Emergency message identity. Identifies the number of the emergency message"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_24", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "General Message",
+      "attrs": [
+        {"intId": 1, "name": "hasOptionalTrackToTrainPackets", "composition": "ETCSTrackToTrainPacket", "multiplicity": "0..*",
+          "info": "refers to the option track-to-train packets. See Subset026-8, CH 8.4.4"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_27", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "SH Refused",
+      "attrs": [
+        {"intId": 1, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Time stamp of the shunting request. Resolution is 10 ms"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_28", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "SH Authorized",
+      "attrs": [
+        {"intId": 1, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Time stamp of the shunting request. Resolution is 10 ms"},
+        {"intId": 2, "name": "hasOptionalTrackToTrainPackets", "composition": "ETCSTrackToTrainPacket", "multiplicity": "0..*",
+          "info": "refers to the option track-to-train packets. See Subset026-8, CH 8.4.4"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_32", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "RBC/RIU System Version",
+      "attrs": [
+        {"intId": 1, "name": "etcsMVersion", "enumType": "ETCSMVersions",
+          "info": "This gives the version of the ETCS system. Each part indicates the first and second number of the version respectively: The first number distinguishes not compatible versions (The three MSBs)_ The second number indicates compatibility within a version X. (The four LSBs)"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_33", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "MA with Shifted Location Reference",
+      "attrs": [
+        {"intId": 1, "name": "q_scale", "dataType": "uint32", "range": "0..2",
+          "info": "An indicator specifying the uniform scale applied to describe distances within the packet containing Q_SCALE"},
+        {"intId": 2, "name": "d_ref", "dataType": "int32", "range": "-327680..327670",
+          "formatNote": "Encoded as signed integer (2’s complement). Actual distance = raw value × scale factor defined by Q_SCALE (10 cm, 1 m, or 10 m).",
+          "info": "Distance between the LRBG and the new shifted location reference. The positive values are in the nominal direction of the LRBG. Note that the negative value are coded in 2’s complement"},
+        {"intId": 3, "name": "trackToTrainPacket_15", "composition": "ETCSTrackToTrainPacket_15",
+          "info": "Level 2 Movement Authority"},
+        {"intId": 4, "name": "hasOptionalTrackToTrainPackets", "composition": "ETCSTrackToTrainPacket", "multiplicity": "0..*",
+          "info": "refers to the option track-to-train packets. See Subset026-8, CH 8.4.4"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_34", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Track Ahead Free Request",
+      "attrs": [
+        {"intId": 1, "name": "q_scale", "dataType": "uint32", "range": "0..2",
+          "info": "An indicator specifying the uniform scale applied to describe distances within the packet containing Q_SCALE"},
+        {"intId": 2, "name": "d_ref", "dataType": "int32", "range": "-327680..327670",
+          "formatNote": "Encoded as signed integer (2’s complement). Actual distance = raw value × scale factor defined by Q_SCALE (10 cm, 1 m, or 10 m).",
+          "info": "Distance between the LRBG and the new shifted location reference. The positive values are in the nominal direction of the LRBG. Note that the negative value are coded in 2’s complement"},
+        {"intId": 3, "name": "q_dir", "enumType": "QDir", "info": "specifies the validity direction of transmitted data"},
+        {"intId": 4, "name": "d_tafDisplay", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Distance from where on a track ahead free request shall be displayed"},
+        {"intId": 5, "name": "l_tafDisplay", "dataType": "decimal", "range": "0.0..327670.0",
+          "formatNote": "The actual value depends on Q_SCALE",
+          "info": "Length on which a track ahead free request shall be displayed"}
+      ]
+    },
+    {
+      "name": "ETCSTrackToTrainRM_38", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Acknowledgement of session establishment", "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainRM_39", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Acknowledgement of termination of a communication session", "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainRM_40", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Train Rejected", "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainRM_41", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Train Accepted", "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainRM_43", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "SoM position report confirmed by RBC", "attrs": []
+    },
+    {
+      "name": "ETCSTrackToTrainRM_45", "ontology": {"subClassOf": "http://data.europa.eu/949/TrackToTrainMessage"},
+      "info": "Assignment of coordinate system",
+      "attrs": [
+        {"intId": 1, "name": "q_orientation", "dataType": "boolean",
+          "info": "The co-ordinate system is assigned by the RBC to a balise group reported by the on-board equipment as LRBG in a position report based on two balise groups. False - Reverse; True - Normal"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM",
+      "info": "Represents the ETCS Train-to-Track Radio Message, which is the top-level structure of messages transmitted from the onboard ETCS subsystem to the Radio Block Centre (RBC). It contains the common message header (message identifier, length, time, and onboard identity) followed by the message-specific content defined in the TrainToTrackRM structure. These messages support train reporting, acknowledgements, and operational data exchange required by the ERTMS/ETCS communication protocol.",
+      "attrs": [
+        {"intId": 1, "name": "msgId", "dataType": "uint32", "range": "0..255",
+          "info": "Message identifier with respect to the defined values of NID_MESSAGE, refer to chapters 8.5.2 and 8.5.3"},
+        {"intId": 2, "name": "l_message", "dataType": "uint32", "range": "0..1023",
+          "info": "L_MESSAGE indicates the length of the message in bytes, including all packets and all variables defined in the message header (NID_MESSAGE and L_MESSAGE also)."},
+        {"intId": 3, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Time, according to trainborne clock, at which message is sent. Resolution is 10 ms"},
+        {"intId": 4, "name": "nid_engine", "dataType": "uint32", "range": "0..16777215",
+          "info": "Onboard ETCS identity. The ETCS identity number is uniquely defined for ERTMS/ETCS purposes."},
+        {"intId": 5, "name": "trainToTrackRM", "composition": "TrainToTrackRM",
+          "info": "Message-specific content of the Train-to-Track Radio Message, containing the variables and packets defined for the specific message type referenced by msgId."}
+      ]
+    },
+    {
+      "name": "TrainToTrackRM",
+      "info": "Message-specific content of the Train-to-Track Radio Message, containing the variables and packets defined for the specific message type",
+      "union": true,
+      "attrs": [
+        {"intId": 1, "name": "trainToTrackRM_129", "composition": "ETCSTrainToTrackRM_129", "info": "Validated Train Data"},
+        {"intId": 2, "name": "trainToTrackRM_130", "composition": "ETCSTrainToTrackRM_130", "info": "Request for Shunting"},
+        {"intId": 3, "name": "trainToTrackRM_131", "composition": "ETCSTrainToTrackRM_131",
+          "info": "Request for Supervised Manoeuvre"},
+        {"intId": 4, "name": "trainToTrackRM_132", "composition": "ETCSTrainToTrackRM_132", "info": "MA Request"},
+        {"intId": 5, "name": "trainToTrackRM_133", "composition": "ETCSTrainToTrackRM_133",
+          "info": "Safe consist length information for Supervised Manoeuvre"},
+        {"intId": 6, "name": "trainToTrackRM_136", "composition": "ETCSTrainToTrackRM_136", "info": "Train Position Report"},
+        {"intId": 7, "name": "trainToTrackRM_137", "composition": "ETCSTrainToTrackRM_137",
+          "info": "Request to shorten MA is granted"},
+        {"intId": 8, "name": "trainToTrackRM_138", "composition": "ETCSTrainToTrackRM_138",
+          "info": "Request to shorten MA is rejected"},
+        {"intId": 9, "name": "trainToTrackRM_146", "composition": "ETCSTrainToTrackRM_146", "info": "Acknowledgement"},
+        {"intId": 10, "name": "trainToTrackRM_147", "composition": "ETCSTrainToTrackRM_147",
+          "info": "Acknowledgement of Emergency Stop"},
+        {"intId": 11, "name": "trainToTrackRM_149", "composition": "ETCSTrainToTrackRM_149", "info": "Track Ahead Free Granted"},
+        {"intId": 12, "name": "trainToTrackRM_150", "composition": "ETCSTrainToTrackRM_150", "info": "End of Mission"},
+        {"intId": 13, "name": "trainToTrackRM_153", "composition": "ETCSTrainToTrackRM_153", "info": "Radio infill request"},
+        {"intId": 14, "name": "trainToTrackRM_154", "composition": "ETCSTrainToTrackRM_154",
+          "info": "No compatible version supported"},
+        {"intId": 15, "name": "trainToTrackRM_155", "composition": "ETCSTrainToTrackRM_155",
+          "info": "Initiation of a communication session"},
+        {"intId": 16, "name": "trainToTrackRM_156", "composition": "ETCSTrainToTrackRM_156",
+          "info": "Termination of a communication session"},
+        {"intId": 17, "name": "trainToTrackRM_157", "composition": "ETCSTrainToTrackRM_157", "info": "SoM Position Report"},
+        {"intId": 18, "name": "trainToTrackRM_158", "composition": "ETCSTrainToTrackRM_158",
+          "info": "Text message acknowledged by driver"},
+        {"intId": 19, "name": "trainToTrackRM_159", "composition": "ETCSTrainToTrackRM_159", "info": "Session Established"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_129", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Validated Train Data",
+      "attrs": [
+        {"intId": 1, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 2, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"},
+        {"intId": 3, "name": "trainToTrackPacket_11", "composition": "ETCSTrainToTrackPacket_11",
+          "info": "refers to validated train data"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_130", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Request for Shunting",
+      "attrs": [
+        {"intId": 1, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 2, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_131", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Request for Supervised Manoeuvre",
+      "attrs": [
+        {"intId": 1, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 2, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"},
+        {"intId": 3, "name": "trainToTrackPacket_10", "composition": "ETCSTrainToTrackPacket_10",
+          "info": "refers to validated train data"},
+        {"intId": 4, "name": "trainToTrackPacket_12", "composition": "ETCSTrainToTrackPacket_12", "multiplicity": "0..1",
+          "info": "default train data for Supervised Manoeuvre"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_132", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "MARequest",
+      "attrs": [
+        {"intId": 1, "name": "q_marqstreason", "dataType": "uint32", "range": "1..16",
+          "info": "Reason for MA request sending. Qualifier to indicate the reason why the MA request is sent to the RBC. correct values include 1, 2, 4, 8, and 16"},
+        {"intId": 2, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 3, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"},
+        {"intId": 4, "name": "trainToTrackPacket_10", "composition": "ETCSTrainToTrackPacket_10",
+          "info": "refers to validated train data"},
+        {"intId": 5, "name": "trainToTrackPacket_9", "composition": "ETCSTrainToTrackPacket_9", "multiplicity": "0..1",
+          "info": "Level 2 transition information, see clauses 3.8.2.7.1&2"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_133", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Safe consist length information for SM",
+      "attrs": [
+        {"intId": 1, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 2, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"},
+        {"intId": 3, "name": "trainToTrackPacket_10", "composition": "ETCSTrainToTrackPacket_10",
+          "info": "refers to validated train data"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_136", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Train Position Report",
+      "attrs": [
+        {"intId": 1, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 2, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"},
+        {"intId": 3, "name": "hasOptionalTrainToTrackPackets", "composition": "ETCSTrainToTrackPacket", "multiplicity": "0..*",
+          "info": "refers to the optional train-to-track packets. See Subset026-8, 8.4.4"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_137", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Request to Shorten MA is granted",
+      "attrs": [
+        {"intId": 1, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Time stamp contained in the request."},
+        {"intId": 2, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 3, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_138", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Request to Shorten MA is rejected",
+      "attrs": [
+        {"intId": 1, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Time stamp contained in the request."},
+        {"intId": 2, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 3, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_146", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Acknowledgement",
+      "attrs": [
+        {"intId": 1, "name": "t_train", "dataType": "uint32", "unit": "s", "exp": -2,
+          "info": "Time stamp contained in the message that is acknowledged."}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_147", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Acknowledgement of Emergency Stop",
+      "attrs": [
+        {"intId": 1, "name": "nid_em", "dataType": "uint32", "range": "0..15",
+          "info": "Identification Number of the acknowledged Emergency Message."},
+        {"intId": 2, "name": "q_emergencyStop", "enumType": "EmergencyStopAcknowledgementType",
+          "info": "Qualifier to inform the RBC about the use of a conditional emergency stop by the on-board equipment. For an unconditional emergency stop, it is set to 'not relevant'"},
+        {"intId": 3, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 4, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_149", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Acknowledgement of Emergency Stop",
+      "attrs": [
+        {"intId": 1, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 2, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_150", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "End of Mission",
+      "attrs": [
+        {"intId": 1, "name": "q_desk", "dataType": "boolean",
+          "info": "Indicates whether the desks of the engine are closed or not. False when desk are closed, True when a desk is open"},
+        {"intId": 2, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 3, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_153", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "End of Mission",
+      "attrs": [
+        {"intId": 1, "name": "nid_c", "dataType": "uint32", "range": "0..1023",
+          "info": "Identity number of the country or region (Code used to identify the country or region in which the balise group, the RBC or the RIU is situated. These need not necessarily follow administrative or political boundaries )"},
+        {"intId": 2, "name": "nid_bg", "dataType": "uint32", "range": "0..16383",
+          "info": "identity of the “target” main balise group."},
+        {"intId": 3, "name": "q_infill", "dataType": "boolean",
+          "info": "Qualifier to indicate whether a train is entering or exiting the radio infill area. False means enter, True means Exit"},
+        {"intId": 4, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 5, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_154", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "No compatible version supported", "attrs": []
+    },
+    {
+      "name": "ETCSTrainToTrackRM_155", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Initiation of a communication session", "attrs": []
+    },
+    {
+      "name": "ETCSTrainToTrackRM_156", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Termination of a communication session", "attrs": []
+    },
+    {
+      "name": "ETCSTrainToTrackRM_157", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "SoM Position Report",
+      "attrs": [
+        {"intId": 1, "name": "q_statusLRBG", "enumType": "LRBGPositionStatus",
+          "info": "Status of SoM position report in relation to the LRBG"},
+        {"intId": 2, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 3, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"},
+        {"intId": 4, "name": "hasOptionalTrainToTrackPackets", "composition": "ETCSTrainToTrackPacket", "multiplicity": "0..*",
+          "info": "refers to the optional train-to-track packets. See Subset026-8, 8.4.4"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_158", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Text Message Acknowledged by Driver",
+      "attrs": [
+        {"intId": 1, "name": "nid_textMessage", "dataType": "uint32", "range": "0..255",
+          "info": "Identity of a text message from trackside to be used in a report of driver acknowledgement to the RBC"},
+        {"intId": 2, "name": "trainToTrackPacket_0", "composition": "ETCSTrainToTrackPacket_0", "multiplicity": "0..1",
+          "info": "refers to position report"},
+        {"intId": 3, "name": "trainToTrackPacket_1", "composition": "ETCSTrainToTrackPacket_1", "multiplicity": "0..1",
+          "info": "refers to position report based on two balise groups"}
+      ]
+    },
+    {
+      "name": "ETCSTrainToTrackRM_159", "ontology": {"subClassOf": "http://data.europa.eu/949/TrainToTrackMessage"},
+      "info": "Session established",
+      "attrs": [
+        {"intId": 1, "name": "trainToTrackPacket_2", "composition": "ETCSTrainToTrackPacket_2",
+          "info": "refers to onboard supported system versions."}
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "QDir",
+      "info": "Validity direction of transmitted data. Qualifier to indicate the relevant validity direction of transmitted data, with reference to directionality of the balise group sending the information or to directionality of the LRBG, in case of information sent via radio.",
+      "enumLiterals": [
+        {"intId": 0, "name": "reverse"},
+        {"intId": 1, "name": "nominal"},
+        {"intId": 2, "name": "both"}
+      ]
+    },
+    {
+      "name": "ETCSMVersions",
+      "info": "M_VERSION:Version of ETCS system. This gives the version of the ETCS system. Each part indicates the first and second number of the version respectively. The first number distinguishes not compatible versions. (The three MSBs) The second number indicates compatibility within a version X. (The four LSBs).",
+      "enumLiterals": [
+        {"intId": 0, "name": "v1_0", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-m-versions/10"},
+          "info": "0010000: introduced in SRS 1.2.0"},
+        {"intId": 1, "name": "v1_1", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-m-versions/11"},
+          "info": "0010001: introduced in SRS 3.3.0"},
+        {"intId": 2, "name": "v2_0", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-m-versions/20"},
+          "info": "0100000: introduced in SRS 3.3.0"},
+        {"intId": 3, "name": "v2_1", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-m-versions/21"},
+          "info": "0100001: introduced in SRS 3.6.0"},
+        {"intId": 4, "name": "v2_2", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-m-versions/22"},
+          "info": "0100010: introduced in SRS 4.0.0"},
+        {"intId": 5, "name": "v2_3", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-m-versions/23"},
+          "info": "0100011: introduced in SRS 4.0.0"},
+        {"intId": 6, "name": "v3_0", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-m-versions/30"},
+          "info": "0110000: introduced in SRS 4.0.0"},
+        {"intId": 7, "name": "v_previous", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-m-versions/00"},
+          "info": "Previous versions according to e.g. EEIG SRS, UIC A200 SRS (000XXXX)"}
+      ]
+    },
+    {
+      "name": "ETCSReactionsNVContact",
+      "info": "Q_LINKREACTION: linking reaction. Qualifier for the reaction to be performed if a linking or a balise group message                 consistency problem occurs with the balise group linked to.",
+      "enumLiterals": [
+        {"intId": 0, "name": "trainTrip",
+          "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-reactions-contact/00"}},
+        {"intId": 1, "name": "applyServiceBrake",
+          "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-reactions-contact/01"}},
+        {"intId": 2, "name": "noReaction",
+          "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-reactions-contact/10"}}
+      ]
+    },
+    {
+      "name": "ETCSLevels", "info": "M_LEVELTR, binary value 101, 110, and 111 are spare",
+      "enumLiterals": [
+        {"intId": 0, "name": "level0", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-levels/50"}},
+        {"intId": 1, "name": "levelNTC", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-levels/60"},
+          "info": "Specified by NID_NTC"},
+        {"intId": 2, "name": "level1", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-levels/20"}},
+        {"intId": 3, "name": "level2", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-levels/30"}},
+        {"intId": 4, "name": "level3", "ontology": {"owl:sameAs": "http://data.europa.eu/949/concepts/etcs-levels/80"}}
+      ]
+    },
+    {
+      "name": "PlatformPosition", "info": "Platform position (relative to direction of authorised movement).",
+      "enumLiterals": [
+        {"intId": 0, "name": "ppLeft", "info": "Platform on left side"},
+        {"intId": 1, "name": "ppRight", "info": "Platform on right side"},
+        {"intId": 2, "name": "ppBoth", "info": "Platform on both sides"}
+      ]
+    },
+    {
+      "name": "PositionReportLocationType",
+      "info": "defines when or under what condition the train must send a position report, corresponding to ETCS variable M_LOC in Subset-026-7.",
+      "enumLiterals": [
+        {"intId": 0, "name": "now", "info": "The position report is sent immediately upon receipt of the order."},
+        {"intId": 1, "name": "everyLRBG",
+          "info": "The position report is sent every time the train passes a balise group that complies with the Last Relevant Balise Group (LRBG) definition."},
+        {"intId": 2, "name": "noReportOnLRBG",
+          "info": "The train does not send a position report upon passage of a LRBG-compliant balise group."}
+      ]
+    },
+    {
+      "name": "TextClass",
+      "info": "Class of message to be displayed..Q_TEXTCLASS  specifies  the  class  of  the  text  message  included  in  the  same  packet  (either  plain  or fixed message).",
+      "enumLiterals": [
+        {"intId": 0, "name": "auxiliary", "info": "Auxiliary Information"},
+        {"intId": 1, "name": "important", "info": "Important Information"}
+      ]
+    },
+    {
+      "name": "DisplayOperatingMode",
+      "info": "Onboard operating mode for text display.The text is displayed when entering / as long as in the defined mode. ",
+      "enumLiterals": [
+        {"intId": 0, "name": "fullSupervision"},
+        {"intId": 1, "name": "onSight"},
+        {"intId": 2, "name": "staffResponsible"},
+        {"intId": 3, "name": "automaticDriving"},
+        {"intId": 4, "name": "unfitted"},
+        {"intId": 5, "name": "supervisedManoeuvre"},
+        {"intId": 6, "name": "standBy"},
+        {"intId": 7, "name": "trip"},
+        {"intId": 8, "name": "postTrip"},
+        {"intId": 9, "name": "limitedSupervision"},
+        {"intId": 10, "name": "reversing"},
+        {"intId": 11, "name": "notLimitedByMode"}
+      ]
+    },
+    {
+      "name": "DisplayOperatingLevel",
+      "info": "Onboard operating level for text display.The text is displayed when entering / as long as in the defined level. Binary values 110 and 111 are spare",
+      "enumLiterals": [
+        {"intId": 0, "name": "DOL_level0"},
+        {"intId": 1, "name": "DOL_levelNTC"},
+        {"intId": 2, "name": "DOL_level1"},
+        {"intId": 3, "name": "DOL_level2"},
+        {"intId": 4, "name": "DOL_level3"},
+        {"intId": 5, "name": "DOL_notLimited", "info": "The display of the text shall not be limited by the level"}
+      ]
+    },
+    {
+      "name": "MAMode", "info": "Required mode for a part of the MA.",
+      "enumLiterals": [
+        {"intId": 0, "name": "onSight", "info": "On Sight"},
+        {"intId": 1, "name": "shunting", "info": "Shunting"},
+        {"intId": 2, "name": "limitedSupervision", "info": "Limited Supervision"}
+      ]
+    },
+    {
+      "name": "Q_Suitability", "info": "Type of route suitability data",
+      "enumLiterals": [
+        {"intId": 0, "name": "loadingGuage"},
+        {"intId": 1, "name": "maxAxleLoad"},
+        {"intId": 2, "name": "tractionSystem"}
+      ]
+    },
+    {
+      "name": "LineGauge", "info": "Defining which loading guage(s) are permitted on a line (refer to TSI INF)",
+      "enumLiterals": [
+        {"intId": 0, "name": "g1", "info": "xxxx xxx1"},
+        {"intId": 1, "name": "gA", "info": "xxxx xx1x"},
+        {"intId": 2, "name": "gB", "info": "xxxx x1xx"},
+        {"intId": 3, "name": "gC", "info": "xxxx 1xxx"}
+      ]
+    },
+    {
+      "name": "NetworkType",
+      "info": "Qualifier for the Radio Network type. Indicates with which radio communication system(s) the trackside is fitted.",
+      "enumLiterals": [
+        {"intId": 0, "name": "FRMCS", "info": "Trackside is fitted with FRMCS only"},
+        {"intId": 1, "name": "FRMCS_GSMR", "info": "Trackside is fitted with both FRMCS and GSM-R"},
+        {"intId": 2, "name": "GSMR", "info": "Trackside is fitted with GSM-R only"}
+      ]
+    },
+    {
+      "name": "OtherInternationalTrainCategory",
+      "info": "Other train category (different from Cant Deficiency) to which the train belongs.",
+      "enumLiterals": [
+        {"intId": 0, "name": "noCategory", "info": "Train does not belong to any of the 'Other International' Train Category"},
+        {"intId": 1, "name": "freightTrainP", "info": "Freight train braked in 'P' position"},
+        {"intId": 2, "name": "freightTrainG", "info": "Freight train braked in 'G' position"},
+        {"intId": 3, "name": "passengerTrain", "info": "Passenger train"}
+      ]
+    },
+    {
+      "name": "RunningDirection", "info": "Orientation of the train in relation to the direction of the LRBG",
+      "enumLiterals": [
+        {"intId": 0, "name": "reverse"},
+        {"intId": 1, "name": "nominal"},
+        {"intId": 2, "name": "unknown"}
+      ]
+    },
+    {
+      "name": "TrainIntegrityType", "info": "Qualifier for the train integrity status",
+      "enumLiterals": [
+        {"intId": 0, "name": "noInfoAvailable", "info": "No train integrity information available"},
+        {"intId": 1, "name": "byMonitoringDevice", "info": "Train integrity confirmed by integrity monitoring device"},
+        {"intId": 2, "name": "byDriver", "info": "Train Integrity confirmed by driver"},
+        {"intId": 3, "name": "lost", "info": "Train integrity lost"}
+      ]
+    },
+    {
+      "name": "OnboardOperatingMode",
+      "enumLiterals": [
+        {"intId": 0, "name": "fullSupervision"},
+        {"intId": 1, "name": "onSight"},
+        {"intId": 2, "name": "staffResponsible"},
+        {"intId": 3, "name": "shunting"},
+        {"intId": 4, "name": "unfitted"},
+        {"intId": 5, "name": "sleeping"},
+        {"intId": 6, "name": "standBy"},
+        {"intId": 7, "name": "trip"},
+        {"intId": 8, "name": "postTrip"},
+        {"intId": 9, "name": "systemFailure"},
+        {"intId": 10, "name": "isolation"},
+        {"intId": 11, "name": "nonLeading"},
+        {"intId": 12, "name": "limitedSupervision"},
+        {"intId": 13, "name": "nationalSystem"},
+        {"intId": 14, "name": "reversing"},
+        {"intId": 15, "name": "passiveShunting"},
+        {"intId": 16, "name": "automaticDriving"},
+        {"intId": 17, "name": "supervisedManoeuvre"}
+      ]
+    },
+    {
+      "name": "AirtightType", "info": "indicates whether the train is fitted with an airtight system or not.",
+      "enumLiterals": [
+        {"intId": 0, "name": "notFitted"},
+        {"intId": 1, "name": "fitted"}
+      ]
+    },
+    {
+      "name": "EmergencyStopAcknowledgementType",
+      "info": "Qualifier for emergency stop acknowledgement. Informs the RBC about the use of a conditional emergency stop               by the on-board equipment. For an unconditional emergency stop, it is set to 'not relevant'.",
+      "enumLiterals": [
+        {"intId": 0, "name": "acceptedWithUpdate",
+          "info": "Conditional Emergency Stop accepted, with update of current EOA/LOA (ref 3.10.2.2 b) 1st and 4th bullets)."},
+        {"intId": 1, "name": "acceptedNoUpdate",
+          "info": "Conditional Emergency Stop accepted, with no update of current EOA/LOA (ref 3.10.2.2 b) 2nd and 3rd bullets)."},
+        {"intId": 2, "name": "notRelevant", "info": "Not relevant (Unconditional Emergency Stop) (ref 3.10.2.3)."},
+        {"intId": 3, "name": "rejected",
+          "info": "Conditional Emergency Stop rejected because train has passed the emergency stop location (ref 3.10.2.2 a))."}
+      ]
+    },
+    {
+      "name": "LRBGPositionStatus",
+      "info": "Defines the status of the Start of Mission (SoM) position report in relation to the Last Relevant Balise Group (LRBG).",
+      "enumLiterals": [
+        {"intId": 0, "name": "invalidPosition", "info": "Invalid train position referred to an LRBG."},
+        {"intId": 1, "name": "validPosition", "info": "Valid train position referred to an LRBG."},
+        {"intId": 2, "name": "noPosition", "info": "No train position referred to an LRBG."}
+      ]
+    }
+  ]
+}
