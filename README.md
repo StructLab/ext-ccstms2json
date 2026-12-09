@@ -34,7 +34,7 @@ Steps 1 to 10 always run for all domains, because some rules look at INFRA. Only
 - `JSON/`: the old hand-written JSON files, kept to compare with the generated files.
 - `Each_Step_output/`: the files of the single steps (`step1_domains.json` to `step10_texts.json`).
 
-The folders are set at the top of `Ontology_to_JSON.py` (lines 49 to 51). The paths are relative to the folder where you start the program:
+The folders are set at the top of `Ontology_to_JSON.py`. The paths are relative to the folder where you start the program:
 
 ```python
 ONTOLOGY_FILE = "ontology.ttl"
